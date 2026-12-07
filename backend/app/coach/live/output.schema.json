@@ -1,0 +1,95 @@
+{
+  "$comment": "The one reply structure the live coach must return on every turn. Sent to the model as structured output (output_config.format, after anthropic.transform_schema) and enforced again in code by a Pydantic model built from this file, including the limits the API can't enforce (option count, lengths). Every object lists all its properties as required; an optional value is nullable instead. backend/README.md says how to edit it.",
+  "type": "object",
+  "properties": {
+    "kind": {
+      "type": "string",
+      "enum": ["question", "answer_then_question", "out_of_scope", "draft"],
+      "description": "question: the next interview question. answer_then_question: a brief answer to the person's goal-setting question in `message`, then the current step's question again. out_of_scope: a short neutral 'outside what I can help with' in `message`, then a question that leads back to the goal. draft: a goal draft in `draft`, then a follow-up question."
+    },
+    "scope_reason": {
+      "anyOf": [
+        {
+          "type": "string",
+          "enum": ["rating_or_evaluation", "employment_decision", "pay", "other_people", "sensitive_topic", "unrelated"]
+        },
+        { "type": "null" }
+      ],
+      "description": "Only for kind out_of_scope: which kind of request it was. Logged as a category, never with the text. null otherwise."
+    },
+    "message": {
+      "type": "string",
+      "maxLength": 700,
+      "description": "Shown before the question. The answer (answer_then_question), the redirect (out_of_scope), one line introducing the draft (draft), or empty for a plain question."
+    },
+    "question": {
+      "type": "string",
+      "maxLength": 300,
+      "description": "The question shown above the options. Always present."
+    },
+    "options": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": { "$ref": "#/$defs/Option" },
+      "description": "Exactly four short answers the person can tap. They can always type their own answer instead."
+    },
+    "step": {
+      "type": "string",
+      "enum": ["workType", "workDetail", "focus", "focusDetail", "measure", "draft"],
+      "description": "The interview step this reply belongs to (drives the progress bar)."
+    },
+    "draft": {
+      "anyOf": [{ "$ref": "#/$defs/Draft" }, { "type": "null" }],
+      "description": "The goal draft, only for kind draft. null otherwise."
+    }
+  },
+  "required": ["kind", "scope_reason", "message", "question", "options", "step", "draft"],
+  "additionalProperties": false,
+  "$defs": {
+    "Option": {
+      "type": "object",
+      "properties": {
+        "label": { "type": "string", "maxLength": 60, "description": "The answer as the person would say it, in a few words." }
+      },
+      "required": ["label"],
+      "additionalProperties": false
+    },
+    "Draft": {
+      "type": "object",
+      "properties": {
+        "description": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Career Runway Goal Description: first person, what the person will do and why it matters."
+        },
+        "measure": {
+          "type": "string",
+          "maxLength": 1000,
+          "description": "Career Runway Measure of Success: how progress is checked, with dates in the plan year."
+        },
+        "category": {
+          "type": "string",
+          "enum": ["Values & Leadership Principles", "Skills Development", "Business / Strategic Priorities"],
+          "description": "Career Runway Category, exact label."
+        },
+        "initiatives": {
+          "type": "array",
+          "maxItems": 4,
+          "items": {
+            "type": "string",
+            "enum": [
+              "Be Best in Class Operators",
+              "Deliver a Remarkable Travel Experience",
+              "Generate Durable Financial Performance",
+              "Invest in our People and Culture"
+            ]
+          },
+          "description": "Career Runway Initiatives the goal connects to, exact labels. May be empty."
+        }
+      },
+      "required": ["description", "measure", "category", "initiatives"],
+      "additionalProperties": false
+    }
+  }
+}

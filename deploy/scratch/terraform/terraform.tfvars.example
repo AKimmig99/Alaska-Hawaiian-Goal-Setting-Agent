@@ -1,0 +1,5 @@
+# Copy to terraform.tfvars (gitignored) and fill in. Nothing here is a secret, but subscription ids stay out of git.
+subscription_id     = "<your scratch subscription id>"
+resource_group_name = "rg-goals-scratch"
+# sign_role         = "builtin"   # or "custom" (needs Owner / User Access Administrator on the resource group)
+# admin_ip          = "<your public IP>"   # only to run the grant script from your laptop (curl -s ifconfig.me)

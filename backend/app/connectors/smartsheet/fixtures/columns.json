@@ -1,0 +1,118 @@
+{
+ "_provenance": "Invented for the demo, in Smartsheet API 2.0 shapes. Not read from Smartsheet; not Alaska's plan. Column titles are assumptions until Alaska names the real ones.",
+ "pageNumber": 1,
+ "totalPages": 1,
+ "totalCount": 12,
+ "data": [
+  {
+   "id": 7960873114331012,
+   "index": 0,
+   "title": "Item",
+   "type": "TEXT_NUMBER",
+   "primary": true,
+   "width": 150
+  },
+  {
+   "id": 642523719853956,
+   "index": 1,
+   "title": "Ref",
+   "type": "TEXT_NUMBER",
+   "width": 150
+  },
+  {
+   "id": 5146123347224452,
+   "index": 2,
+   "title": "Type",
+   "type": "PICKLIST",
+   "options": [
+    "Outcome",
+    "Initiative",
+    "Milestone"
+   ],
+   "width": 150
+  },
+  {
+   "id": 2894323533539204,
+   "index": 3,
+   "title": "Plan Year",
+   "type": "TEXT_NUMBER",
+   "width": 150
+  },
+  {
+   "id": 7397923160909700,
+   "index": 4,
+   "title": "Description",
+   "type": "TEXT_NUMBER",
+   "width": 150
+  },
+  {
+   "id": 1768423626696580,
+   "index": 5,
+   "title": "Measure",
+   "type": "TEXT_NUMBER",
+   "width": 150
+  },
+  {
+   "id": 6272023254067076,
+   "index": 6,
+   "title": "Division",
+   "type": "PICKLIST",
+   "options": [
+    "Technology",
+    "Airport Operations",
+    "Commercial",
+    "People"
+   ],
+   "width": 150
+  },
+  {
+   "id": 4020223440381828,
+   "index": 7,
+   "title": "Accountable Role",
+   "type": "TEXT_NUMBER",
+   "width": 150
+  },
+  {
+   "id": 8523823067752324,
+   "index": 8,
+   "title": "Status",
+   "type": "PICKLIST",
+   "options": [
+    "Not Started",
+    "On Track",
+    "At Risk",
+    "Off Track",
+    "Complete"
+   ],
+   "width": 150
+  },
+  {
+   "id": 205473719519108,
+   "index": 9,
+   "title": "Quarter",
+   "type": "PICKLIST",
+   "options": [
+    "Q1",
+    "Q2",
+    "Q3",
+    "Q4"
+   ],
+   "width": 150
+  },
+  {
+   "id": 4709073346889604,
+   "index": 10,
+   "title": "Finish",
+   "type": "DATE",
+   "width": 150
+  },
+  {
+   "id": 2457273533204356,
+   "index": 11,
+   "title": "Owner",
+   "type": "CONTACT_LIST",
+   "contactOptions": [{"name": "Invented Owner", "email": "owner@example.invalid"}],
+   "width": 150
+  }
+ ]
+}

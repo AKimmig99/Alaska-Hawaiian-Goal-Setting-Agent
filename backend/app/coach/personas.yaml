@@ -1,0 +1,129 @@
+# The people the app can act as: the demo personas, and any persona you add for a study.
+#
+# Add a person by copying a block below and changing the values; no Python needed. The file is read
+# once at startup and checked (personas.py): a mistake stops startup with a message naming this
+# file, the persona id and the key. How to edit it: README.md, "Adding personas (no code)".
+#
+# Personas must be SYNTHETIC: invented names, roles and teams. Never a real employee.
+#
+# Each persona's id is also a demo identity: the browser sends it as the X-Demo-Persona header, so
+# every persona here shows up as a selectable demo user. The demo opens as
+# "noor" (pinned in personas.py), so keep that persona; order in this file does not matter.
+#
+# Fields the coach needs (both the scripted and the live coach read all of these):
+#   id             unique; lowercase letters, digits and "-". Also the SuccessFactors userId in the mock.
+#   first_name, last_name, initials
+#   role_title     the job title, shown on the role card and given to the live coach.
+#   role_family    must be a key of `role_profiles` in agent_config.yaml (today: data-engineering,
+#                  people-hr, commercial-sales). It picks the question set, the draft templates and the
+#                  role-term guard, in BOTH coaches. To add a family, see "Adding a role family"
+#                  in the README.
+#   career_stage   must be a key of `stages` in agent_config.yaml: CORE, PROFESSIONAL,
+#                  ADVANCED_PROFESSIONAL, LEADERSHIP or SENIOR_LEADERSHIP. The coach only ever
+#                  talks about the stage.
+#   career_step    shown on the role card only (a letter and a number, like "C3"). The coach never
+#                  says it (CLAUDE.md, DR20).
+#   division, team, base   the role card, and the team goals the coach is grounded in.
+#   manager        first_name, last_name, title: the coach uses the first name; the role card shows all
+#                  three. Optional persona: the id of another persona in this file who IS that
+#                  manager. It must exist, and the name and title must match theirs.
+#   illustrative_note   shown on the role card; null for none. The people-hr and commercial-sales
+#                  personas carry "Illustrative role content: not Talent-approved." because their
+#                  role content is drafted, not Talent-approved (README, "Illustrative role families").
+#                  This is a back-office-only demo (test_back_office_only.py guards it).
+#
+# The manager's team view (/api/team) is not set here: it reads who reports to whom from
+# SuccessFactors (the mock's fixtures today), so a new persona gets a team view only when that
+# data gives them direct reports.
+#
+# YAML tips: quote a value that contains ": " or starts with a quote, "{", "[" or "*"; a bare
+# yes/no/on/off is read as true/false. Keys must be unique.
+
+version: 1
+
+personas:
+  - id: noor
+    first_name: Noor
+    last_name: Haddad
+    initials: NH
+    role_title: Data Engineer
+    role_family: data-engineering
+    career_step: P2
+    career_stage: PROFESSIONAL
+    division: Technology
+    team: Data Platform
+    base: Seattle (SEA)
+    manager: { persona: ken, first_name: Ken, last_name: Adeyemi, title: "Manager, Data Engineering" }
+    illustrative_note: null
+
+  - id: ken
+    first_name: Ken
+    last_name: Adeyemi
+    initials: KA
+    role_title: "Manager, Data Engineering"
+    role_family: data-engineering
+    career_step: L2
+    career_stage: LEADERSHIP
+    division: Technology
+    team: Data Platform
+    base: Seattle (SEA)
+    manager: { first_name: Teodora, last_name: Hale, title: "Director, Data & Analytics" }
+    illustrative_note: "Illustrative: the coach uses the data engineer question set; leader-specific prompts aren't in this demo."
+
+  # ILLUSTRATIVE role family people-hr: drafted from Alaska's career framework and SMART guide, not Talent-approved.
+  - id: imani
+    first_name: Imani
+    last_name: Whitfield
+    initials: IW
+    role_title: HR Business Partner
+    role_family: people-hr
+    career_step: P2
+    career_stage: PROFESSIONAL
+    division: People
+    team: HR business partnering
+    base: Seattle (SEA)
+    manager: { persona: leandro, first_name: Leandro, last_name: Voss, title: "Manager, HR Business Partnering" }
+    illustrative_note: "Illustrative role content: not Talent-approved."
+
+  - id: leandro
+    first_name: Leandro
+    last_name: Voss
+    initials: LV
+    role_title: "Manager, HR Business Partnering"
+    role_family: people-hr
+    career_step: L2
+    career_stage: LEADERSHIP
+    division: People
+    team: HR business partnering
+    base: Seattle (SEA)
+    manager: { first_name: Helena, last_name: Strand, title: "Director, People Partnerships" }
+    illustrative_note: "Illustrative role content: not Talent-approved. The coach uses the HR business partner question set; leader-specific prompts aren't in this demo."
+
+  # ILLUSTRATIVE role family commercial-sales: drafted from Alaska's career framework and SMART guide, not Talent-approved.
+  - id: tamsin
+    first_name: Tamsin
+    last_name: Delacroix
+    initials: TD
+    role_title: Cargo Account Manager
+    role_family: commercial-sales
+    career_step: P2
+    career_stage: PROFESSIONAL
+    division: Commercial
+    team: Sales team
+    base: Seattle (SEA)
+    manager: { persona: rafael, first_name: Rafael, last_name: Quinn, title: "Manager, Sales" }
+    illustrative_note: "Illustrative role content: not Talent-approved."
+
+  - id: rafael
+    first_name: Rafael
+    last_name: Quinn
+    initials: RQ
+    role_title: "Manager, Sales"
+    role_family: commercial-sales
+    career_step: L2
+    career_stage: LEADERSHIP
+    division: Commercial
+    team: Sales team
+    base: Seattle (SEA)
+    manager: { first_name: Greta, last_name: Lindholm, title: "Director, Commercial Sales" }
+    illustrative_note: "Illustrative role content: not Talent-approved. The coach uses the cargo account manager question set; leader-specific prompts aren't in this demo."

@@ -1,0 +1,10 @@
+# Nothing may connect into any pod here. goals-web is reached with `kubectl port-forward` only: the app's identity
+# is still the demo persona header (no SSO yet), so it must never be exposed on a public address.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: default-deny-ingress
+  namespace: ${NAMESPACE}
+spec:
+  podSelector: {}
+  policyTypes: ["Ingress"]

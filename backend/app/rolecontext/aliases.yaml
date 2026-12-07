@@ -1,0 +1,14 @@
+# Role title aliases: the file Alaska's team fills in at cutover.
+#
+# Matching first looks for a job description whose title equals the person's SuccessFactors title (case,
+# punctuation and spacing ignored). When there is none, this map is tried: the person's title on the left,
+# the job description's title (the .docx file name without the extension) on the right.
+#
+#   aliases:
+#     cargo account manager: sales account manager
+#     station agent: customer service agent
+#
+# Rules: one line per title; a title may be listed once; a right-hand side may not itself be a left-hand
+# side (no chains); only the `aliases` key is allowed. A mistake stops loading and names this file and the key.
+aliases:
+  cargo account manager: sales account manager

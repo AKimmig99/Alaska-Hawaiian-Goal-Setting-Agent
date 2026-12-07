@@ -1,0 +1,18 @@
+# Scratch infra probe only (deploy/scratch/probe/probe.py). Not part of the app image.
+# Azure SDK pins match backend/requirements.txt so the probe exercises the same client versions the app uses.
+azure-identity==1.27.0
+azure-keyvault-keys==4.12.0
+azure-core==1.41.0
+msal==1.39.0
+msal-extensions==1.3.1
+PyJWT==2.15.1
+cryptography==50.0.2
+isodate==0.7.2
+typing_extensions==4.16.0
+requests==2.34.2
+urllib3==2.7.0
+certifi==2026.7.22
+charset-normalizer==3.5.1
+idna==3.19
+# Azure SQL with an Entra access token (SQL_COPT_SS_ACCESS_TOKEN). Needs Microsoft's msodbcsql18 (see Dockerfile).
+pyodbc==5.2.0

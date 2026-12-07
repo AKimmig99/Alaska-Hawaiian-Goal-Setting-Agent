@@ -1,0 +1,2 @@
+checked 50 observations in 32 traces (32 coach.turn, 18 gen_ai.chat) from http://localhost:3000
+OK: no input, output or metadata outside the allow-list; model, tokens and latency present on every successful model call

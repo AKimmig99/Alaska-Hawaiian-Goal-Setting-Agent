@@ -1,0 +1,28 @@
+{
+ "_provenance": "Invented for the demo. Not read from SharePoint; not Alaska's goals. The rows of a mock workbook '2027 Division and Team Goals.xlsx' (sheet 'Team Goals'); the fake builds the .xlsx from these in memory. Column headers are assumptions until Alaska names the real ones. Includes one blank cell, one Excel serial date and one prior-year row on purpose.",
+ "site": {"host": "example.sharepoint.com", "path": "/sites/mock-strategy", "id": "example.sharepoint.com,00000000-0000-4000-8000-000000000001,00000000-0000-4000-8000-000000000002"},
+ "item": {
+  "id": "01MOCKTEAMGOALS0000000000000000001",
+  "name": "2027 Division and Team Goals.xlsx",
+  "path": "Team Goals/2027 Division and Team Goals.xlsx",
+  "eTag": "\"{3F2A9C10-0000-4000-8000-000000000001},7\"",
+  "cTag": "\"c:{3F2A9C10-0000-4000-8000-000000000001},9\"",
+  "lastModifiedDateTime": "2026-10-30T17:42:00Z",
+  "webUrl": "https://example.sharepoint.com/sites/mock-strategy/Shared%20Documents/Team%20Goals/2027%20Division%20and%20Team%20Goals.xlsx",
+  "size": 18432
+ },
+ "sheet": "Team Goals",
+ "header": ["Level", "Division", "Team", "Plan Year", "Goal", "Description", "Initiative", "Enterprise Outcome", "Last Reviewed"],
+ "rows": [
+  ["division", "People", "", 2027, "Managers equipped to lead through change", "Clear planning and onboarding support so every manager can lead their team well.", "Invest in our People and Culture", "EO-03", "2026-10-01"],
+  ["division", "Commercial", "", 2027, "Cargo revenue grown with the customers we already serve", "Stronger account plans and faster proposals for our top cargo and corporate accounts.", "Generate Durable Financial Performance", "EO-02", "2026-10-01"],
+  ["team", "People", "HR business partnering", 2027, "Workforce planning with every business area", "Hold the same planning conversation with each business leader and agree a one-page plan.", "Be Best in Class Operators", "EO-01", 46296],
+  ["team", "Commercial", "Sales team", 2027, "Faster proposals for cargo customers", "Use a shared turnaround routine for every cargo proposal and share what works across the team.", "Be Best in Class Operators", "EO-01", 46296],
+  ["team", "People", "HR business partnering", 2027, "Engagement survey actions agreed within six weeks", null, "Invest in our People and Culture", "EO-03", "2026-10-01"],
+  ["team", "Commercial", "Sales team", 2027, "Top-account plans in one shared format", null, "Generate Durable Financial Performance", "EO-02", "2026-10-01"],
+  ["division", "Technology", "", 2027, "Operational data the business can trust", "Fewer incidents found by users and fresher feeds for operations reporting.", "Be Best in Class Operators", "EO-01", "2026-10-15"],
+  ["team", "Technology", "Data Platform", 2027, "Quality checks and alerts on the most-used feeds", "Catch data problems before the morning operations reports go out.", "Be Best in Class Operators", "EO-01", "2026-10-15"],
+  ["team", "Technology", "Data Platform", 2027, "AI and data skills across the team", "A shared learning path and one hands-on project per squad.", "Invest in our People and Culture", "EO-03", "2026-10-15"],
+  ["team", "Technology", "Data Platform", 2026, "Batch workloads moved to the cloud warehouse", "Prior-year row: ignored for the 2027 plan.", "Be Best in Class Operators", "", 45931]
+ ]
+}

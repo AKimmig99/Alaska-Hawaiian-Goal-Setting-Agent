@@ -1,0 +1,38 @@
+# Keep the build context small and keep every local secret out of it. The image must never carry a
+# credential: src/.env and data/ are leftovers of the old app (CLAUDE.md), the rest are this app's local files.
+.git
+.github
+.claude
+.vscode
+.idea
+**/.DS_Store
+node_modules
+dist
+dist-ssr
+var
+data
+secrets
+evidence
+review-logs
+**/.env
+**/*.env
+**/*.pem
+**/*.key
+sf-poc.toml
+**/__pycache__
+**/.pytest_cache
+deploy
+docs
+# Added with the hardened image (port-container): coverage and test outputs, browser cache, the CSP test, backend tests
+coverage
+backend/tests
+backend/.coverage
+**/*.pyc
+.env
+*.env
+*.pem
+.cache
+test-results
+playwright-report
+playwright.config.mjs
+e2e

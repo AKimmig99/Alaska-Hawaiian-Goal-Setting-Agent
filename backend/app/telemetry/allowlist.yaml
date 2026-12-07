@@ -1,0 +1,251 @@
+# What telemetry may carry, and nothing else (G-12: goal content never reaches a log or a trace).
+#
+# This is an allow-list, so it fails closed. A span may carry only the keys listed for it below, and
+# only values that pass the key's rule. The span wrapper (telemetry/__init__.py) leaves out any value
+# that fails. The export filter (telemetry/export.py) checks every finished span against this file
+# again, and drops the whole span on any violation, so a span made outside the wrapper never leaves
+# the process.
+#
+# Rules for every key:
+#   type: string | int | bool | string_list
+#   a string needs either `enum` (the only values allowed) or `regex`. A regex must be closed:
+#   anchored ^...$, made only of plain characters (letters, digits, \. \- \_) and character classes
+#   of letters, digits, ".", "_" and "-" (ranges only inside a-z, A-Z or 0-9), each repeated
+#   {n}, {m,n} or ? times, and able to match at most 64 characters (128 with `hash: true`, lowercase
+#   hex only). No spaces, \D, \x20, [^...], !-~, +, * or {m,}: a value that could hold a sentence
+#   could hold goal text. The loader refuses anything else.
+#   an int needs `min` and `max`.
+#   a string_list needs `enum` (every item must be one of them) and `max_items`.
+# Audit events (the append-only audit_events table, telemetry/audit.py) are defined here too, under
+# `audit_events`: each event type names the span that carries it, and its row's attrs are validated
+# against that span's keys. One definition, one call site (audit.emit), two stores.
+# Adding a key: add it under `attributes` with a rule, then list it under the span that carries it.
+# The tests (backend/tests/test_telemetry.py) walk every emitted key against this file.
+
+version: 1
+
+# The resource every span carries, built directly in code (OTEL_RESOURCE_ATTRIBUTES and resource
+# detectors are ignored: the process detector would add command arguments and user names).
+resource:
+  service.name: { type: string, enum: [goal-coach] }
+  service.version: { type: string, regex: '^[0-9]{1,4}\.[0-9]{1,4}\.[0-9]{1,4}$' }
+  deployment.environment: { type: string, enum: [local, test, dev, staging, production] }
+
+# The span names that may exist, and the keys each may carry.
+spans:
+  coach.turn:
+    - app.session_id
+    - app.turn_index
+    - app.mode
+    - app.coach
+    - app.event
+    - app.step
+    - app.changed
+    - app.reply_kind
+    - app.scope_category
+    - app.fallback_reason
+    - app.guard_rule
+    - app.handover
+    - app.prompt_version
+    - app.duration_ms
+    - app.audit_write_failed
+    - error.type
+  gen_ai.chat:
+    - app.session_id
+    - gen_ai.operation.name
+    - gen_ai.provider.name
+    - gen_ai.request.model
+    - gen_ai.response.model
+    - gen_ai.usage.input_tokens
+    - gen_ai.usage.output_tokens
+    - gen_ai.usage.cache_read.input_tokens
+    - gen_ai.usage.cache_creation.input_tokens
+    - gen_ai.response.finish_reasons
+    - app.effort
+    - app.duration_ms
+    - app.audit_write_failed
+    - error.type
+  # One SuccessFactors token exchange (not a cache hit), any flow: flow, outcome, duration, error class.
+  # Also the audit event sf_token_exchange. Never the user id, the assertion, the signature or the token.
+  sf.token_exchange:
+    - app.sf_flow
+    - app.sf_mode
+    - app.token_outcome
+    - app.duration_ms
+    - app.audit_write_failed
+    - error.type
+  # One short span per audit event that has no turn or model-call span of its own. No duration and no
+  # prompt version: the audit row has its own prompt_version column.
+  audit.app_started:
+    - app.git_sha
+    - app.audit_write_failed
+  audit.session_started:
+    - app.mode
+    - app.coach
+    - app.audit_write_failed
+  audit.draft_proposed:
+    - app.draft_id
+    - app.audit_write_failed
+  audit.draft_outcome:
+    - app.saved_draft_id
+    - app.draft_id
+    - app.link
+    - app.draft_outcome
+    - app.draft_source
+    - app.audit_write_failed
+  audit.out_of_scope_declined:
+    - app.step
+    - app.scope_category
+    - app.audit_write_failed
+  audit.refusal:
+    - app.step
+    - app.fallback_reason
+    - app.audit_write_failed
+  audit.turn_failed:
+    - app.status_class
+    - error.type
+    - app.audit_write_failed
+  audit.handover_to_scripted:
+    - app.step
+    - app.fallback_reason
+    - app.guard_rule
+    - app.audit_write_failed
+  # The kill switch was flipped (python -m app.coach_mode): an operator's label, from and to. Metadata only.
+  audit.coach_mode_changed:
+    - app.operator
+    - app.coach_mode_from
+    - app.coach_mode_to
+    - app.audit_write_failed
+
+# The audit event types, each with the span that carries it. The table's attrs column holds exactly
+# the attributes that span carries, validated against the span's keys above.
+audit_events:
+  app_started: audit.app_started
+  session_started: audit.session_started
+  turn_completed: coach.turn
+  model_call: gen_ai.chat
+  draft_proposed: audit.draft_proposed
+  draft_outcome: audit.draft_outcome
+  out_of_scope_declined: audit.out_of_scope_declined
+  refusal: audit.refusal
+  handover_to_scripted: audit.handover_to_scripted
+  turn_failed: audit.turn_failed
+  sf_token_exchange: sf.token_exchange
+  coach_mode_changed: audit.coach_mode_changed
+
+attributes:
+  # A random id per coach session: uuid4().hex, made for telemetry only, not derived from the
+  # session id, the person or anything else.
+  app.session_id: { type: string, regex: '^[0-9a-f]{32}$' }
+  app.turn_index: { type: int, min: 0, max: 10000 }
+  app.mode: { type: string, enum: [goal, reflect] }
+  app.coach: { type: string, enum: [scripted, live] }
+  app.event: { type: string, enum: [start, choose, chooseMany, text, regenerate, revise, restart] }
+  app.step:
+    type: string
+    enum: [intro, workType, workDetail, focus, focusDetail, measure, draft, reflectProgress, reflectFollowUp, reflectNext, reflectDone]
+  app.changed: { type: bool }
+  # question / answer_then_question / out_of_scope / draft: the live model's reply kind.
+  # scripted: the scripted coach answered (scripted mode, or a fallback). unchanged: invalid event.
+  app.reply_kind: { type: string, enum: [question, answer_then_question, out_of_scope, draft, scripted, unchanged] }
+  app.scope_category: { type: string, enum: [rating_or_evaluation, employment_decision, pay, other_people, sensitive_topic, unrelated] }
+  app.fallback_reason:
+    type: string
+    enum: [invalid_output, input_invalid, refusal, stop_max_tokens, stop_other, timeout, rate_limited, api_error, connection, guard, kill_switch, other]
+  app.guard_rule: { type: string, enum: [step, out_of_five, role_term] }
+  app.handover: { type: bool }
+  # SHA-256 over instructions.md, input.schema.json, output.schema.json and agent_config.yaml.
+  app.prompt_version: { type: string, regex: '^[0-9a-f]{64}$', hash: true }
+  app.duration_ms: { type: int, min: 0, max: 600000 }
+  # Set when an audit row could not be written (a pure event fails open, loudly). Never in a row.
+  app.audit_write_failed: { type: bool }
+  # The commit the app was built from, or `unknown`.
+  app.git_sha: { type: string, regex: '^[0-9a-z]{7,40}$' }
+  # A random id (uuid4().hex) minted by the server when the coach proposes a draft, made for the audit log
+  # only. draft_proposed carries it; the browser echoes it back on save, and draft_outcome carries it
+  # (with the proposing session as its session_id) only when the server verified it: it names a
+  # draft_proposed row of a session this person owns.
+  app.draft_id: { type: string, regex: '^[0-9a-f]{32}$' }
+  # The saved goal's own id (the one the browser made), so a discard or a later save can find its proposal.
+  app.saved_draft_id: { type: string, regex: '^[0-9a-f]{32}$' }
+  # linked: draft_id names a proposal of a session that still existed and was this person's.
+  # proposed: the proposal is proven (a draft_proposed row has the id) but its session is gone (a restart or
+  # a reset), so the person can't be checked any more. unverified: an id was sent but is malformed, unknown,
+  # from someone else's live session, or sent with a self-written goal (the goal is saved all the same).
+  # Absent: no id was sent (a self-written draft) and no earlier save of this goal named a proposal.
+  app.link: { type: string, enum: [linked, proposed, unverified] }
+  # accepted: a coach draft saved as it came. edited: saved after the person changed it. saved: a
+  # draft the person wrote. discarded: a saved draft deleted.
+  app.draft_outcome: { type: string, enum: [accepted, edited, discarded, saved] }
+  # How a coach turn failed: the response status class only, with error.type for the exception's class.
+  app.status_class: { type: string, enum: [4xx, 5xx] }
+  app.draft_source: { type: string, enum: [self, coach, coach-edited] }
+  app.effort: { type: string, enum: [low, medium, high, xhigh, max] }
+  # The kill switch: who flipped it (a short label the operator chose, letters, digits, . _ - only, never a
+  # name taken from a directory) and its value before and after.
+  app.operator: { type: string, regex: '^[A-Za-z0-9._-]{1,32}$' }
+  app.coach_mode_from: { type: string, enum: [live, scripted, coach_off, 'off'] }
+  app.coach_mode_to: { type: string, enum: [live, scripted, coach_off, 'off'] }
+  app.sf_flow: { type: string, enum: [ias, saml-keyvault] }
+  # mock = the in-process fake (demo rows); live = a real SuccessFactors tenant.
+  app.sf_mode: { type: string, enum: [mock, live] }
+  app.token_outcome: { type: string, enum: [issued, refused, unavailable, no_token, not_jwt, no_user_token, subject_mismatch, signing_error, error] }
+  gen_ai.operation.name: { type: string, enum: [chat] }
+  gen_ai.provider.name: { type: string, enum: [anthropic] }
+  gen_ai.request.model: { type: string, regex: '^[a-z0-9.-]{1,64}$' }
+  gen_ai.response.model: { type: string, regex: '^[a-z0-9.-]{1,64}$' }
+  gen_ai.usage.input_tokens: { type: int, min: 0, max: 10000000 }
+  gen_ai.usage.output_tokens: { type: int, min: 0, max: 10000000 }
+  gen_ai.usage.cache_read.input_tokens: { type: int, min: 0, max: 10000000 }
+  gen_ai.usage.cache_creation.input_tokens: { type: int, min: 0, max: 10000000 }
+  gen_ai.response.finish_reasons:
+    type: string_list
+    enum: [end_turn, max_tokens, stop_sequence, tool_use, pause_turn, refusal]
+    max_items: 1
+  # An exception's class name, never its message (str(exc) can echo model output or goal text).
+  # A class not listed here is recorded as `other`.
+  error.type:
+    type: string
+    enum:
+      - APITimeoutError
+      - APIConnectionError
+      - RateLimitError
+      - APIStatusError
+      - BadRequestError
+      - AuthenticationError
+      - PermissionDeniedError
+      - NotFoundError
+      - InternalServerError
+      - LiveFailure
+      - HTTPException
+      - TimeoutError
+      - CancelledError
+      - ValueError
+      - KeyError
+      - TypeError
+      - RuntimeError
+      - ConnectorError
+      - Unavailable
+      - SigningError
+      - other
+
+# Keys that must never appear on any span, whatever the rest of this file says. These are the
+# content-carrying conventions of OpenTelemetry GenAI, OpenInference, Langfuse and MLflow.
+forbidden:
+  - gen_ai.prompt
+  - gen_ai.completion
+  - gen_ai.input.messages
+  - gen_ai.output.messages
+  - gen_ai.system_instructions
+  - gen_ai.tool.call.arguments
+  - gen_ai.tool.call.result
+  - input.value
+  - output.value
+  - langfuse.observation.input
+  - langfuse.observation.output
+  - langfuse.trace.input
+  - langfuse.trace.output
+  - mlflow.spanInputs
+  - mlflow.spanOutputs
+  - exception.message
+  - exception.stacktrace

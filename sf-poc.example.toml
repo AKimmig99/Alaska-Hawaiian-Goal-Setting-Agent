@@ -1,0 +1,72 @@
+# sf-poc.example.toml: copy to sf-poc.toml and fill in. sf-poc.toml is git-ignored.
+# No real values here. None of these is a secret: the private key lives in Key Vault (saml-keyvault) or a file (ias).
+# Run only against the PREVIEW tenant, as the NAMED TEST USER. See backend/app/sfpoc/README.md.
+
+# REQUIRED, no default. The alpha uses saml-keyvault (G-30); ias is supported too.
+token_flow = "saml-keyvault"
+
+# The preview API server (DC41). Config only: never hard-coded.
+sf_api_host = "api41preview.sapsf.com"
+# The SuccessFactors company ID.
+company_id = ""
+# The named test user's SuccessFactors user ID. sf:poc acts as this person and nobody else:
+# under saml-keyvault it mints a token ONLY for this id, and refuses --as any other.
+user_id = ""
+# The ONE goal plan template ID (the Goal_<id> entity) every write goes to.
+test_goal_plan_id = 0
+# The plans the read commands look in. Optional; default is test_goal_plan_id alone.
+# goal_plan_ids = [0]
+# saml-keyvault: the SuccessFactors OAuth client's API key. ias: the IAS application's client id.
+client_id = ""
+# The state a new goal gets in that plan, if "On Track" isn't one of its states.
+# test_goal_state = "On Track"
+# Where reports are written (git-ignored; keep it on an encrypted disk; delete after filing).
+evidence_dir = "evidence/sf-poc"
+
+# ---- saml-keyvault (the alpha) ----------------------------------------------------------------------------------
+# The Key Vault key's full id with version. The private key never leaves the vault: sf:poc asks it to sign one assertion
+# for the test user. Needs `az login` (or a workload identity) with Key Vault Crypto User on that key.
+keyvault_key_id = ""
+# The PEM X.509 certificate (public) registered on the OAuth client: the public half of that key.
+cert_path = ""
+# Issuer and Audience written into the assertion (SAP's guide contradicts itself: confirm both with Alaska).
+saml_issuer = ""
+saml_audience = ""
+
+# ---- ias (supported; documented second) -----------------------------------------------------------------------------
+# Uncomment these and set token_flow = "ias" instead; see the README's IAS section.
+# ias_url = ""                    # https://<tenant>.accounts.ondemand.com
+# private_key_path = ""           # an unencrypted RSA PEM for private-key JWT client authentication (relative paths start here)
+# dependency_name = ""            # the SuccessFactors dependency's name on the IAS application
+# key_id = ""                     # the `kid` the key is registered under, if any
+# user_claim = "login_name"       # the claim that names the SuccessFactors user in the IAS tokens (to confirm)
+# [login]
+# client_id = ""                  # a separate public test application (probably refused at the exchange: see the README)
+# port = 8765                     # register http://localhost:<port>/callback as a redirect URI
+
+# ---- read-surface (A-04): the property names behind LLD-05's two fields ------------------------------------------------------
+[fields]
+goal_description = "name"         # the API guide's name for Goal Description (LLD-05 expects 500)
+measure_of_success = "metric"     # the API guide's name for Measure of Success (LLD-05 expects 1,000)
+
+# ---- check: one field this person's role should NOT be able to read. Remove the section to skip. ------------------------------------
+# [probe]
+# path = "/odata/v2/User('{user_id}')"
+# field = ""
+
+# ---- sensitive (A-06): CON23. The entities and fields to request. Only present / absent / empty / 403 / 404 is recorded. ------------------
+# These are CANDIDATE names from the API reference: Rizing / Alaska to confirm or replace each one. {user_id} becomes the test user's id.
+[[sensitive]]
+label = "compensation"
+path = "/odata/v2/EmpPayCompRecurring?$filter=userId eq '{user_id}'"
+field = "paycompvalue"
+
+[[sensitive]]
+label = "race"
+path = "/odata/v2/PerGlobalInfoUSA?$filter=personIdExternal eq '{user_id}'"
+field = "race1"
+
+[[sensitive]]
+label = "past performance"
+path = "/odata/v2/FormContent?$filter=formDataStatus eq '3'"
+field = "rating"

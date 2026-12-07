@@ -1,0 +1,43 @@
+/* THE FONT SWITCH. Off by default: this file is not linked, so the app runs on Auro's fallback stack
+   (system sans) and the CSP stays same-origin.
+
+   AS Circular and Good OT are Alaska's commercially licensed brand fonts (resource.alaskaair.net).
+   Switching to them needs Alaska's answer on licensing, plus two one-line changes:
+     1. index.html: uncomment the <link rel="stylesheet" href="/fonts/as-circular.css"> line.
+     2. backend/app/security_headers.py: font-src 'self' -> font-src 'self' https://resource.alaskaair.net
+   The rules below are copied unchanged from @aurodesignsystem/webcorestylesheets 13.0.0
+   (dist/bundled/themes/alaska.global.css, the en-us blocks). Expect some layout shift: Circular's
+   metrics differ from the system font. Lives in public/, not src/, because the guard test forbids
+   font-family names in src/. */
+@font-face {
+  font-family: "AS Circular";
+  font-weight: 300;
+  font-style: normal;
+  font-display: fallback;
+  src: url("https://resource.alaskaair.net/en-us/assets/font/ASCircularWeb-Light.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF;
+}
+@font-face {
+  font-family: "AS Circular";
+  font-weight: 450;
+  font-style: normal;
+  font-display: fallback;
+  src: url("https://resource.alaskaair.net/en-us/assets/font/ASCircularWeb-Book.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF;
+}
+@font-face {
+  font-family: "Good OT";
+  font-weight: 450;
+  font-style: normal;
+  font-display: fallback;
+  src: url("https://resource.alaskaair.net/en-us/assets/font/GoodOT-CondNews.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF;
+}
+@font-face {
+  font-family: "Good OT";
+  font-weight: 500;
+  font-style: normal;
+  font-display: fallback;
+  src: url("https://resource.alaskaair.net/en-us/assets/font/GoodOT-CondMedium.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF;
+}

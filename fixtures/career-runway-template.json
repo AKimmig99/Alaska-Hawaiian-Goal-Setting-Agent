@@ -1,0 +1,80 @@
+{
+  "_provenance": "Confirmed 2026-10-28 against the live Create Performance Goal form and the 2026 goal list. DR6, DR7.",
+  "planNameExample": "2026 Delivering Outcomes",
+  "fields": [
+    {
+      "name": "Goal Description",
+      "required": true,
+      "maxLength": 500,
+      "type": "text",
+      "legalScan": true
+    },
+    {
+      "name": "Category",
+      "required": false,
+      "type": "select",
+      "alwaysDefaulted": true
+    },
+    {
+      "name": "Measure of Success",
+      "required": true,
+      "maxLength": 1000,
+      "type": "text",
+      "legalScan": true
+    },
+    {
+      "name": "Start Date",
+      "required": false,
+      "type": "date",
+      "default": "1 January of the plan year"
+    },
+    {
+      "name": "Due Date",
+      "required": true,
+      "type": "date",
+      "default": "31 December of the plan year"
+    },
+    {
+      "name": "Status",
+      "required": true,
+      "type": "select",
+      "default": "Not Started"
+    },
+    {
+      "name": "Initiatives",
+      "required": false,
+      "type": "multiselect"
+    }
+  ],
+  "categories": [
+    {
+      "value": "Business / Strategic Priorities",
+      "hint": "divisional/strategic outcomes"
+    },
+    {
+      "value": "Values & Leadership Principles",
+      "hint": "develop and/or strengthen your how"
+    },
+    {
+      "value": "Skills Development",
+      "hint": "actions to build effectiveness in your role"
+    }
+  ],
+  "statuses": [
+    "Not Started",
+    "On Track",
+    "Completed",
+    "Deprioritized"
+  ],
+  "initiatives": [
+    "Invest in our People and Culture",
+    "Generate Durable Financial Performance",
+    "Deliver a Remarkable Travel Experience",
+    "Be Best in Class Operators"
+  ],
+  "_rules": [
+    "Category and Initiatives are picklists with stable IDs. Show the exact label text; the user cannot edit the options.",
+    "Enforce the character limits in this application, not at paste time. Silent truncation in Career Runway is worse than a deliberate shorten.",
+    "Both free-text fields carry a Legal Scan action in Career Runway. Warn the person so they are not surprised."
+  ]
+}

@@ -1,0 +1,598 @@
+# aquasec/trivy:0.75.0 on goal-coach:smoke (sha256:4b4e1d02b14b50144792b026e97e42699afae1ccc4b498270b313cd17469c52c)
+# 2026-12-03T20:24:07Z
+## vulnerabilities, HIGH and CRITICAL, fixed or not (no-fix findings are in the base OS and have no patched version yet)
+
+Report Summary
+
+┌──────────────────────────────────────────────────────────────────────────────────┬────────────┬─────────────────┐
+│                                      Target                                      │    Type    │ Vulnerabilities │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ /scan/image.tar (debian 13.8)                                                    │   debian   │       53        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.14/site-packages/alembic-1.20.1.dist-info/METADATA          │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.14/site-packages/annotated_doc-0.0.7.dist-info/METADATA     │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.14/site-packages/annotated_types-0.8.0.dist-info/METADATA   │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.14/site-packages/anthropic-2.3.0.dist-info/METADATA         │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.14/site-packages/anyio-4.16.0.dist-info/METADATA            │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.14/site-packages/azure_core-1.41.0.dist-info/METADATA       │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.14/site-packages/azure_identity-1.27.0.dist-info/METADATA   │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.14/site-packages/azure_keyvault_keys-4.12.0.dist-info/META- │ python-pkg │        0        │
+│ DATA                                                                             │            │                 │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.14/site-packages/certifi-2026.10.18.dist-info/METADATA      │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.14/site-packages/cffi-2.1.1.dist-info/METADATA              │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.14/site-packages/charset_normalizer-3.5.1.dist-info/METADA- │ python-pkg │        0        │
+│ TA                                                                               │            │                 │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.14/site-packages/click-8.5.1.dist-info/METADATA             │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.14/site-packages/cryptography-50.0.2.dist-info/METADATA     │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.14/site-packages/docstring_parser-0.18.0.dist-info/METADATA │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.14/site-packages/et_xmlfile-2.0.0.dist-info/METADATA        │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.14/site-packages/fastapi-0.162.0.dist-info/METADATA         │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.14/site-packages/googleapis_common_protos-1.76.0.dist-info- │ python-pkg │        0        │
+│ /METADATA                                                                        │            │                 │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.14/site-packages/h11-0.16.0.dist-info/METADATA              │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.14/site-packages/httpcore-1.0.9.dist-info/METADATA          │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.14/site-packages/httpcore2-2.16.0.dist-info/METADATA        │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.14/site-packages/httpx-0.28.1.dist-info/METADATA            │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.14/site-packages/httpx2-2.16.0.dist-info/METADATA           │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.14/site-packages/idna-3.19.dist-info/METADATA               │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.14/site-packages/isodate-0.7.2.dist-info/METADATA           │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.14/site-packages/jiter-0.19.0.dist-info/METADATA            │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.14/site-packages/lxml-6.1.3.dist-info/METADATA              │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.14/site-packages/mako-1.4.3.dist-info/METADATA              │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.14/site-packages/markupsafe-3.0.4.dist-info/METADATA        │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.14/site-packages/msal-1.39.0.dist-info/METADATA             │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.14/site-packages/msal_extensions-1.3.1.dist-info/METADATA   │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.14/site-packages/openpyxl-3.1.5.dist-info/METADATA          │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.14/site-packages/opentelemetry_api-1.45.1.dist-info/METADA- │ python-pkg │        0        │
+│ TA                                                                               │            │                 │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.14/site-packages/opentelemetry_exporter_http_transport-0.6- │ python-pkg │        0        │
+│ 6b1.dist-info/METADATA                                                           │            │                 │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.14/site-packages/opentelemetry_exporter_otlp_common-0.66b1- │ python-pkg │        0        │
+│ .dist-info/METADATA                                                              │            │                 │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.14/site-packages/opentelemetry_exporter_otlp_proto_common-- │ python-pkg │        0        │
+│ 1.45.1.dist-info/METADATA                                                        │            │                 │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.14/site-packages/opentelemetry_exporter_otlp_proto_http-1.- │ python-pkg │        0        │
+│ 45.1.dist-info/METADATA                                                          │            │                 │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.14/site-packages/opentelemetry_proto-1.45.1.dist-info/META- │ python-pkg │        0        │
+│ DATA                                                                             │            │                 │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.14/site-packages/opentelemetry_sdk-1.45.1.dist-info/METADA- │ python-pkg │        0        │
+│ TA                                                                               │            │                 │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.14/site-packages/opentelemetry_semantic_conventions-0.66b1- │ python-pkg │        0        │
+│ .dist-info/METADATA                                                              │            │                 │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.14/site-packages/protobuf-6.33.6.dist-info/METADATA         │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.14/site-packages/pycparser-3.12.dist-info/METADATA          │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.14/site-packages/pydantic-2.14.1.dist-info/METADATA         │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.14/site-packages/pydantic_core-2.50.1.dist-info/METADATA    │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.14/site-packages/pyjwt-2.15.1.dist-info/METADATA            │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.14/site-packages/pyodbc-5.5.0.dist-info/METADATA            │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.14/site-packages/pyyaml-6.0.3.dist-info/METADATA            │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.14/site-packages/requests-2.34.2.dist-info/METADATA         │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.14/site-packages/signxml-5.3.0.dist-info/METADATA           │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.14/site-packages/sniffio-1.3.1.dist-info/METADATA           │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.14/site-packages/sqlalchemy-2.1.6.dist-info/METADATA        │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.14/site-packages/starlette-1.10.0.dist-info/METADATA        │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.14/site-packages/truststore-0.10.5.dist-info/METADATA       │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.14/site-packages/typing_extensions-4.16.0.dist-info/METADA- │ python-pkg │        0        │
+│ TA                                                                               │            │                 │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.14/site-packages/typing_inspection-0.4.5.dist-info/METADATA │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.14/site-packages/urllib3-2.8.0.dist-info/METADATA           │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.14/site-packages/uvicorn-0.54.0.dist-info/METADATA          │ python-pkg │        0        │
+└──────────────────────────────────────────────────────────────────────────────────┴────────────┴─────────────────┘
+Legend:
+- '-': Not scanned
+- '0': Clean (no security findings detected)
+
+## secret scan (informational: the vulnerability gate below is what fails the run)
+
+Report Summary
+
+┌──────────────────────────────────────────────────────────────────────────────────┬────────────┬─────────┐
+│                                      Target                                      │    Type    │ Secrets │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────┤
+│ /scan/image.tar (debian 13.8)                                                    │   debian   │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────┤
+│ opt/venv/lib/python3.14/site-packages/alembic-1.20.1.dist-info/METADATA          │ python-pkg │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────┤
+│ opt/venv/lib/python3.14/site-packages/annotated_doc-0.0.7.dist-info/METADATA     │ python-pkg │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────┤
+│ opt/venv/lib/python3.14/site-packages/annotated_types-0.8.0.dist-info/METADATA   │ python-pkg │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────┤
+│ opt/venv/lib/python3.14/site-packages/anthropic-2.3.0.dist-info/METADATA         │ python-pkg │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────┤
+│ opt/venv/lib/python3.14/site-packages/anyio-4.16.0.dist-info/METADATA            │ python-pkg │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────┤
+│ opt/venv/lib/python3.14/site-packages/azure_core-1.41.0.dist-info/METADATA       │ python-pkg │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────┤
+│ opt/venv/lib/python3.14/site-packages/azure_identity-1.27.0.dist-info/METADATA   │ python-pkg │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────┤
+│ opt/venv/lib/python3.14/site-packages/azure_keyvault_keys-4.12.0.dist-info/META- │ python-pkg │    -    │
+│ DATA                                                                             │            │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────┤
+│ opt/venv/lib/python3.14/site-packages/certifi-2026.10.18.dist-info/METADATA      │ python-pkg │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────┤
+│ opt/venv/lib/python3.14/site-packages/cffi-2.1.1.dist-info/METADATA              │ python-pkg │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────┤
+│ opt/venv/lib/python3.14/site-packages/charset_normalizer-3.5.1.dist-info/METADA- │ python-pkg │    -    │
+│ TA                                                                               │            │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────┤
+│ opt/venv/lib/python3.14/site-packages/click-8.5.1.dist-info/METADATA             │ python-pkg │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────┤
+│ opt/venv/lib/python3.14/site-packages/cryptography-50.0.2.dist-info/METADATA     │ python-pkg │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────┤
+│ opt/venv/lib/python3.14/site-packages/docstring_parser-0.18.0.dist-info/METADATA │ python-pkg │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────┤
+│ opt/venv/lib/python3.14/site-packages/et_xmlfile-2.0.0.dist-info/METADATA        │ python-pkg │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────┤
+│ opt/venv/lib/python3.14/site-packages/fastapi-0.162.0.dist-info/METADATA         │ python-pkg │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────┤
+│ opt/venv/lib/python3.14/site-packages/googleapis_common_protos-1.76.0.dist-info- │ python-pkg │    -    │
+│ /METADATA                                                                        │            │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────┤
+│ opt/venv/lib/python3.14/site-packages/h11-0.16.0.dist-info/METADATA              │ python-pkg │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────┤
+│ opt/venv/lib/python3.14/site-packages/httpcore-1.0.9.dist-info/METADATA          │ python-pkg │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────┤
+│ opt/venv/lib/python3.14/site-packages/httpcore2-2.16.0.dist-info/METADATA        │ python-pkg │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────┤
+│ opt/venv/lib/python3.14/site-packages/httpx-0.28.1.dist-info/METADATA            │ python-pkg │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────┤
+│ opt/venv/lib/python3.14/site-packages/httpx2-2.16.0.dist-info/METADATA           │ python-pkg │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────┤
+│ opt/venv/lib/python3.14/site-packages/idna-3.19.dist-info/METADATA               │ python-pkg │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────┤
+│ opt/venv/lib/python3.14/site-packages/isodate-0.7.2.dist-info/METADATA           │ python-pkg │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────┤
+│ opt/venv/lib/python3.14/site-packages/jiter-0.19.0.dist-info/METADATA            │ python-pkg │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────┤
+│ opt/venv/lib/python3.14/site-packages/lxml-6.1.3.dist-info/METADATA              │ python-pkg │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────┤
+│ opt/venv/lib/python3.14/site-packages/mako-1.4.3.dist-info/METADATA              │ python-pkg │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────┤
+│ opt/venv/lib/python3.14/site-packages/markupsafe-3.0.4.dist-info/METADATA        │ python-pkg │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────┤
+│ opt/venv/lib/python3.14/site-packages/msal-1.39.0.dist-info/METADATA             │ python-pkg │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────┤
+│ opt/venv/lib/python3.14/site-packages/msal_extensions-1.3.1.dist-info/METADATA   │ python-pkg │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────┤
+│ opt/venv/lib/python3.14/site-packages/openpyxl-3.1.5.dist-info/METADATA          │ python-pkg │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────┤
+│ opt/venv/lib/python3.14/site-packages/opentelemetry_api-1.45.1.dist-info/METADA- │ python-pkg │    -    │
+│ TA                                                                               │            │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────┤
+│ opt/venv/lib/python3.14/site-packages/opentelemetry_exporter_http_transport-0.6- │ python-pkg │    -    │
+│ 6b1.dist-info/METADATA                                                           │            │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────┤
+│ opt/venv/lib/python3.14/site-packages/opentelemetry_exporter_otlp_common-0.66b1- │ python-pkg │    -    │
+│ .dist-info/METADATA                                                              │            │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────┤
+│ opt/venv/lib/python3.14/site-packages/opentelemetry_exporter_otlp_proto_common-- │ python-pkg │    -    │
+│ 1.45.1.dist-info/METADATA                                                        │            │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────┤
+│ opt/venv/lib/python3.14/site-packages/opentelemetry_exporter_otlp_proto_http-1.- │ python-pkg │    -    │
+│ 45.1.dist-info/METADATA                                                          │            │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────┤
+│ opt/venv/lib/python3.14/site-packages/opentelemetry_proto-1.45.1.dist-info/META- │ python-pkg │    -    │
+│ DATA                                                                             │            │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────┤
+│ opt/venv/lib/python3.14/site-packages/opentelemetry_sdk-1.45.1.dist-info/METADA- │ python-pkg │    -    │
+│ TA                                                                               │            │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────┤
+│ opt/venv/lib/python3.14/site-packages/opentelemetry_semantic_conventions-0.66b1- │ python-pkg │    -    │
+│ .dist-info/METADATA                                                              │            │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────┤
+│ opt/venv/lib/python3.14/site-packages/protobuf-6.33.6.dist-info/METADATA         │ python-pkg │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────┤
+│ opt/venv/lib/python3.14/site-packages/pycparser-3.12.dist-info/METADATA          │ python-pkg │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────┤
+│ opt/venv/lib/python3.14/site-packages/pydantic-2.14.1.dist-info/METADATA         │ python-pkg │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────┤
+│ opt/venv/lib/python3.14/site-packages/pydantic_core-2.50.1.dist-info/METADATA    │ python-pkg │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────┤
+│ opt/venv/lib/python3.14/site-packages/pyjwt-2.15.1.dist-info/METADATA            │ python-pkg │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────┤
+│ opt/venv/lib/python3.14/site-packages/pyodbc-5.5.0.dist-info/METADATA            │ python-pkg │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────┤
+│ opt/venv/lib/python3.14/site-packages/pyyaml-6.0.3.dist-info/METADATA            │ python-pkg │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────┤
+│ opt/venv/lib/python3.14/site-packages/requests-2.34.2.dist-info/METADATA         │ python-pkg │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────┤
+│ opt/venv/lib/python3.14/site-packages/signxml-5.3.0.dist-info/METADATA           │ python-pkg │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────┤
+│ opt/venv/lib/python3.14/site-packages/sniffio-1.3.1.dist-info/METADATA           │ python-pkg │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────┤
+│ opt/venv/lib/python3.14/site-packages/sqlalchemy-2.1.6.dist-info/METADATA        │ python-pkg │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────┤
+│ opt/venv/lib/python3.14/site-packages/starlette-1.10.0.dist-info/METADATA        │ python-pkg │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────┤
+│ opt/venv/lib/python3.14/site-packages/truststore-0.10.5.dist-info/METADATA       │ python-pkg │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────┤
+│ opt/venv/lib/python3.14/site-packages/typing_extensions-4.16.0.dist-info/METADA- │ python-pkg │    -    │
+│ TA                                                                               │            │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────┤
+│ opt/venv/lib/python3.14/site-packages/typing_inspection-0.4.5.dist-info/METADATA │ python-pkg │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────┤
+│ opt/venv/lib/python3.14/site-packages/urllib3-2.8.0.dist-info/METADATA           │ python-pkg │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────┤
+│ opt/venv/lib/python3.14/site-packages/uvicorn-0.54.0.dist-info/METADATA          │ python-pkg │    -    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────┤
+│ /opt/venv/lib/python3.14/site-packages/anthropic/resources/beta/agents/__pycach- │    text    │    2    │
+│ e__/agents.cpython-314.pyc                                                       │            │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────┤
+│ /opt/venv/lib/python3.14/site-packages/anthropic/resources/beta/agents/agents.py │    text    │    4    │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────┤
+│ /opt/venv/lib/python3.14/site-packages/anthropic/types/beta/agent_create_params- │    text    │    1    │
+│ .py                                                                              │            │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────┤
+│ /opt/venv/lib/python3.14/site-packages/anthropic/types/beta/agent_update_params- │    text    │    1    │
+│ .py                                                                              │            │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────┤
+│ /opt/venv/lib/python3.14/site-packages/anthropic/types/beta/beta_managed_agents- │    text    │    1    │
+│ _agent.py                                                                        │            │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────┤
+│ /opt/venv/lib/python3.14/site-packages/anthropic/types/beta/beta_managed_agents- │    text    │    1    │
+│ _session_agent.py                                                                │            │         │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────┤
+│ /opt/venv/lib/python3.14/site-packages/anthropic/types/beta/beta_managed_agents- │    text    │    1    │
+│ _session_thread_agent.py                                                         │            │         │
+└──────────────────────────────────────────────────────────────────────────────────┴────────────┴─────────┘
+Legend:
+- '-': Not scanned
+- '0': Clean (no security findings detected)
+
+
+/opt/venv/lib/python3.14/site-packages/anthropic/resources/beta/agents/__pycache__/agents.cpython-314.pyc (secrets)
+===================================================================================================================
+Total: 2 (UNKNOWN: 0, LOW: 0, MEDIUM: 0, HIGH: 0, CRITICAL: 2)
+
+CRITICAL: Google (gcp-service-account)
+════════════════════════════════════════
+Google (GCP) Service-account
+────────────────────────────────────────
+
+
+CRITICAL: Google (gcp-service-account)
+════════════════════════════════════════
+Google (GCP) Service-account
+────────────────────────────────────────
+
+
+
+/opt/venv/lib/python3.14/site-packages/anthropic/resources/beta/agents/agents.py (secrets)
+==========================================================================================
+Total: 4 (UNKNOWN: 0, LOW: 0, MEDIUM: 0, HIGH: 0, CRITICAL: 4)
+
+CRITICAL: Google (gcp-service-account)
+════════════════════════════════════════
+Google (GCP) Service-account
+────────────────────────────────────────
+ /opt/venv/lib/python3.14/site-packages/anthropic/resources/beta/agents/agents.py:106 (offset: 4341 bytes) (added by 'COPY /opt/venv /opt/venv # buildkit')
+────────────────────────────────────────
+ 104   
+ 105             execution_identity: Execution principal for runs of this agent. Omitting it, sending null,
+ 106 [               sending `{*************************}` stores the default.
+ 107   
+────────────────────────────────────────
+
+
+CRITICAL: Google (gcp-service-account)
+════════════════════════════════════════
+Google (GCP) Service-account
+────────────────────────────────────────
+ /opt/venv/lib/python3.14/site-packages/anthropic/resources/beta/agents/agents.py:286 (offset: 12004 bytes) (added by 'COPY /opt/venv /opt/venv # buildkit')
+────────────────────────────────────────
+ 284   
+ 285             execution_identity: Execution principal for runs of this agent. Full replacement. Omit to 
+ 286 [               send null or `{*************************}` to restore the default.
+ 287   
+────────────────────────────────────────
+
+
+CRITICAL: Google (gcp-service-account)
+════════════════════════════════════════
+Google (GCP) Service-account
+────────────────────────────────────────
+ /opt/venv/lib/python3.14/site-packages/anthropic/resources/beta/agents/agents.py:592 (offset: 25355 bytes) (added by 'COPY /opt/venv /opt/venv # buildkit')
+────────────────────────────────────────
+ 590   
+ 591             execution_identity: Execution principal for runs of this agent. Omitting it, sending null,
+ 592 [               sending `{*************************}` stores the default.
+ 593   
+────────────────────────────────────────
+
+
+CRITICAL: Google (gcp-service-account)
+════════════════════════════════════════
+Google (GCP) Service-account
+────────────────────────────────────────
+ /opt/venv/lib/python3.14/site-packages/anthropic/resources/beta/agents/agents.py:772 (offset: 33042 bytes) (added by 'COPY /opt/venv /opt/venv # buildkit')
+────────────────────────────────────────
+ 770   
+ 771             execution_identity: Execution principal for runs of this agent. Full replacement. Omit to 
+ 772 [               send null or `{*************************}` to restore the default.
+ 773   
+────────────────────────────────────────
+
+
+
+/opt/venv/lib/python3.14/site-packages/anthropic/types/beta/agent_create_params.py (secrets)
+============================================================================================
+Total: 1 (UNKNOWN: 0, LOW: 0, MEDIUM: 0, HIGH: 0, CRITICAL: 1)
+
+CRITICAL: Google (gcp-service-account)
+════════════════════════════════════════
+Google (GCP) Service-account
+────────────────────────────────────────
+ /opt/venv/lib/python3.14/site-packages/anthropic/types/beta/agent_create_params.py:39 (offset: 1704 bytes) (added by 'COPY /opt/venv /opt/venv # buildkit')
+────────────────────────────────────────
+  37       """Execution principal for runs of this agent.
+  38   
+  39 [     Omitting it, sending null, or sending `{*************************}` stores the
+  40       default.
+────────────────────────────────────────
+
+
+
+/opt/venv/lib/python3.14/site-packages/anthropic/types/beta/agent_update_params.py (secrets)
+============================================================================================
+Total: 1 (UNKNOWN: 0, LOW: 0, MEDIUM: 0, HIGH: 0, CRITICAL: 1)
+
+CRITICAL: Google (gcp-service-account)
+════════════════════════════════════════
+Google (GCP) Service-account
+────────────────────────────────────────
+ /opt/venv/lib/python3.14/site-packages/anthropic/types/beta/agent_update_params.py:27 (offset: 1381 bytes) (added by 'COPY /opt/venv /opt/venv # buildkit')
+────────────────────────────────────────
+  25       """Execution principal for runs of this agent.
+  26   
+  27 [     Full replacement. Omit to preserve; send null or `{*************************}`
+  28       to restore the default.
+────────────────────────────────────────
+
+
+
+/opt/venv/lib/python3.14/site-packages/anthropic/types/beta/beta_managed_agents_agent.py (secrets)
+==================================================================================================
+Total: 1 (UNKNOWN: 0, LOW: 0, MEDIUM: 0, HIGH: 0, CRITICAL: 1)
+
+CRITICAL: Google (gcp-service-account)
+════════════════════════════════════════
+Google (GCP) Service-account
+────────────────────────────────────────
+ /opt/venv/lib/python3.14/site-packages/anthropic/types/beta/beta_managed_agents_agent.py:44 (offset: 1717 bytes) (added by 'COPY /opt/venv /opt/venv # buildkit')
+────────────────────────────────────────
+  42       """Execution principal for runs of this agent.
+  43   
+  44 [     Always present; `{*************************}` when runs carry no customer-named
+  45       principal.
+────────────────────────────────────────
+
+
+
+/opt/venv/lib/python3.14/site-packages/anthropic/types/beta/beta_managed_agents_session_agent.py (secrets)
+==========================================================================================================
+Total: 1 (UNKNOWN: 0, LOW: 0, MEDIUM: 0, HIGH: 0, CRITICAL: 1)
+
+CRITICAL: Google (gcp-service-account)
+════════════════════════════════════════
+Google (GCP) Service-account
+────────────────────────────────────────
+ /opt/venv/lib/python3.14/site-packages/anthropic/types/beta/beta_managed_agents_session_agent.py:40 (offset: 1643 bytes) (added by 'COPY /opt/venv /opt/venv # buildkit')
+────────────────────────────────────────
+  38       """Execution principal snapshotted from the agent at session creation.
+  39   
+  40 [     Always present; `{*************************}` when runs carry no customer-named
+  41       principal.
+────────────────────────────────────────
+
+
+
+/opt/venv/lib/python3.14/site-packages/anthropic/types/beta/beta_managed_agents_session_thread_agent.py (secrets)
+=================================================================================================================
+Total: 1 (UNKNOWN: 0, LOW: 0, MEDIUM: 0, HIGH: 0, CRITICAL: 1)
+
+CRITICAL: Google (gcp-service-account)
+════════════════════════════════════════
+Google (GCP) Service-account
+────────────────────────────────────────
+ /opt/venv/lib/python3.14/site-packages/anthropic/types/beta/beta_managed_agents_session_thread_agent.py:39 (offset: 1651 bytes) (added by 'COPY /opt/venv /opt/venv # buildkit')
+────────────────────────────────────────
+  37       """Execution principal snapshotted from the agent at session creation.
+  38   
+  39 [     Always present; `{*************************}` when runs carry no customer-named
+  40       principal.
+────────────────────────────────────────
+
+
+## gate: fixable HIGH and CRITICAL vulnerabilities (--ignore-unfixed), exit 1 on any
+
+Report Summary
+
+┌──────────────────────────────────────────────────────────────────────────────────┬────────────┬─────────────────┐
+│                                      Target                                      │    Type    │ Vulnerabilities │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ /scan/image.tar (debian 13.8)                                                    │   debian   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.14/site-packages/alembic-1.20.1.dist-info/METADATA          │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.14/site-packages/annotated_doc-0.0.7.dist-info/METADATA     │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.14/site-packages/annotated_types-0.8.0.dist-info/METADATA   │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.14/site-packages/anthropic-2.3.0.dist-info/METADATA         │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.14/site-packages/anyio-4.16.0.dist-info/METADATA            │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.14/site-packages/azure_core-1.41.0.dist-info/METADATA       │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.14/site-packages/azure_identity-1.27.0.dist-info/METADATA   │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.14/site-packages/azure_keyvault_keys-4.12.0.dist-info/META- │ python-pkg │        0        │
+│ DATA                                                                             │            │                 │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.14/site-packages/certifi-2026.10.18.dist-info/METADATA      │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.14/site-packages/cffi-2.1.1.dist-info/METADATA              │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.14/site-packages/charset_normalizer-3.5.1.dist-info/METADA- │ python-pkg │        0        │
+│ TA                                                                               │            │                 │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.14/site-packages/click-8.5.1.dist-info/METADATA             │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.14/site-packages/cryptography-50.0.2.dist-info/METADATA     │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.14/site-packages/docstring_parser-0.18.0.dist-info/METADATA │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.14/site-packages/et_xmlfile-2.0.0.dist-info/METADATA        │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.14/site-packages/fastapi-0.162.0.dist-info/METADATA         │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.14/site-packages/googleapis_common_protos-1.76.0.dist-info- │ python-pkg │        0        │
+│ /METADATA                                                                        │            │                 │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.14/site-packages/h11-0.16.0.dist-info/METADATA              │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.14/site-packages/httpcore-1.0.9.dist-info/METADATA          │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.14/site-packages/httpcore2-2.16.0.dist-info/METADATA        │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.14/site-packages/httpx-0.28.1.dist-info/METADATA            │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.14/site-packages/httpx2-2.16.0.dist-info/METADATA           │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.14/site-packages/idna-3.19.dist-info/METADATA               │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.14/site-packages/isodate-0.7.2.dist-info/METADATA           │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.14/site-packages/jiter-0.19.0.dist-info/METADATA            │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.14/site-packages/lxml-6.1.3.dist-info/METADATA              │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.14/site-packages/mako-1.4.3.dist-info/METADATA              │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.14/site-packages/markupsafe-3.0.4.dist-info/METADATA        │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.14/site-packages/msal-1.39.0.dist-info/METADATA             │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.14/site-packages/msal_extensions-1.3.1.dist-info/METADATA   │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.14/site-packages/openpyxl-3.1.5.dist-info/METADATA          │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.14/site-packages/opentelemetry_api-1.45.1.dist-info/METADA- │ python-pkg │        0        │
+│ TA                                                                               │            │                 │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.14/site-packages/opentelemetry_exporter_http_transport-0.6- │ python-pkg │        0        │
+│ 6b1.dist-info/METADATA                                                           │            │                 │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.14/site-packages/opentelemetry_exporter_otlp_common-0.66b1- │ python-pkg │        0        │
+│ .dist-info/METADATA                                                              │            │                 │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.14/site-packages/opentelemetry_exporter_otlp_proto_common-- │ python-pkg │        0        │
+│ 1.45.1.dist-info/METADATA                                                        │            │                 │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.14/site-packages/opentelemetry_exporter_otlp_proto_http-1.- │ python-pkg │        0        │
+│ 45.1.dist-info/METADATA                                                          │            │                 │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.14/site-packages/opentelemetry_proto-1.45.1.dist-info/META- │ python-pkg │        0        │
+│ DATA                                                                             │            │                 │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.14/site-packages/opentelemetry_sdk-1.45.1.dist-info/METADA- │ python-pkg │        0        │
+│ TA                                                                               │            │                 │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.14/site-packages/opentelemetry_semantic_conventions-0.66b1- │ python-pkg │        0        │
+│ .dist-info/METADATA                                                              │            │                 │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.14/site-packages/protobuf-6.33.6.dist-info/METADATA         │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.14/site-packages/pycparser-3.12.dist-info/METADATA          │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.14/site-packages/pydantic-2.14.1.dist-info/METADATA         │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.14/site-packages/pydantic_core-2.50.1.dist-info/METADATA    │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.14/site-packages/pyjwt-2.15.1.dist-info/METADATA            │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.14/site-packages/pyodbc-5.5.0.dist-info/METADATA            │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.14/site-packages/pyyaml-6.0.3.dist-info/METADATA            │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.14/site-packages/requests-2.34.2.dist-info/METADATA         │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.14/site-packages/signxml-5.3.0.dist-info/METADATA           │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.14/site-packages/sniffio-1.3.1.dist-info/METADATA           │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.14/site-packages/sqlalchemy-2.1.6.dist-info/METADATA        │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.14/site-packages/starlette-1.10.0.dist-info/METADATA        │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.14/site-packages/truststore-0.10.5.dist-info/METADATA       │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.14/site-packages/typing_extensions-4.16.0.dist-info/METADA- │ python-pkg │        0        │
+│ TA                                                                               │            │                 │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.14/site-packages/typing_inspection-0.4.5.dist-info/METADATA │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.14/site-packages/urllib3-2.8.0.dist-info/METADATA           │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ opt/venv/lib/python3.14/site-packages/uvicorn-0.54.0.dist-info/METADATA          │ python-pkg │        0        │
+└──────────────────────────────────────────────────────────────────────────────────┴────────────┴─────────────────┘
+Legend:
+- '-': Not scanned
+- '0': Clean (no security findings detected)
+
+RESULT: no fixable HIGH or CRITICAL vulnerabilities

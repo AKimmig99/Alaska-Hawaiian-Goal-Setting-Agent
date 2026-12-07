@@ -1,0 +1,117 @@
+{
+  "_provenance": "Guide to Writing SMART Goals, supplied by Cristina Rose 2026-11-04. Quoted verbatim.",
+  "_rule": "Not every goal needs all five elements. The guide: 'ask whether each of the elements below would improve the clarity for that goal. Note that not all goals need to have all five elements.' Do not score out of five, do not block, do not badge a goal as failing SMART. See CON19.",
+  "elements": [
+    {
+      "letter": "S",
+      "name": "Specific",
+      "definition": "Clearly defines the expected outcome or deliverable",
+      "prompt": "Specific goals answer the what, why, who, where, when and how."
+    },
+    {
+      "letter": "M",
+      "name": "Measurable",
+      "definition": "Can be measured objectively to determine the level of achievement",
+      "prompt": "If a goal doesn't have a quantifiable measure, how do we know when we achieve success?"
+    },
+    {
+      "letter": "A",
+      "name": "Achievable/Actionable",
+      "definition": "Challenging and doable",
+      "prompt": "Stretch the goal to attain greater business results, but still within reach. Some parts of a goal may require support from others and may be partially out of your control."
+    },
+    {
+      "letter": "R",
+      "name": "Relevant",
+      "definition": "Aligns and connects to business priorities and/or career goals",
+      "prompt": "If you are unclear, ask your manager to help clarify how your goals connect to the broader picture."
+    },
+    {
+      "letter": "T",
+      "name": "Time-Bound",
+      "definition": "Sets a realistic and explicit timeframe",
+      "prompt": "Assign an end date to provide everyone a clear target of when the goal will be accomplished."
+    }
+  ],
+  "specificActionVerbs": [
+    "Oversee",
+    "Coordinate",
+    "Direct",
+    "Administer",
+    "Implement",
+    "Evaluate",
+    "Provide",
+    "Maintain",
+    "Supervise",
+    "Update",
+    "Transition",
+    "Reconcile",
+    "Manage",
+    "Upgrade",
+    "Establish",
+    "Dispatch",
+    "Plan",
+    "Develop",
+    "Write",
+    "Produce",
+    "Support",
+    "Create",
+    "Process",
+    "Generate"
+  ],
+  "measurementDataTypes": [
+    "Quality/accuracy rates",
+    "Amounts produced",
+    "Revenue generated",
+    "Costs reduced",
+    "Turnaround times, timeliness",
+    "Time saved",
+    "Productivity rates",
+    "Customer satisfaction",
+    "Other stakeholder feedback (peers, direct reports)"
+  ],
+  "measurementCollectionMethods": [
+    "Automated reports",
+    "Audits, tests, inspections",
+    "Surveys (of customers and other stakeholders)",
+    "Work products, samples",
+    "Feedback",
+    "Observation",
+    "Other documentation"
+  ],
+  "examplePairs": [
+    {
+      "weak": "Deliver world class customer service.",
+      "smart": "Implement process improvement changes which raise Customer Satisfaction scores 5 points over a nine-month period and reduce the customer service call waiting time by 20% to enable us to deliver world class customer service",
+      "illustrates": "S",
+      "domain": "commercial"
+    },
+    {
+      "weak": "Generate sales leads",
+      "smart": "Increase our client retention rate by 25 percent in six months by conducting a customer focus campaign to learn where to add value for large accounts",
+      "illustrates": "M",
+      "domain": "commercial"
+    },
+    {
+      "weak": "Run the report in two days instead of four days",
+      "smart": "Increase efficiency in the workplace Program X by 10 percent by the end of Quarter 3 by implementing continuous improvement so our team can process and complete at least 95 percent of our deliverables on time each period",
+      "illustrates": "A",
+      "domain": "operational",
+      "note": "Source frames the weak version as too easily attainable."
+    },
+    {
+      "weak": "Email a meeting link to at least 10 team members and 3 vendors per month so we can increase conversions",
+      "smart": "Increase conversions on our Product Y landing page by 10 percent by using testing protocol on five conversion-focused elements to identify which is most likely to increase results",
+      "illustrates": "R",
+      "domain": "commercial",
+      "note": "Source frames the weak version as a task missing relevance."
+    },
+    {
+      "weak": "Launch Program Z",
+      "smart": "Develop growth opportunities by creating a detailed development matrix by the end of June and implement the new Program Z in Q3",
+      "illustrates": "T",
+      "domain": "operational"
+    }
+  ],
+  "_bias_warning": "Three of the five pairs are commercial; the other two are tagged operational but use placeholder subjects (\"Program X\", \"Program Z\"), so none of the five shows what run-the-business work sounds like. Few-shot prompting on these alone teaches the model that a goal is about revenue, and the pilot population is management across functions. Balance with the run-the-business examples in this directory before using them as the only examples. See R79."
+}

@@ -1,0 +1,4 @@
+-r requirements.txt
+pytest==9.1.1
+# Coverage for SonarQube (Cobertura XML): `npm run test:api:cov`.
+pytest-cov==7.1.0

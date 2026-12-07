@@ -1,0 +1,55 @@
+# goals-nudge: clock-triggered (LLD-04). PLACEHOLDER: the nudge job isn't built yet, so for now it runs the infra
+# probe as goals-nudge, which proves this identity can read the database and CANNOT sign. When the real job
+# exists, swap the image for the app image and the command for its entrypoint; keep the service account.
+# Suspended: trigger by hand with `kubectl create job --from=cronjob/goals-nudge nudge-1 -n goals`.
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: goals-nudge
+  namespace: ${NAMESPACE}
+spec:
+  schedule: "0 9 * * 1"
+  suspend: true
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 0
+      activeDeadlineSeconds: 600
+      ttlSecondsAfterFinished: 86400
+      template:
+        metadata:
+          labels:
+            app: goals-nudge
+            azure.workload.identity/use: "true"
+        spec:
+          serviceAccountName: goals-nudge
+          automountServiceAccountToken: false
+          restartPolicy: Never
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 10001
+            runAsGroup: 10001
+            seccompProfile: { type: RuntimeDefault }
+          containers:
+            - name: nudge
+              image: ${PROBE_IMAGE}
+              env:
+                - { name: PROBE_WORKLOAD, value: goals-nudge }
+                - { name: PROBE_EXPECT_SIGN, value: denied }
+                - { name: PROBE_EXPECT_WRITE, value: "no" }
+                - { name: PROBE_KEY_ID, value: "${SF_KEY_ID}" }
+                - { name: PROBE_SQL_SERVER, value: "${SQL_SERVER}" }
+                - { name: PROBE_SQL_DATABASE, value: "${SQL_DATABASE}" }
+              resources:
+                requests: { cpu: 50m, memory: 128Mi }
+                limits: { cpu: 500m, memory: 256Mi }
+              securityContext:
+                allowPrivilegeEscalation: false
+                readOnlyRootFilesystem: true
+                capabilities: { drop: ["ALL"] }
+              volumeMounts:
+                - { name: tmp, mountPath: /tmp }
+          volumes:
+            - { name: tmp, emptyDir: {} }

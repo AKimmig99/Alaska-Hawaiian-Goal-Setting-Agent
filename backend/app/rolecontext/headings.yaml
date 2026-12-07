@@ -1,0 +1,40 @@
+# Which JD headings the cleaner keeps. Everything under any other heading (pay, total rewards, benefits,
+# about the company, ...) is dropped. Synonyms are compared after normalisation (case, punctuation and
+# spacing do not matter). A synonym may appear under one section only; unknown keys are errors.
+# Edit here, not in Python. Override the file with JD_HEADINGS_FILE.
+
+# Each kept section is cut at a word boundary at this many characters.
+max_section_chars: 1500
+
+headings:
+  summary:
+    - summary
+    - job summary
+    - role summary
+    - position summary
+    - purpose
+    - overview
+    - about the role
+    - about the job
+    - role purpose
+  responsibilities:
+    - responsibilities
+    - key responsibilities
+    - main responsibilities
+    - duties
+    - key duties
+    - what you will do
+    - what you ll do
+    - accountabilities
+    - key accountabilities
+  skills:
+    - skills
+    - skills and qualifications
+    - skills and experience
+    - qualifications
+    - minimum qualifications
+    - requirements
+    - minimum requirements
+    - what you bring
+    - what you ll bring
+    - experience and skills

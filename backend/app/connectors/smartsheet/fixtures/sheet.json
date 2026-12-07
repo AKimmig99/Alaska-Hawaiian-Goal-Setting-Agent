@@ -1,0 +1,783 @@
+{
+ "_provenance": "Invented for the demo, in Smartsheet API 2.0 shapes. Not read from Smartsheet; not Alaska's plan. Column titles are assumptions until Alaska names the real ones.",
+ "id": 4583173393803140,
+ "name": "FY27 Enterprise Outcomes and L1 Plans (MOCK)",
+ "version": 412,
+ "totalRowCount": 13,
+ "accessLevel": "VIEWER",
+ "permalink": "https://app.smartsheet.mock.invalid/sheets/MOCK",
+ "createdAt": "2026-09-14T17:02:11Z",
+ "modifiedAt": "2026-11-02T22:41:09Z",
+ "rows": [
+  {
+   "id": 1129878437382111,
+   "rowNumber": 1,
+   "expanded": true,
+   "createdAt": "2026-09-14T17:05:00Z",
+   "modifiedAt": "2026-10-30T18:12:44Z",
+   "cells": [
+    {
+     "columnId": 7960873114331012,
+     "value": "Run a reliable, on-time operation",
+     "displayValue": "Run a reliable, on-time operation"
+    },
+    {
+     "columnId": 642523719853956,
+     "value": "EO-01",
+     "displayValue": "EO-01"
+    },
+    {
+     "columnId": 5146123347224452,
+     "value": "Outcome",
+     "displayValue": "Outcome"
+    },
+    {
+     "columnId": 2894323533539204,
+     "value": 2027,
+     "displayValue": "2027"
+    },
+    {
+     "columnId": 7397923160909700
+    },
+    {
+     "columnId": 1768423626696580,
+     "value": "On-time departures at or above the 2027 plan",
+     "displayValue": "On-time departures at or above the 2027 plan"
+    },
+    {
+     "columnId": 6272023254067076
+    },
+    {
+     "columnId": 4020223440381828,
+     "value": "Chief Operating Officer",
+     "displayValue": "Chief Operating Officer"
+    },
+    {
+     "columnId": 8523823067752324,
+     "value": "On Track",
+     "displayValue": "On Track"
+    },
+    {
+     "columnId": 205473719519108
+    },
+    {
+     "columnId": 4709073346889604
+    },
+    {
+     "columnId": 2457273533204356,
+     "value": "mock.owner@example.invalid",
+     "displayValue": "mock.owner@example.invalid"
+    }
+   ]
+  },
+  {
+   "id": 1129878437383222,
+   "rowNumber": 2,
+   "expanded": true,
+   "createdAt": "2026-09-14T17:05:00Z",
+   "modifiedAt": "2026-10-30T18:12:44Z",
+   "cells": [
+    {
+     "columnId": 7960873114331012,
+     "value": "Cargo capacity and bookings visible to every sales region",
+     "displayValue": "Cargo capacity and bookings visible to every sales region"
+    },
+    {
+     "columnId": 642523719853956,
+     "value": "L1-01",
+     "displayValue": "L1-01"
+    },
+    {
+     "columnId": 5146123347224452,
+     "value": "Initiative",
+     "displayValue": "Initiative"
+    },
+    {
+     "columnId": 2894323533539204
+    },
+    {
+     "columnId": 7397923160909700,
+     "value": "A shared capacity and bookings view for the sales team at Seattle first, then the other regions.",
+     "displayValue": "A shared capacity and bookings view for the sales team at Seattle first, then the other regions."
+    },
+    {
+     "columnId": 1768423626696580
+    },
+    {
+     "columnId": 6272023254067076,
+     "value": "Commercial",
+     "displayValue": "Commercial"
+    },
+    {
+     "columnId": 4020223440381828,
+     "value": "Vice President, Commercial Sales",
+     "displayValue": "Vice President, Commercial Sales"
+    },
+    {
+     "columnId": 8523823067752324,
+     "value": "On Track",
+     "displayValue": "On Track"
+    },
+    {
+     "columnId": 205473719519108
+    },
+    {
+     "columnId": 4709073346889604,
+     "value": "2027-09-30"
+    },
+    {
+     "columnId": 2457273533204356,
+     "value": "mock.owner@example.invalid",
+     "displayValue": "mock.owner@example.invalid"
+    }
+   ],
+   "parentId": 1129878437382111
+  },
+  {
+   "id": 1129878437384333,
+   "rowNumber": 3,
+   "expanded": true,
+   "createdAt": "2026-09-14T17:05:00Z",
+   "modifiedAt": "2026-10-30T18:12:44Z",
+   "cells": [
+    {
+     "columnId": 7960873114331012,
+     "value": "Pilot the shared capacity view with the Seattle sales team",
+     "displayValue": "Pilot the shared capacity view with the Seattle sales team"
+    },
+    {
+     "columnId": 642523719853956,
+     "value": "M-01-1",
+     "displayValue": "M-01-1"
+    },
+    {
+     "columnId": 5146123347224452,
+     "value": "Milestone",
+     "displayValue": "Milestone"
+    },
+    {
+     "columnId": 2894323533539204
+    },
+    {
+     "columnId": 7397923160909700
+    },
+    {
+     "columnId": 1768423626696580
+    },
+    {
+     "columnId": 6272023254067076
+    },
+    {
+     "columnId": 4020223440381828
+    },
+    {
+     "columnId": 8523823067752324,
+     "value": "On Track",
+     "displayValue": "On Track"
+    },
+    {
+     "columnId": 205473719519108,
+     "value": "Q1",
+     "displayValue": "Q1"
+    },
+    {
+     "columnId": 4709073346889604,
+     "value": "2027-03-31"
+    },
+    {
+     "columnId": 2457273533204356
+    }
+   ],
+   "parentId": 1129878437383222
+  },
+  {
+   "id": 1129878437385444,
+   "rowNumber": 4,
+   "expanded": true,
+   "createdAt": "2026-09-14T17:05:00Z",
+   "modifiedAt": "2026-10-30T18:12:44Z",
+   "cells": [
+    {
+     "columnId": 7960873114331012,
+     "value": "Extend the view to two more sales regions",
+     "displayValue": "Extend the view to two more sales regions"
+    },
+    {
+     "columnId": 642523719853956,
+     "value": "M-01-2",
+     "displayValue": "M-01-2"
+    },
+    {
+     "columnId": 5146123347224452,
+     "value": "Milestone",
+     "displayValue": "Milestone"
+    },
+    {
+     "columnId": 2894323533539204
+    },
+    {
+     "columnId": 7397923160909700
+    },
+    {
+     "columnId": 1768423626696580
+    },
+    {
+     "columnId": 6272023254067076
+    },
+    {
+     "columnId": 4020223440381828
+    },
+    {
+     "columnId": 8523823067752324,
+     "value": "Not Started",
+     "displayValue": "Not Started"
+    },
+    {
+     "columnId": 205473719519108,
+     "value": "Q2",
+     "displayValue": "Q2"
+    },
+    {
+     "columnId": 4709073346889604,
+     "value": "2027-06-30"
+    },
+    {
+     "columnId": 2457273533204356
+    }
+   ],
+   "parentId": 1129878437383222
+  },
+  {
+   "id": 1129878437386555,
+   "rowNumber": 5,
+   "expanded": true,
+   "createdAt": "2026-09-14T17:05:00Z",
+   "modifiedAt": "2026-10-30T18:12:44Z",
+   "cells": [
+    {
+     "columnId": 7960873114331012,
+     "value": "Trusted operational data",
+     "displayValue": "Trusted operational data"
+    },
+    {
+     "columnId": 642523719853956,
+     "value": "L1-02",
+     "displayValue": "L1-02"
+    },
+    {
+     "columnId": 5146123347224452,
+     "value": "Initiative",
+     "displayValue": "Initiative"
+    },
+    {
+     "columnId": 2894323533539204
+    },
+    {
+     "columnId": 7397923160909700,
+     "value": "Fewer data incidents and fresher feeds for operations reporting.",
+     "displayValue": "Fewer data incidents and fresher feeds for operations reporting."
+    },
+    {
+     "columnId": 1768423626696580
+    },
+    {
+     "columnId": 6272023254067076,
+     "value": "Technology",
+     "displayValue": "Technology"
+    },
+    {
+     "columnId": 4020223440381828,
+     "value": "Vice President, Data & Analytics",
+     "displayValue": "Vice President, Data & Analytics"
+    },
+    {
+     "columnId": 8523823067752324,
+     "value": "At Risk",
+     "displayValue": "At Risk"
+    },
+    {
+     "columnId": 205473719519108
+    },
+    {
+     "columnId": 4709073346889604,
+     "value": "2027-12-31"
+    },
+    {
+     "columnId": 2457273533204356,
+     "value": "mock.owner@example.invalid",
+     "displayValue": "mock.owner@example.invalid"
+    }
+   ],
+   "parentId": 1129878437382111
+  },
+  {
+   "id": 1129878437387666,
+   "rowNumber": 6,
+   "expanded": true,
+   "createdAt": "2026-09-14T17:05:00Z",
+   "modifiedAt": "2026-10-30T18:12:44Z",
+   "cells": [
+    {
+     "columnId": 7960873114331012,
+     "value": "Automated quality checks on the five most-used feeds",
+     "displayValue": "Automated quality checks on the five most-used feeds"
+    },
+    {
+     "columnId": 642523719853956,
+     "value": "M-02-1",
+     "displayValue": "M-02-1"
+    },
+    {
+     "columnId": 5146123347224452,
+     "value": "Milestone",
+     "displayValue": "Milestone"
+    },
+    {
+     "columnId": 2894323533539204
+    },
+    {
+     "columnId": 7397923160909700
+    },
+    {
+     "columnId": 1768423626696580
+    },
+    {
+     "columnId": 6272023254067076
+    },
+    {
+     "columnId": 4020223440381828
+    },
+    {
+     "columnId": 8523823067752324,
+     "value": "Not Started",
+     "displayValue": "Not Started"
+    },
+    {
+     "columnId": 205473719519108,
+     "value": "Q2",
+     "displayValue": "Q2"
+    },
+    {
+     "columnId": 4709073346889604,
+     "value": "2027-06-30"
+    },
+    {
+     "columnId": 2457273533204356
+    }
+   ],
+   "parentId": 1129878437386555
+  },
+  {
+   "id": 1129878437388777,
+   "rowNumber": 7,
+   "expanded": true,
+   "createdAt": "2026-09-14T17:05:00Z",
+   "modifiedAt": "2026-10-30T18:12:44Z",
+   "cells": [
+    {
+     "columnId": 7960873114331012,
+     "value": "Deliver a remarkable guest experience",
+     "displayValue": "Deliver a remarkable guest experience"
+    },
+    {
+     "columnId": 642523719853956,
+     "value": "EO-02",
+     "displayValue": "EO-02"
+    },
+    {
+     "columnId": 5146123347224452,
+     "value": "Outcome",
+     "displayValue": "Outcome"
+    },
+    {
+     "columnId": 2894323533539204,
+     "value": 2027,
+     "displayValue": "2027"
+    },
+    {
+     "columnId": 7397923160909700
+    },
+    {
+     "columnId": 1768423626696580,
+     "value": "Guest satisfaction at or above the 2027 target",
+     "displayValue": "Guest satisfaction at or above the 2027 target"
+    },
+    {
+     "columnId": 6272023254067076
+    },
+    {
+     "columnId": 4020223440381828,
+     "value": "Chief Commercial Officer",
+     "displayValue": "Chief Commercial Officer"
+    },
+    {
+     "columnId": 8523823067752324,
+     "value": "Not Started",
+     "displayValue": "Not Started"
+    },
+    {
+     "columnId": 205473719519108
+    },
+    {
+     "columnId": 4709073346889604
+    },
+    {
+     "columnId": 2457273533204356,
+     "value": "mock.owner@example.invalid",
+     "displayValue": "mock.owner@example.invalid"
+    }
+   ]
+  },
+  {
+   "id": 1129878437389888,
+   "rowNumber": 8,
+   "expanded": true,
+   "createdAt": "2026-09-14T17:05:00Z",
+   "modifiedAt": "2026-10-30T18:12:44Z",
+   "cells": [
+    {
+     "columnId": 7960873114331012,
+     "value": "Customer care during irregular operations",
+     "displayValue": "Customer care during irregular operations"
+    },
+    {
+     "columnId": 642523719853956,
+     "value": "L1-03",
+     "displayValue": "L1-03"
+    },
+    {
+     "columnId": 5146123347224452,
+     "value": "Initiative",
+     "displayValue": "Initiative"
+    },
+    {
+     "columnId": 2894323533539204
+    },
+    {
+     "columnId": 7397923160909700,
+     "value": "Clear, early updates and practical help for corporate and cargo customers when plans change.",
+     "displayValue": "Clear, early updates and practical help for corporate and cargo customers when plans change."
+    },
+    {
+     "columnId": 1768423626696580
+    },
+    {
+     "columnId": 6272023254067076,
+     "value": "Commercial",
+     "displayValue": "Commercial"
+    },
+    {
+     "columnId": 4020223440381828,
+     "value": "Vice President, Commercial Sales",
+     "displayValue": "Vice President, Commercial Sales"
+    },
+    {
+     "columnId": 8523823067752324,
+     "value": "Not Started",
+     "displayValue": "Not Started"
+    },
+    {
+     "columnId": 205473719519108
+    },
+    {
+     "columnId": 4709073346889604,
+     "value": "2027-12-31"
+    },
+    {
+     "columnId": 2457273533204356
+    }
+   ],
+   "parentId": 1129878437388777
+  },
+  {
+   "id": 1129878437390999,
+   "rowNumber": 9,
+   "expanded": true,
+   "createdAt": "2026-09-14T17:05:00Z",
+   "modifiedAt": "2026-10-30T18:12:44Z",
+   "cells": [
+    {
+     "columnId": 7960873114331012,
+     "value": "Shared disruption-update template for account managers",
+     "displayValue": "Shared disruption-update template for account managers"
+    },
+    {
+     "columnId": 642523719853956,
+     "value": "M-03-1",
+     "displayValue": "M-03-1"
+    },
+    {
+     "columnId": 5146123347224452,
+     "value": "Milestone",
+     "displayValue": "Milestone"
+    },
+    {
+     "columnId": 2894323533539204
+    },
+    {
+     "columnId": 7397923160909700
+    },
+    {
+     "columnId": 1768423626696580
+    },
+    {
+     "columnId": 6272023254067076
+    },
+    {
+     "columnId": 4020223440381828
+    },
+    {
+     "columnId": 8523823067752324,
+     "value": "Not Started",
+     "displayValue": "Not Started"
+    },
+    {
+     "columnId": 205473719519108,
+     "value": "Q3",
+     "displayValue": "Q3"
+    },
+    {
+     "columnId": 4709073346889604,
+     "value": "2027-09-30"
+    },
+    {
+     "columnId": 2457273533204356
+    }
+   ],
+   "parentId": 1129878437389888
+  },
+  {
+   "id": 1129878437392110,
+   "rowNumber": 10,
+   "expanded": true,
+   "createdAt": "2026-09-14T17:05:00Z",
+   "modifiedAt": "2026-10-30T18:12:44Z",
+   "cells": [
+    {
+     "columnId": 7960873114331012,
+     "value": "Invest in our people",
+     "displayValue": "Invest in our people"
+    },
+    {
+     "columnId": 642523719853956,
+     "value": "EO-03",
+     "displayValue": "EO-03"
+    },
+    {
+     "columnId": 5146123347224452,
+     "value": "Outcome",
+     "displayValue": "Outcome"
+    },
+    {
+     "columnId": 2894323533539204,
+     "value": 2027,
+     "displayValue": "2027"
+    },
+    {
+     "columnId": 7397923160909700
+    },
+    {
+     "columnId": 1768423626696580,
+     "value": "Engagement and capability goals met across divisions",
+     "displayValue": "Engagement and capability goals met across divisions"
+    },
+    {
+     "columnId": 6272023254067076
+    },
+    {
+     "columnId": 4020223440381828,
+     "value": "Chief People Officer",
+     "displayValue": "Chief People Officer"
+    },
+    {
+     "columnId": 8523823067752324,
+     "value": "On Track",
+     "displayValue": "On Track"
+    },
+    {
+     "columnId": 205473719519108
+    },
+    {
+     "columnId": 4709073346889604
+    },
+    {
+     "columnId": 2457273533204356
+    }
+   ]
+  },
+  {
+   "id": 1129878437393221,
+   "rowNumber": 11,
+   "expanded": true,
+   "createdAt": "2026-09-14T17:05:00Z",
+   "modifiedAt": "2026-10-30T18:12:44Z",
+   "cells": [
+    {
+     "columnId": 7960873114331012,
+     "value": "AI and data skills for technical teams",
+     "displayValue": "AI and data skills for technical teams"
+    },
+    {
+     "columnId": 642523719853956,
+     "value": "L1-04",
+     "displayValue": "L1-04"
+    },
+    {
+     "columnId": 5146123347224452,
+     "value": "Initiative",
+     "displayValue": "Initiative"
+    },
+    {
+     "columnId": 2894323533539204
+    },
+    {
+     "columnId": 7397923160909700,
+     "value": "A shared learning path and one hands-on project per team.",
+     "displayValue": "A shared learning path and one hands-on project per team."
+    },
+    {
+     "columnId": 1768423626696580
+    },
+    {
+     "columnId": 6272023254067076,
+     "value": "Technology",
+     "displayValue": "Technology"
+    },
+    {
+     "columnId": 4020223440381828,
+     "value": "Chief Information Officer",
+     "displayValue": "Chief Information Officer"
+    },
+    {
+     "columnId": 8523823067752324,
+     "value": "On Track",
+     "displayValue": "On Track"
+    },
+    {
+     "columnId": 205473719519108
+    },
+    {
+     "columnId": 4709073346889604,
+     "value": "2027-12-31"
+    },
+    {
+     "columnId": 2457273533204356
+    }
+   ],
+   "parentId": 1129878437392110
+  },
+  {
+   "id": 1129878437394332,
+   "rowNumber": 12,
+   "expanded": true,
+   "createdAt": "2026-09-14T17:05:00Z",
+   "modifiedAt": "2026-10-30T18:12:44Z",
+   "cells": [
+    {
+     "columnId": 7960873114331012,
+     "value": "Learning path open to every technical team",
+     "displayValue": "Learning path open to every technical team"
+    },
+    {
+     "columnId": 642523719853956,
+     "value": "M-04-1",
+     "displayValue": "M-04-1"
+    },
+    {
+     "columnId": 5146123347224452,
+     "value": "Milestone",
+     "displayValue": "Milestone"
+    },
+    {
+     "columnId": 2894323533539204
+    },
+    {
+     "columnId": 7397923160909700
+    },
+    {
+     "columnId": 1768423626696580
+    },
+    {
+     "columnId": 6272023254067076
+    },
+    {
+     "columnId": 4020223440381828
+    },
+    {
+     "columnId": 8523823067752324,
+     "value": "On Track",
+     "displayValue": "On Track"
+    },
+    {
+     "columnId": 205473719519108,
+     "value": "Q1",
+     "displayValue": "Q1"
+    },
+    {
+     "columnId": 4709073346889604,
+     "value": "2027-03-31"
+    },
+    {
+     "columnId": 2457273533204356
+    }
+   ],
+   "parentId": 1129878437393221
+  },
+  {
+   "id": 1129878437395443,
+   "rowNumber": 13,
+   "expanded": true,
+   "createdAt": "2026-09-14T17:05:00Z",
+   "modifiedAt": "2026-10-30T18:12:44Z",
+   "cells": [
+    {
+     "columnId": 7960873114331012,
+     "value": "#CIRCULAR REFERENCE",
+     "displayValue": "#CIRCULAR REFERENCE"
+    },
+    {
+     "columnId": 642523719853956,
+     "value": "L1-05",
+     "displayValue": "L1-05"
+    },
+    {
+     "columnId": 5146123347224452,
+     "value": "Initiative",
+     "displayValue": "Initiative"
+    },
+    {
+     "columnId": 2894323533539204
+    },
+    {
+     "columnId": 7397923160909700
+    },
+    {
+     "columnId": 1768423626696580
+    },
+    {
+     "columnId": 6272023254067076,
+     "value": "People",
+     "displayValue": "People"
+    },
+    {
+     "columnId": 4020223440381828
+    },
+    {
+     "columnId": 8523823067752324,
+     "value": "Not Started",
+     "displayValue": "Not Started"
+    },
+    {
+     "columnId": 205473719519108
+    },
+    {
+     "columnId": 4709073346889604
+    },
+    {
+     "columnId": 2457273533204356
+    }
+   ],
+   "parentId": 1129878437392110
+  }
+ ]
+}

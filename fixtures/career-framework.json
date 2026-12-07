@@ -1,0 +1,126 @@
+{
+  "_provenance": "Career Map_Framework (summary)_1 28 20.xlsx, sheet 'Role Mapping Framework Detail', supplied by Cristina Rose 2026-10-29. Quoted verbatim.",
+  "_note": "Criteria are defined per STAGE, not per step. The framework cannot distinguish P1 from P2. Any sizing claim the agent makes must be at stage level; see DR20 and 13 - Functional Design.",
+  "tracks": {
+    "professional": {
+      "label": "Professional",
+      "stages": [
+        "CORE",
+        "PROFESSIONAL",
+        "ADVANCED_PROFESSIONAL"
+      ]
+    },
+    "leader": {
+      "label": "People Leader",
+      "stages": [
+        "LEADERSHIP",
+        "SENIOR_LEADERSHIP",
+        "ENTERPRISE_LEADERSHIP"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "id": "CORE",
+      "code": "C",
+      "track": "professional",
+      "steps": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "keyQuestions": [
+        "Is the work performed by this role highly repetitive and straight forward?",
+        "Does the work require daily supervision?"
+      ],
+      "keyElements": [
+        "Work requires delivering repetitive, straightforward tasks and assignments",
+        "Work focuses on daily tasks with occasional work on projects and tasks with a >1-week horizon",
+        "Work requires providing input into process improvement within own area",
+        "Roughly 80% routine"
+      ]
+    },
+    {
+      "id": "PROFESSIONAL",
+      "code": "P",
+      "track": "professional",
+      "steps": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "keyQuestions": [
+        "Is the work performed by this role beyond daily tasks into weekly or project-related work?",
+        "Do the decisions made by this role impact the work of others?",
+        "Does the work require working with direction and monitoring of progress vs direct supervision?"
+      ],
+      "keyElements": [
+        "Begins to get work done through others - guiding, influencing, coaching",
+        "Solves complex, ambiguous problems in creative, effective ways with solutions challenging to achieve",
+        "Subject-matter expert within company for discipline or process; makes daily decisions for discipline in line with established strategy",
+        "General direction, little or no supervision on weekly tasks"
+      ]
+    },
+    {
+      "id": "ADVANCED_PROFESSIONAL",
+      "code": "AP",
+      "track": "professional",
+      "steps": [
+        "AP1",
+        "AP2",
+        "AP3"
+      ],
+      "keyQuestions": [
+        "Is the role seen as the Single Process Owner or Lead Subject Matter Expert across the company for established discipline?",
+        "Does the role make decision about their area of expertise?",
+        "Does the role influence across the company in area of expertise?"
+      ],
+      "keyElements": [
+        "Innovates and designs completely new patterns, structures, processes, or technologies that position company with a long-term competitive advantage",
+        "Develops designs and solutions to completely novel problems that are considered internal competitive advantage or sets standards for the industry"
+      ]
+    },
+    {
+      "id": "LEADERSHIP",
+      "code": "L",
+      "track": "leader",
+      "steps": [
+        "L1",
+        "L2",
+        "L3"
+      ],
+      "keyQuestions": [
+        "Does the role supervise or direct the work of others?",
+        "Does the role get work done through others?",
+        "Does the role direct the work of others - what, when or how other do their work?"
+      ],
+      "keyElements": []
+    },
+    {
+      "id": "SENIOR_LEADERSHIP",
+      "code": "SL",
+      "track": "leader",
+      "steps": [
+        "SL1",
+        "SL2"
+      ],
+      "keyQuestions": [
+        "Does the role require making decisions about strategy and long-term direction?",
+        "Does the role manage work across multiple functions or disciplines?",
+        "Is the role directly accountable to a senior or enterprise leader for a budget?"
+      ],
+      "keyElements": []
+    },
+    {
+      "id": "ENTERPRISE_LEADERSHIP",
+      "code": "EL",
+      "track": "leader",
+      "steps": [
+        "EL"
+      ],
+      "keyQuestions": [],
+      "keyElements": [],
+      "_note": "Present for completeness. No criteria recorded in the source sheet."
+    }
+  ]
+}

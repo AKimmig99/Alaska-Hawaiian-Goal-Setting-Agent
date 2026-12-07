@@ -1,0 +1,61 @@
+# goals-refresh: clock-triggered (LLD-04). Same image as goals-web, different command, different service account.
+# It has NO SuccessFactors setting and its identity has NO role on the signing key: the job itself refuses to
+# start if it sees one (con18.startup_check_cron), and Azure refuses the sign call if it tried anyway.
+# Suspended: trigger by hand with `kubectl create job --from=cronjob/goals-refresh refresh-1 -n goals`.
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: goals-refresh
+  namespace: ${NAMESPACE}
+spec:
+  schedule: "0 3 1 * *" # about monthly (LLD-04)
+  suspend: true
+  concurrencyPolicy: Forbid # an overrunning refresh must not start a second copy
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 1
+      activeDeadlineSeconds: 1800
+      ttlSecondsAfterFinished: 86400
+      template:
+        metadata:
+          labels:
+            app: goals-refresh
+            azure.workload.identity/use: "true"
+        spec:
+          serviceAccountName: goals-refresh
+          automountServiceAccountToken: false
+          restartPolicy: Never
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 10001
+            runAsGroup: 10001
+            fsGroup: 10001
+            seccompProfile: { type: RuntimeDefault }
+          containers:
+            - name: refresh
+              image: ${APP_IMAGE}
+              # --fake: the in-process fake JD library. Live needs Alaska's Graph certificate (docs/role-context/CUTOVER.md),
+              # mounted on THIS CronJob only.
+              command: ["python", "-m", "app.jobs.refresh_content", "--fake"]
+              env:
+                - { name: GOAL_COACH_ENV, value: nonprod } # see 30-goals-web.yaml
+                - { name: GOAL_COACH_DB_URL_FILE, value: /etc/goals/db-url }
+                - { name: GOAL_COACH_DB_AUTH, value: entra } # see 30-goals-web.yaml
+                - { name: TELEMETRY_ENVIRONMENT, value: scratch }
+              resources:
+                requests: { cpu: 100m, memory: 256Mi }
+                limits: { cpu: "1", memory: 512Mi }
+              securityContext:
+                allowPrivilegeEscalation: false
+                readOnlyRootFilesystem: true
+                capabilities: { drop: ["ALL"] }
+              volumeMounts:
+                - { name: var, mountPath: /app/var }
+                - { name: tmp, mountPath: /tmp }
+                - { name: db, mountPath: /etc/goals, readOnly: true }
+          volumes:
+            - { name: var, emptyDir: {} }
+            - { name: tmp, emptyDir: {} }
+            - { name: db, configMap: { name: goals-db } }

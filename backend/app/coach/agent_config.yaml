@@ -1,0 +1,1228 @@
+# The scripted goal coach's words and shapes, in one place.
+#
+# Everything the coach says, asks, offers and drafts lives here, and so do the request and response
+# shapes of the coach's API. The Python in backend/app/coach/ only runs the conversation: it reads
+# this file once at startup, checks it, and stops with a message naming the key if anything is
+# missing, misspelled or of the wrong type. How to edit it: backend/README.md.
+#
+# Placeholders. Text in {braces} is filled in when the coach speaks. Each kind of text accepts only
+# the placeholders named in its section comment; any other {name} is refused at startup. To show a
+# literal brace, don't: no text here needs one.
+#
+# Rules this file must keep (CLAUDE.md, "Product rules"): no score, pass/fail or count out of five;
+# never a career step ("C3", "P2"), only the stage; exact Career Runway labels for categories and
+# initiatives; never say a draft is "filed", "synced" or "sent". backend/tests check all of these
+# against every scripted path, so run `npm run test:api` after an edit.
+#
+# YAML tips: quote a value that contains ": " or starts with a quote, "{", "[" or "*"; a bare
+# yes/no/on/off is read as true/false (and refused where text is expected). Keys must be unique.
+
+version: 1
+
+# Limits the coach enforces. The UI shows the same free-text limit.
+limits:
+  free_text_max: 90 # longest free-text answer; longer text is rejected, never cut
+  multi_max: 3 # most options the person can pick on a "multi" question
+
+# How long the scripted coach "thinks" before a reply lands, in milliseconds.
+pace:
+  first_draft_ms: 1700 # the reply that brings the first draft
+  base_ms: 450 # any other reply: base + per_word * words in the reply, capped at max
+  per_word_ms: 14
+  max_ms: 1400
+  reduced_motion_ms: 250 # every reply, for people who prefer reduced motion
+
+# ---------------------------------------------------------------------------------------------
+# The goal coach: five questions, then a draft.
+# ---------------------------------------------------------------------------------------------
+goal_coach:
+  # The conversation's steps, in order. The state machine (state_machine.py) moves between them,
+  # so these names are fixed: renaming one needs a code change, and startup checks they match.
+  steps: [intro, workType, workDetail, focus, focusDetail, measure, draft]
+  # The work types and focus areas every role family answers, in display order (focus areas are
+  # shown with the role's suggested focus first). Each needs an entry in every role profile.
+  work_types: [rhythm, project, run]
+  focus_areas: [interpersonal, technical, leadership, operational]
+  # What the coach says. intro: {first} (the person's first name). measure: {manager} (their
+  # manager's first name). The rest take no placeholders.
+  messages:
+    intro: "Hi {first}. I'll ask about your work first, not about goals: five quick questions, then I'll draft one goal you can use, change or set aside. Nothing is applied unless you choose it."
+    work_type: Which of these sounds most like where your effort goes?
+    focus: Thanks. What would you like this goal to build?
+    revise_focus: Sure. Your work answers stay as they are. What would you like this goal to build?
+    measure: Last one. How would you, or {manager}, know it's working?
+    measure_placeholder: Or say how you would know
+    draft: Here's a first draft. # followed by the stage sizing note, when there is one
+    another_angle: Here's another angle on the same answers.
+    wrapped: That's every angle I have scripted for these answers. Changing your focus or detail will give you something different.
+    suggested_tag: Common for your role # tag on the role's suggested focus card
+
+  # How a draft is put together (goal_drafts.py).
+  draft:
+    status: Not Started # Career Runway Status label
+    # Career Runway Category for each focus area (exact labels).
+    category_by_focus:
+      interpersonal: Values & Leadership Principles
+      technical: Skills Development
+      leadership: Values & Leadership Principles
+      operational: Business / Strategic Priorities
+    # The draft's "Where this came from" lines. stage: {stage}. guide_with_measure: {data_type},
+    # {collection} (from the chosen measure). guide is used when the person typed their own measure.
+    provenance:
+      answers: Your answers
+      stage: "Career framework: {stage} stage"
+      guide: Alaska's Guide to Writing SMART Goals
+      guide_with_measure: "Alaska's Guide to Writing SMART Goals: {data_type}; {collection}"
+    # The measure used when the person types their own. line: {text} (what they typed);
+    # method: {manager}.
+    own_measure:
+      line: I can show progress on {text}, compared with where I started the year
+      method: the evidence I agree with {manager}
+      data_type: Other stakeholder feedback (peers, direct reports)
+      collection: Other documentation
+
+# ---------------------------------------------------------------------------------------------
+# Career stages (stage_sizing.py). Sizing is by stage only, never step (DR20).
+# ---------------------------------------------------------------------------------------------
+# name: how the stage is written. quote: which verbatim line of fixtures/career-framework.json
+# characterizes the stage (list: keyElements or keyQuestions; index from 0), or null for none.
+# sizing_why: per role family, how every draft template for that stage reflects it. It must stay
+# true of every template in goal_templates and reflection.next_steps for that family
+# (test_goal_drafts.py checks). null: no sizing note for the stage.
+stages:
+  CORE:
+    name: Core
+    quote: { list: keyElements, index: 2 }
+    sizing_why:
+      data-engineering: this draft includes sharing what works with your team
+      people-hr: this draft includes sharing what works with your team
+      commercial-sales: this draft includes sharing what works with your team
+  PROFESSIONAL:
+    name: Professional
+    quote: { list: keyElements, index: 0 }
+    sizing_why:
+      data-engineering: the measure includes walking teammates through the pattern
+      people-hr: the measure includes walking teammates through the pattern
+      commercial-sales: the measure includes walking teammates through the pattern
+  ADVANCED_PROFESSIONAL:
+    name: Advanced Professional
+    quote: { list: keyElements, index: 0 }
+    sizing_why:
+      data-engineering: the measure includes walking teammates through the pattern
+      people-hr: the measure includes walking teammates through the pattern
+      commercial-sales: the measure includes walking teammates through the pattern
+  LEADERSHIP:
+    # Leaders use their team's question set in this demo, so this says what those templates do.
+    name: Leadership
+    quote: { list: keyQuestions, index: 0 }
+    sizing_why:
+      data-engineering: the measure includes walking teammates through the pattern
+      people-hr: the measure includes walking teammates through the pattern
+      commercial-sales: the measure includes walking teammates through the pattern
+  SENIOR_LEADERSHIP:
+    name: Senior Leadership
+    quote: { list: keyQuestions, index: 0 }
+    sizing_why:
+      data-engineering: the measure includes walking teammates through the pattern
+      people-hr: the measure includes walking teammates through the pattern
+      commercial-sales: the measure includes walking teammates through the pattern
+  ENTERPRISE_LEADERSHIP:
+    name: Enterprise Leadership
+    quote: null
+    sizing_why: null
+
+# The stage wording. label: {stage}. The sizing notes: {stage}, {quote}, {why}; "asks" is used when
+# the quote is a question (ends in "?"), "describes" otherwise.
+stage_text:
+  label: "{stage} stage"
+  sizing_note_describes: "It's sized for {stage}-stage work: Alaska's framework describes that stage as '{quote}', so {why}."
+  sizing_note_asks: "It's sized for {stage}-stage work: Alaska's framework asks of that stage, '{quote}', so {why}."
+
+# ---------------------------------------------------------------------------------------------
+# SMART observations (smart_observations.py). Observations only: never a score, a count, a pass or
+# a fail (CON19). Each element shows `present` when it is visibly there, else `offer`.
+# offer: {prompt} (that element's prompt from fixtures/smart-guidance.json, verbatim).
+# ---------------------------------------------------------------------------------------------
+smart:
+  closing: Not every goal needs all five. Alaska's guide says to ask whether each element would improve clarity.
+  notes:
+    S:
+      present: The description says what you will do and why it matters.
+      offer: Alaska's guide suggests opening with a specific action verb, such as Develop, Implement or Maintain.
+    M:
+      present: There is something concrete to check progress against.
+      offer: "Alaska's guide asks: \"{prompt}\""
+    A:
+      present: "Alaska's guide notes: \"Some parts of a goal may require support from others and may be partially out of your control.\""
+      offer: "" # A is always shown as present
+    R:
+      present: It is connected to a category or initiative.
+      offer: "Alaska's guide says: \"{prompt}\""
+    T:
+      present: It has a timeframe.
+      offer: "Alaska's guide says: \"{prompt}\""
+
+# ---------------------------------------------------------------------------------------------
+# Role profiles (role_profiles.py): per role family, the questions the coach asks, the answer
+# chips it offers, and the phrase each chip becomes inside a draft.
+#
+# - label: the chip or card text. description: the card's second line. question: what the coach
+#   asks next. kind: single | multi (pick up to limits.multi_max). text_placeholder: the hint in
+#   the "own words" box.
+# - options: id is what the browser sends back (keep it stable); phrase is a noun phrase that must
+#   read naturally inside the goal_templates below.
+# - measures: label is the chip; line completes "By 31 December 2027, ..."; method completes
+#   "Progress is checked through ..."; data_type and collection are Alaska's own vocabulary from
+#   the SMART guide, cited in the draft's provenance; extra_initiatives are added to the draft.
+# - work_clause: how the chosen work reads inside a draft, per work type. {work} is the chosen
+#   phrases joined ("a, b and c"). A mapping of number -> text applies only when that many options
+#   were picked. Work types not listed read as plain {work}.
+# - initiatives: the Career Runway initiatives (exact labels) each focus area connects to.
+# - excluded_patterns: regular expressions that must never match this role's drafts or coach
+#   messages (tests check every path). Case-sensitive unless ignore_case: true.
+# Placeholders: {manager} (the manager's first name) in labels, lines and methods.
+# ---------------------------------------------------------------------------------------------
+role_profiles:
+  data-engineering:
+    suggested_focus: technical
+    progress_with_manager: null
+    work_clause:
+      rhythm: our {work}
+      run:
+        3: the three ways I keep the platform running ({work})
+    work_types:
+      rhythm:
+        label: Operating rhythm
+        description: Recurring cycles like sprints, releases and on-call.
+        question: Which rhythm do you contribute to most?
+        kind: single
+        text_placeholder: Or describe it in your own words
+        options:
+        - id: sprints
+          label: Sprint planning and delivery
+          phrase: sprint planning and delivery
+        - id: on-call
+          label: On-call rotation
+          phrase: on-call rotation
+        - id: release
+          label: Monthly data release
+          phrase: monthly data release
+      project:
+        label: Project
+        description: A defined piece of work with a start and an end.
+        question: What's the project, and what's your part in it?
+        kind: single
+        text_placeholder: Or describe the project
+        options:
+        - id: streaming
+          label: Migrating batch pipelines to streaming
+          phrase: our migration of batch pipelines to streaming
+        - id: warehouse
+          label: Moving workloads to the cloud warehouse
+          phrase: our move of workloads to the cloud warehouse
+        - id: dq-framework
+          label: Building a shared data-quality framework
+          phrase: our shared data-quality framework
+      run:
+        label: Running the day-to-day
+        description: Keeping the data platform healthy, every day.
+        question: What are the top three ways you keep the data platform running? Pick up to three, or type your own.
+        kind: multi
+        text_placeholder: Or type your own
+        options:
+        - id: reliability
+          label: Pipeline reliability
+          phrase: pipeline reliability
+        - id: dq-checks
+          label: Data quality checks
+          phrase: data quality checks
+        - id: incidents
+          label: On-call and incident response
+          phrase: on-call incident response
+        - id: cost
+          label: Keeping compute costs in check
+          phrase: keeping compute costs in check
+        - id: analysts
+          label: Supporting analysts' requests
+          phrase: supporting analysts' requests
+    focus:
+      technical:
+        label: Technical skills
+        description: 'Data engineering depth: data quality, streaming, cloud, AI and ML foundations.'
+        question: Which skill would make the biggest difference to your work this year?
+        text_placeholder: Or name the skill
+        options:
+        - id: dq
+          label: Data quality and observability
+          phrase: data quality and observability
+        - id: streaming
+          label: Streaming, event-driven pipelines
+          phrase: streaming, event-driven pipelines
+        - id: ai-ml
+          label: AI and ML data foundations
+          phrase: data foundations for AI and machine learning
+        - id: cloud-cost
+          label: Cloud cost optimization
+          phrase: cloud cost optimization
+      interpersonal:
+        label: Interpersonal skills
+        description: Working with analysts and stakeholders.
+        question: Which conversations would you most like to improve?
+        text_placeholder: Or describe it yourself
+        options:
+        - id: trade-offs
+          label: Explaining trade-offs to non-engineers
+          phrase: explaining trade-offs in plain language
+        - id: requirements
+          label: Better requirements conversations
+          phrase: running better requirements conversations
+        - id: code-review
+          label: Useful code-review feedback
+          phrase: giving code-review feedback teammates can act on
+      leadership:
+        label: Leadership
+        description: Technical leadership without the title.
+        question: Where would you most like to lead?
+        text_placeholder: Or describe it yourself
+        options:
+        - id: mentor
+          label: Mentoring a newer engineer
+          phrase: mentoring a newer engineer
+        - id: design-reviews
+          label: Leading design reviews
+          phrase: leading our design reviews
+        - id: standard
+          label: Owning a platform standard
+          phrase: owning a platform standard
+      operational:
+        label: Operational outcomes
+        description: Reliability, freshness, cost.
+        question: Which outcome matters most this year?
+        text_placeholder: Or name the outcome
+        options:
+        - id: incidents
+          label: Fewer data incidents
+          phrase: fewer data incidents
+        - id: freshness
+          label: Fresher data for operations
+          phrase: fresher data for operations
+        - id: cost
+          label: Lower compute cost
+          phrase: lower compute cost
+    measures:
+    - id: incident-reports
+      label: Incident and monitoring reports
+      line: data incidents in scope that are found by downstream users, rather than by our own monitoring, fall by half against the Q1 baseline
+      method: pipeline monitoring and incident reports
+      data_type: Quality/accuracy rates
+      collection: Automated reports
+    - id: freshness
+      label: Freshness and delivery times
+      line: data in scope lands within its agreed freshness window at least 98% of the time, up from the Q1 baseline
+      method: freshness monitoring reports
+      data_type: Turnaround times, timeliness
+      collection: Automated reports
+    - id: compute-cost
+      label: Compute cost
+      line: compute cost for the pipelines in scope falls by 15% against the Q1 baseline with no loss of freshness
+      method: monthly cloud cost reports
+      data_type: Costs reduced
+      collection: Automated reports
+      extra_initiatives:
+      - Generate Durable Financial Performance
+    - id: stakeholder-feedback
+      label: Feedback from analysts and teammates
+      line: analysts who use these pipelines report in a short survey that they spend less time checking data before using it
+      method: a short survey of the analysts who use these pipelines
+      data_type: Other stakeholder feedback (peers, direct reports)
+      collection: Surveys (of customers and other stakeholders)
+    initiatives:
+      interpersonal:
+      - Invest in our People and Culture
+      technical:
+      - Be Best in Class Operators
+      leadership:
+      - Invest in our People and Culture
+      operational:
+      - Be Best in Class Operators
+    excluded_patterns: []
+
+  # ILLUSTRATIVE role family (people-hr): drafted from Alaska's career framework and SMART guide for a back-office demo. NOT Talent-approved; Talent should review it before any Alaska-facing demo.
+  people-hr:
+    suggested_focus: interpersonal
+    progress_with_manager: null
+    work_clause:
+      rhythm: our {work}
+      run:
+        3: the three ways I keep our people processes running ({work})
+    work_types:
+      rhythm:
+        label: Operating rhythm
+        description: Recurring cycles like talent reviews, workforce planning and survey follow-up.
+        question: Which rhythm do you contribute to most?
+        kind: single
+        text_placeholder: Or describe it in your own words
+        options:
+        - id: talent-review
+          label: Talent review cycle
+          phrase: talent review cycle
+        - id: workforce-planning
+          label: Workforce planning cycle
+          phrase: workforce planning cycle
+        - id: survey-follow-up
+          label: Engagement-survey follow-up
+          phrase: engagement-survey follow-up
+      project:
+        label: Project
+        description: A defined piece of people work with a start and an end.
+        question: What's the project, and what's your part in it?
+        kind: single
+        text_placeholder: Or describe the project
+        options:
+        - id: policy-rollout
+          label: Rolling out a new people policy
+          phrase: our rollout of a new people policy
+        - id: org-design
+          label: Redesigning a team structure
+          phrase: our team structure redesign
+        - id: manager-onboarding
+          label: Refreshing new-manager onboarding
+          phrase: our refresh of the new-manager onboarding programme
+      run:
+        label: Running the day-to-day
+        description: Keeping people processes running smoothly, every day.
+        question: What are the top three ways you keep people processes running? Pick up to three, or type your own.
+        kind: multi
+        text_placeholder: Or type your own
+        options:
+        - id: er-process
+          label: Employee relations process and guidance
+          phrase: employee relations process and guidance
+        - id: coaching
+          label: Coaching managers
+          phrase: manager coaching
+        - id: retention
+          label: Onboarding and retention
+          phrase: onboarding and retention follow-up
+        - id: analytics
+          label: People analytics requests
+          phrase: people analytics requests
+        - id: policy-guidance
+          label: Policy guidance for managers
+          phrase: policy guidance for managers
+    focus:
+      interpersonal:
+        label: Interpersonal skills
+        description: Partnering with managers and business leaders.
+        question: Which conversations would you most like to improve?
+        text_placeholder: Or describe it yourself
+        options:
+        - id: hard-conversations
+          label: Coaching managers through hard conversations
+          phrase: coaching managers through hard conversations
+        - id: plain-policy
+          label: Explaining policy in plain language
+          phrase: explaining people policy in plain language
+        - id: advising-leaders
+          label: Advising leaders on workforce questions
+          phrase: advising business leaders on workforce questions
+        - id: better-questions
+          label: Asking better questions before advising
+          phrase: asking better questions before I advise
+      technical:
+        label: Technical skills
+        description: 'People-partnering depth: people analytics, org design and employment policy.'
+        question: Which skill would make the biggest difference to your work this year?
+        text_placeholder: Or name the skill
+        options:
+        - id: analytics
+          label: People analytics and workforce data
+          phrase: people analytics and workforce data
+        - id: org-design
+          label: Org design methods
+          phrase: org design methods
+        - id: policy
+          label: Employment policy and process
+          phrase: employment policy and process
+      leadership:
+        label: Leadership
+        description: Leading within the HR team without the title.
+        question: Where would you most like to lead?
+        text_placeholder: Or describe it yourself
+        options:
+        - id: mentor
+          label: Mentoring a newer HR colleague
+          phrase: mentoring a newer HR colleague
+        - id: talent-review-prep
+          label: Leading talent review preparation
+          phrase: leading our talent review preparation
+        - id: standard
+          label: Owning a shared guidance standard
+          phrase: owning a shared standard for manager guidance
+      operational:
+        label: Operational outcomes
+        description: Timeliness, follow-through, consistency.
+        question: Which outcome matters most this year?
+        text_placeholder: Or name the outcome
+        options:
+        - id: onboarding
+          label: Smoother onboarding
+          phrase: a smoother onboarding experience for new hires
+        - id: retention
+          label: Stronger retention follow-through
+          phrase: stronger follow-through on retention actions
+        - id: survey-actions
+          label: Faster survey follow-up
+          phrase: faster follow-up on engagement-survey themes
+    measures:
+    - id: survey-pulse
+      label: Pulse survey of managers
+      line: managers I partner with report in a short pulse survey that the actions agreed from engagement-survey themes are under way, up from the Q1 baseline
+      method: a short pulse survey of the managers I partner with
+      data_type: Other stakeholder feedback (peers, direct reports)
+      collection: Surveys (of customers and other stakeholders)
+    - id: on-time-actions
+      label: Actions completed on time
+      line: agreed people actions in scope, such as onboarding steps and talent review follow-ups, are completed by their agreed dates at least 90% of the time, up from the Q1 baseline
+      method: monthly people-programme tracking reports
+      data_type: Turnaround times, timeliness
+      collection: Automated reports
+    - id: manager-time
+      label: Time saved for managers
+      line: repeat questions from managers on routine people processes fall by a third against the Q1 baseline, because the guidance answers them first time
+      method: a log of repeat manager questions
+      data_type: Time saved
+      collection: Work products, samples
+    - id: manager-feedback
+      label: Feedback from managers I support
+      line: at least three managers I partner with give specific feedback that my guidance helped them act with confidence
+      method: feedback from the managers I partner with
+      data_type: Other stakeholder feedback (peers, direct reports)
+      collection: Feedback
+    initiatives:
+      interpersonal:
+      - Invest in our People and Culture
+      technical:
+      - Invest in our People and Culture
+      leadership:
+      - Invest in our People and Culture
+      operational:
+      - Be Best in Class Operators
+    excluded_patterns:
+    - pattern: \bSQL\b|pipelines?|data engineer|\bETL\b|runbook|on-call|dashboard|\bcod(e|ing)\b|cargo|freight|account plan|quota|\bsales\b|prospect|\bcommission\b
+      ignore_case: true
+    - pattern: \bcase(s|work)?\b|grievances?|investigations?
+      ignore_case: true
+    - pattern: \b(rating|ratings|score|scores|salary|compensation|bonus|payroll|grade|band)\b
+      ignore_case: true
+    - pattern: \bAI\b
+
+  # ILLUSTRATIVE role family (commercial-sales): drafted from Alaska's career framework and SMART guide for a back-office demo. NOT Talent-approved; Talent should review it before any Alaska-facing demo.
+  commercial-sales:
+    suggested_focus: operational
+    progress_with_manager: null
+    work_clause:
+      rhythm: our {work}
+      run:
+        3: the three ways I keep my accounts healthy ({work})
+    work_types:
+      rhythm:
+        label: Operating rhythm
+        description: Recurring cycles like account planning, pipeline reviews and renewals.
+        question: Which rhythm do you contribute to most?
+        kind: single
+        text_placeholder: Or describe it in your own words
+        options:
+        - id: account-planning
+          label: Quarterly account planning
+          phrase: quarterly account planning
+        - id: pipeline-review
+          label: Weekly pipeline review
+          phrase: weekly pipeline review
+        - id: renewal-cycle
+          label: Annual rate and contract renewals
+          phrase: annual rate and contract renewal cycle
+      project:
+        label: Project
+        description: A defined piece of work with a start and an end.
+        question: What's the project, and what's your part in it?
+        kind: single
+        text_placeholder: Or describe the project
+        options:
+        - id: new-lane
+          label: Winning business on a new freight lane
+          phrase: our work to win business on a new freight lane
+        - id: account-plan-template
+          label: Building a shared account-plan template
+          phrase: our shared account-plan template
+        - id: business-reviews
+          label: Launching customer business reviews
+          phrase: our new customer business review programme
+      run:
+        label: Running the day-to-day
+        description: Keeping accounts healthy and the pipeline moving, every day.
+        question: What are the top three ways you keep your accounts healthy? Pick up to three, or type your own.
+        kind: multi
+        text_placeholder: Or type your own
+        options:
+        - id: renewals
+          label: Rate and contract renewals
+          phrase: rate and contract renewals
+        - id: proposals
+          label: Proposal turnaround
+          phrase: proposal turnaround
+        - id: business-reviews
+          label: Customer business reviews
+          phrase: customer business reviews
+        - id: prospecting
+          label: Finding new accounts
+          phrase: new-account prospecting
+        - id: crm
+          label: CRM hygiene
+          phrase: CRM hygiene
+    focus:
+      technical:
+        label: Technical skills
+        description: 'Commercial depth: capacity, pricing and contracts, market intelligence, sales tools.'
+        question: Which skill would make the biggest difference to your accounts this year?
+        text_placeholder: Or name the skill
+        options:
+        - id: capacity
+          label: Freight capacity and network knowledge
+          phrase: freight capacity and network knowledge
+        - id: pricing
+          label: Pricing and contract structuring
+          phrase: pricing and contract structuring
+        - id: market-intel
+          label: Market and demand intelligence
+          phrase: market and demand intelligence
+        - id: crm-tools
+          label: CRM and account-planning tools
+          phrase: CRM and account-planning tools
+      interpersonal:
+        label: Interpersonal skills
+        description: Working with shippers, forwarders and our operations partners.
+        question: Which conversations would you most like to improve?
+        text_placeholder: Or describe it yourself
+        options:
+        - id: renewal-talks
+          label: Negotiating renewals with confidence
+          phrase: negotiating renewals with confidence
+        - id: capacity-limits
+          label: Explaining capacity limits clearly
+          phrase: explaining capacity limits clearly to customers
+        - id: business-review
+          label: Stronger customer business reviews
+          phrase: running stronger customer business reviews
+      leadership:
+        label: Leadership
+        description: Leading account practice and helping newer colleagues.
+        question: Where would you most like to lead?
+        text_placeholder: Or describe it yourself
+        options:
+        - id: mentor
+          label: Mentoring a newer account manager
+          phrase: mentoring a newer account manager
+        - id: plan-reviews
+          label: Leading account-plan reviews
+          phrase: leading our account-plan reviews
+        - id: proposal-standard
+          label: Owning a shared proposal template
+          phrase: owning our shared proposal template
+      operational:
+        label: Operational outcomes
+        description: Turnaround, renewals, retention.
+        question: Which outcome matters most this year?
+        text_placeholder: Or name the outcome
+        options:
+        - id: proposal-speed
+          label: Faster proposal turnaround
+          phrase: faster proposal turnaround
+        - id: late-renewals
+          label: Fewer late renewals
+          phrase: fewer late renewals
+        - id: retention
+          label: Stronger retention of key accounts
+          phrase: stronger retention of key accounts
+    measures:
+    - id: revenue-volume
+      label: Revenue and volume reports
+      line: booked revenue and tonnage from the accounts in my plan grow against the Q1 baseline, at a level agreed with {manager}
+      method: monthly revenue and volume reports
+      data_type: Revenue generated
+      collection: Automated reports
+      extra_initiatives:
+      - Generate Durable Financial Performance
+    - id: proposal-turnaround
+      label: Proposal turnaround times
+      line: at least 90% of rate proposals in my accounts go out within the agreed turnaround time, up from the Q1 baseline
+      method: proposal turnaround reports
+      data_type: Turnaround times, timeliness
+      collection: Automated reports
+    - id: retention
+      label: Retention and share of wallet
+      line: the key accounts in my plan renew on time, and their share of wallet with us holds steady or grows against the Q1 baseline
+      method: renewal and share-of-wallet reports
+      data_type: Revenue generated
+      collection: Automated reports
+    - id: customer-feedback
+      label: Feedback from shippers and forwarders
+      line: shippers and forwarders I work with report in a short survey that quotes, bookings and follow-up are easier to deal with
+      method: a short survey of the shippers and forwarders I work with
+      data_type: Customer satisfaction
+      collection: Surveys (of customers and other stakeholders)
+    - id: crm-quality
+      label: CRM and pipeline quality
+      line: at least 95% of the active opportunities I own have a next step and an up-to-date close date in the CRM, up from the Q1 baseline
+      method: CRM pipeline reports
+      data_type: Quality/accuracy rates
+      collection: Automated reports
+    initiatives:
+      interpersonal:
+      - Deliver a Remarkable Travel Experience
+      technical:
+      - Generate Durable Financial Performance
+      leadership:
+      - Invest in our People and Culture
+      operational:
+      - Generate Durable Financial Performance
+      - Be Best in Class Operators
+    excluded_patterns:
+    - pattern: data engineer|\bETL\b|\bSQL\b|\bPython\b|data warehouse|streaming|on-call
+      ignore_case: true
+    - pattern: employee relations|headcount|talent acquisition|\bHRIS\b|recruit
+      ignore_case: true
+    - pattern: quota|commission|bonus|incentive|\bpay\b|salary|compensation|\bgrade\b|\bband\b
+      ignore_case: true
+
+# ---------------------------------------------------------------------------------------------
+# Goal draft templates (goal_drafts.py): per role family and focus area, two variants ("another
+# angle" cycles through them). First person, sized to the career stage: each must keep that
+# stage's sizing_why true (Core-stage drafts share what works with the team; the
+# other stages' drafts walk teammates through the pattern). test_goal_drafts.py pins the two default drafts by
+# exact string, so editing those two templates means updating that test.
+# Placeholders: {work} (work_clause), {moment} (the focus chip's phrase or the person's words),
+# {year} (plan year), {manager}, {measure_line} (the measure's line), {progress} (the measure's
+# method; for a family with progress_with_manager, "... and conversations with {manager}" unless it already names them).
+# ---------------------------------------------------------------------------------------------
+goal_templates:
+  data-engineering:
+    technical:
+    - description: Develop hands-on depth in {moment} by applying it to {work}, so the teams that rely on our data can trust it without checking it by hand.
+      measure: By 30 June {year}, complete a structured learning path in {moment} and agree the pipelines in scope with {manager}. By 30 September {year}, {measure_line}. By 31 December {year}, document the pattern in a short runbook and walk two teammates through it so it outlives my involvement. Progress is tracked through {progress}.
+    - description: 'Grow from user to practitioner in {moment}: complete a recognized credential or equivalent learning path, then lead one improvement in {work} that puts it to work.'
+      measure: By 31 March {year}, agree the credential or learning path with {manager}. By 30 June {year}, complete it. By 31 October {year}, deliver one change in {work} where {measure_line}. By 31 December {year}, demo what I learned to the Data Platform team and walk two teammates through the pattern so others can reuse it. Progress is tracked through {progress}.
+    interpersonal:
+    - description: Make my work on {work} easier for analysts and operations teams to use, with a focus on {moment}, so decisions about our data are made faster and with fewer surprises.
+      measure: By 30 June {year}, use a one-page trade-off summary for every significant change request and ask {manager} for feedback on two of them. By 31 December {year}, {measure_line}, and I walk two teammates through the summary format so the team uses it too. Progress is tracked through {progress}.
+    - description: Become the engineer analysts find easiest to work with on {work} by {moment} and asking for feedback after each significant request.
+      measure: Each quarter in {year}, ask two analysts I work with for specific feedback and agree one change with {manager}. By 31 December {year}, {measure_line}, and I walk two teammates through what worked so the team can reuse it. Progress is tracked through {progress}.
+    leadership:
+    - description: Lead without the title on the Data Platform team by {moment}, so good practice in {work} doesn't depend on any one person.
+      measure: By 30 June {year}, agree the scope with {manager}. By 31 December {year}, {measure_line}, and at least one teammate can run the practice without me after I've walked them through it. Progress is tracked through {progress}.
+    - description: Grow my technical leadership by {moment} and asking for feedback each quarter, so the team's work on {work} gets stronger without depending on me.
+      measure: By 31 March {year}, agree with {manager} what good looks like and how we'll check it. By 31 December {year}, {measure_line}, and I walk two teammates through what I've learned so the practice continues. Progress is tracked through {progress}.
+    operational:
+    - description: Deliver {moment} in {work} by finding and fixing the biggest recurring causes, so operations teams get data they can act on when they need it.
+      measure: By 31 March {year}, baseline the current picture and agree priorities with {manager}. By 31 December {year}, {measure_line}, and I walk two teammates through the fixes so they hold. Progress is tracked through {progress}.
+    - description: Make {work} more dependable by owning one recurring weak spot end to end, with a focus on {moment}.
+      measure: By 31 March {year}, agree the weak spot and how we'll measure it with {manager}. By 30 September {year}, ship the fix and the monitoring that proves it. By 31 December {year}, {measure_line}, and I walk two teammates through the pattern so it outlives my involvement. Progress is tracked through {progress}.
+  # ILLUSTRATIVE role family (people-hr): drafted from Alaska's career framework and SMART guide for a back-office demo. NOT Talent-approved; Talent should review it before any Alaska-facing demo.
+  people-hr:
+    technical:
+    - description: Develop practical depth in {moment} by applying it across {work}, so the managers and leaders I partner with can rely on my advice without double-checking it.
+      measure: By 30 June {year}, complete a structured learning path in {moment} and agree the areas in scope with {manager}. By 30 September {year}, {measure_line}. By 31 December {year}, write a short guide to the approach and walk two teammates through it so it outlives my involvement. Progress is tracked through {progress}.
+    - description: 'Grow from user to practitioner in {moment}: complete a recognized credential or equivalent learning path, then lead one improvement across {work} that puts it to work.'
+      measure: By 31 March {year}, agree the credential or learning path with {manager}. By 30 June {year}, complete it. By 31 October {year}, deliver one change across {work} where {measure_line}. By 31 December {year}, share what I learned with the HR team and walk two teammates through the approach so others can reuse it. Progress is tracked through {progress}.
+    interpersonal:
+    - description: Make my partnering across {work} easier for managers and business leaders to use, with a focus on {moment}, so people decisions are made sooner and with fewer surprises.
+      measure: By 30 June {year}, use a one-page summary of options and trade-offs for every significant people question I advise on, and ask {manager} for feedback on two of them. By 31 December {year}, {measure_line}, and I walk two teammates through the summary format so the HR team uses it too. Progress is tracked through {progress}.
+    - description: Become the HR partner managers find easiest to work with across {work} by {moment} and asking for feedback after each significant conversation.
+      measure: Each quarter in {year}, ask two managers I work with for specific feedback and agree one change with {manager}. By 31 December {year}, {measure_line}, and I walk two teammates through what worked so the team can reuse it. Progress is tracked through {progress}.
+    leadership:
+    - description: Lead from within the HR team by {moment}, so good practice across {work} doesn't depend on any one person.
+      measure: By 30 June {year}, agree the scope with {manager}. By 31 December {year}, {measure_line}, and I walk two teammates through the practice so at least one can run it without me. Progress is tracked through {progress}.
+    - description: Grow my leadership by {moment} and asking for feedback each quarter, so the team's work across {work} gets stronger without depending on me.
+      measure: By 31 March {year}, agree with {manager} what good looks like and how we'll check it. By 31 December {year}, {measure_line}, and I walk two teammates through what I've learned so the practice continues. Progress is tracked through {progress}.
+    operational:
+    - description: Deliver {moment} across {work} by finding and fixing the biggest recurring causes of delay, so managers and new colleagues get what they need when they need it.
+      measure: By 31 March {year}, baseline the current picture and agree priorities with {manager}. By 31 December {year}, {measure_line}, and I walk two teammates through the fixes so they hold. Progress is tracked through {progress}.
+    - description: Make {work} more dependable by owning one recurring weak spot end to end, with a focus on {moment}.
+      measure: By 31 March {year}, agree the weak spot and how we'll measure it with {manager}. By 30 September {year}, put the fix in place along with the check that shows it holds. By 31 December {year}, {measure_line}, and I walk two teammates through the approach so it outlives my involvement. Progress is tracked through {progress}.
+  # ILLUSTRATIVE role family (commercial-sales): drafted from Alaska's career framework and SMART guide for a back-office demo. NOT Talent-approved; Talent should review it before any Alaska-facing demo.
+  commercial-sales:
+    technical:
+    - description: Develop hands-on depth in {moment} by applying it to {work}, so the customers and partners who rely on our quotes and capacity commitments can trust them.
+      measure: By 30 June {year}, complete a structured learning path in {moment} and agree the accounts in scope with {manager}. By 30 September {year}, {measure_line}. By 31 December {year}, document the approach in a short account playbook and walk two teammates through it so it outlives my involvement. Progress is tracked through {progress}.
+    - description: 'Grow from user to practitioner in {moment}: complete a recognized course or equivalent learning path, then lead one improvement in {work} that puts it to work.'
+      measure: By 31 March {year}, agree the course or learning path with {manager}. By 30 June {year}, complete it. By 31 October {year}, deliver one change in {work} where {measure_line}. By 31 December {year}, share what I learned with the sales team and walk two teammates through the approach so others can reuse it. Progress is tracked through {progress}.
+    interpersonal:
+    - description: Make my work on {work} easier for shippers, forwarders and our operations partners to deal with, with a focus on {moment}, so decisions on rates and capacity are made faster and with fewer surprises.
+      measure: By 30 June {year}, use a one-page summary of options and trade-offs for every significant proposal and ask {manager} for feedback on two of them. By 31 December {year}, {measure_line}, and I walk two teammates through the summary format so the team uses it too. Progress is tracked through {progress}.
+    - description: Become the account manager shippers and forwarders find easiest to work with on {work} by {moment} and asking for feedback after each significant request.
+      measure: Each quarter in {year}, ask two customers I work with for specific feedback and agree one change with {manager}. By 31 December {year}, {measure_line}, and I walk two teammates through what worked so the team can reuse it. Progress is tracked through {progress}.
+    leadership:
+    - description: Lead on the sales team by {moment}, so good practice in {work} doesn't depend on any one person.
+      measure: By 30 June {year}, agree the scope with {manager}. By 31 December {year}, {measure_line}, and I walk two teammates through the practice so at least one can run it without me. Progress is tracked through {progress}.
+    - description: Grow my leadership by {moment} and asking for feedback each quarter, so the team's work on {work} gets stronger without depending on me.
+      measure: By 31 March {year}, agree with {manager} what good looks like and how we'll check it. By 31 December {year}, {measure_line}, and I walk two teammates through what I've learned so the practice continues. Progress is tracked through {progress}.
+    operational:
+    - description: Work toward {moment} across {work} by finding and fixing the biggest recurring causes, so customers and our operations partners can plan around dependable capacity and rates.
+      measure: By 31 March {year}, baseline the current picture and agree priorities with {manager}. By 31 December {year}, {measure_line}, and I walk two teammates through the fixes so they hold. Progress is tracked through {progress}.
+    - description: Make {work} more dependable by owning one recurring weak spot end to end, with a focus on {moment}.
+      measure: By 31 March {year}, agree the weak spot and how we'll measure it with {manager}. By 30 September {year}, put the fix and a simple way to track it in place. By 31 December {year}, {measure_line}, and I walk two teammates through the approach so it outlives my involvement. Progress is tracked through {progress}.
+
+# ---------------------------------------------------------------------------------------------
+# "Talk it through": the reflection on a goal the person has come back to (reflection.py,
+# reflection_drafts.py). Support, not assessment: no "failed", streaks or scores (tests check).
+# Quick replies only, no free text.
+# ---------------------------------------------------------------------------------------------
+reflection:
+  # Fixed by the state machine, like goal_coach.steps.
+  steps: [intro, reflectProgress, reflectFollowUp, reflectNext, reflectDone, draft]
+  # intro: {first}, {periods} ("2025 and 2026"), {starts} (intro_starts when the goal has a topic,
+  # else nothing). intro_starts: {topic}. revision_note: {year}. The rest take no placeholders.
+  messages:
+    intro: "Hi {first}. You've had a goal like this in your goals for {periods}.{starts} This isn't a check-up. I'll ask how it's gone, then we can look at a next step or keep it as it is. Nothing is applied unless you choose it."
+    intro_starts: ' Your most recent version starts: "{topic}."'
+    progress: How has it gone, in your own view?
+    next_step: Thanks. Here are a few ways to take it forward, or you can keep it as it is.
+    revise: Sure. Which way would you like to take it?
+    draft: Here's a next step.
+    another: Here's a different next step.
+    wrapped: That's every next step I have scripted. Pick one, change your answers, or keep the goal as it is.
+    keep: Then it stays as it is. Nothing in your goals has changed. If you want to look at it later, Talk it through is in Past periods.
+    fits: Fits what you said # tag on the next step that fits the person's answers
+    revision_note: "Using it starts a revision of your submitted {year} goal; the goal in Career Runway stays as it is."
+  # The next-step angles, in the order "another next step" cycles through them. Every role family
+  # needs a next_steps template for each, and next_options must offer each plus `keep` (the
+  # option that ends the conversation without a draft; its id is fixed in code).
+  angles: [narrow, milestone, different]
+  # Used in a next step's measure when the follow-up answer has no `support` of its own:
+  # {mgr}, {year}.
+  default_support: Each quarter, I check in with {mgr} on how it's going.
+  default_category: Skills Development # when the goal being reflected on has no category
+  # How the goal is named inside a next step ({goal} in next_steps). topic: {topic}, the start of
+  # the most recent version, lower-cased unless it opens with an acronym.
+  goal_phrase:
+    no_topic: this goal
+    topic: my goal to {topic}
+  # "Where this came from" lines. history: {first}, {last} (plan years). stage: {stage}.
+  provenance:
+    answers: Your answers
+    history: Your goals from {first} to {last} (mock data)
+    stage: "Career framework: {stage} stage"
+  # The first question's answers, and what the coach says back to each (ack).
+  progress:
+  - id: progress
+    label: Made real progress
+    ack: That's good to hear. Coming back to a goal can mean you want to take it further, not that it didn't work.
+  - id: stalled
+    label: Started but stalled
+    ack: That's common with goals that matter. They're often the hardest to fit around everything else.
+  - id: priorities
+    label: Priorities changed
+    ack: Priorities move. That says more about the year than about you.
+  - id: unsure
+    label: Not sure
+    ack: That's fair. It's hard to judge from the inside, especially when a goal has no clear finish line.
+  # The follow-up question for each first answer, per role family. angle: the next step the answer
+  # points to (tagged "Fits what you said"): one of the angles or keep. support: a sentence for
+  # the next step's measure (else default_support). Placeholders: {mgr}, {year}.
+  follow_ups:
+    data-engineering:
+      progress:
+        question: What would show you've got there?
+        options:
+        - id: independent
+          label: I can do it without help
+          angle: milestone
+        - id: go-to
+          label: Teammates come to me for it
+          angle: different
+        - id: in-the-work
+          label: It shows in the work
+          angle: milestone
+        - id: not-sure
+          label: Not sure yet
+          angle: milestone
+      stalled:
+        question: What got in the way most?
+        options:
+        - id: project-work
+          label: Project work took over
+          angle: narrow
+          support: Each month, I block out focus time for it and protect it.
+        - id: no-task
+          label: No real task to practice on
+          angle: narrow
+          support: Each quarter, I agree one real task to practice on with {mgr}.
+        - id: hard-to-tell
+          label: Hard to tell if I was improving
+          angle: milestone
+          support: I record a before-and-after measure for each piece of work, such as runtime or review comments.
+        - id: other
+          label: Something else
+          angle: narrow
+      priorities:
+        question: How much does it matter to you for {year}?
+        options:
+        - id: as-much
+          label: As much as ever
+          angle: milestone
+        - id: smaller
+          label: A smaller piece of it
+          angle: narrow
+        - id: less
+          label: Less than it did
+          angle: keep
+      unsure:
+        question: What would help you tell how it's going?
+        options:
+        - id: check-in
+          label: A check-in with {mgr}
+          angle: milestone
+        - id: before-after
+          label: A before-and-after measure
+          angle: milestone
+          support: I record a before-and-after measure for each piece of work, such as runtime or review comments.
+        - id: feedback
+          label: Feedback from teammates
+          angle: different
+          support: Each quarter, I ask two teammates for feedback on one piece of work.
+    # ILLUSTRATIVE role family (people-hr): drafted from Alaska's career framework and SMART guide for a back-office demo. NOT Talent-approved; Talent should review it before any Alaska-facing demo.
+    people-hr:
+      progress:
+        question: What would show you've got there?
+        options:
+        - id: independent
+          label: I can do it without help
+          angle: milestone
+        - id: go-to
+          label: Colleagues come to me for it
+          angle: different
+        - id: in-the-work
+          label: It shows in the work
+          angle: milestone
+        - id: not-sure
+          label: Not sure yet
+          angle: milestone
+      stalled:
+        question: What got in the way most?
+        options:
+        - id: daily-load
+          label: Day-to-day work took over
+          angle: narrow
+          support: Each month, I block out focus time for it and protect it.
+        - id: no-task
+          label: No real situation to practice on
+          angle: narrow
+          support: Each quarter, I agree one real situation to practice on with {mgr}.
+        - id: hard-to-tell
+          label: Hard to tell if I was improving
+          angle: milestone
+          support: I record a before-and-after measure for each piece of work, such as turnaround time or manager feedback.
+        - id: other
+          label: Something else
+          angle: narrow
+      priorities:
+        question: How much does it matter to you for {year}?
+        options:
+        - id: as-much
+          label: As much as ever
+          angle: milestone
+        - id: smaller
+          label: A smaller piece of it
+          angle: narrow
+        - id: less
+          label: Less than it did
+          angle: keep
+      unsure:
+        question: What would help you tell how it's going?
+        options:
+        - id: check-in
+          label: A check-in with {mgr}
+          angle: milestone
+        - id: before-after
+          label: A before-and-after measure
+          angle: milestone
+          support: I record a before-and-after measure for each piece of work, such as turnaround time or manager feedback.
+        - id: feedback
+          label: Feedback from managers I support
+          angle: different
+          support: Each quarter, I ask two managers I support for feedback on one piece of work.
+    # ILLUSTRATIVE role family (commercial-sales): drafted from Alaska's career framework and SMART guide for a back-office demo. NOT Talent-approved; Talent should review it before any Alaska-facing demo.
+    commercial-sales:
+      progress:
+        question: What would show you've got there?
+        options:
+        - id: independent
+          label: I can do it without help
+          angle: milestone
+        - id: go-to
+          label: Teammates come to me for it
+          angle: different
+        - id: in-the-accounts
+          label: It shows in my accounts
+          angle: milestone
+        - id: not-sure
+          label: Not sure yet
+          angle: milestone
+      stalled:
+        question: What got in the way most?
+        options:
+        - id: renewal-season
+          label: Renewal season took over
+          angle: narrow
+          support: Each month, I block out focus time for it and protect it.
+        - id: no-account
+          label: No real account to practice on
+          angle: narrow
+          support: Each quarter, I agree one real account to practice on with {mgr}.
+        - id: hard-to-tell
+          label: Hard to tell if I was improving
+          angle: milestone
+          support: I record a before-and-after measure for each account, such as proposal turnaround or renewal timing.
+        - id: other
+          label: Something else
+          angle: narrow
+      priorities:
+        question: How much does it matter to you for {year}?
+        options:
+        - id: as-much
+          label: As much as ever
+          angle: milestone
+        - id: smaller
+          label: A smaller piece of it
+          angle: narrow
+        - id: less
+          label: Less than it did
+          angle: keep
+      unsure:
+        question: What would help you tell how it's going?
+        options:
+        - id: check-in
+          label: A check-in with {mgr}
+          angle: milestone
+        - id: before-after
+          label: A before-and-after measure
+          angle: milestone
+          support: I record a before-and-after measure for each account, such as proposal turnaround or renewal timing.
+        - id: feedback
+          label: Feedback from teammates
+          angle: different
+          support: Each quarter, I ask two teammates for feedback on one account plan.
+  # The next-step cards, per role family: each angle plus keep. description: {mgr}, {year}.
+  next_options:
+    data-engineering:
+    - id: narrow
+      label: Narrow the focus
+      description: Pick one piece of work to finish first.
+    - id: milestone
+      label: Add a checkpoint
+      description: Set a checkpoint for each half of the year that you and {mgr} can both see.
+    - id: different
+      label: Try a different angle
+      description: Grow it by teaching it to teammates.
+    - id: keep
+      label: Keep it as it is
+      description: No changes. Your goals stay exactly as they are.
+    people-hr:
+    - id: narrow
+      label: Narrow the focus
+      description: Pick one piece of work to finish first.
+    - id: milestone
+      label: Add a checkpoint
+      description: Set a checkpoint for each half of the year that you and {mgr} can both see.
+    - id: different
+      label: Try a different angle
+      description: Grow it by teaching it to teammates.
+    - id: keep
+      label: Keep it as it is
+      description: No changes. Your goals stay exactly as they are.
+    commercial-sales:
+    - id: narrow
+      label: Narrow the focus
+      description: Pick one account or piece of work to finish first.
+    - id: milestone
+      label: Add a checkpoint
+      description: Set a checkpoint for each half of the year that you and {mgr} can both see.
+    - id: different
+      label: Try a different angle
+      description: Grow it by teaching it to teammates.
+    - id: keep
+      label: Keep it as it is
+      description: No changes. Your goals stay exactly as they are.
+  # The next-step drafts, per role family and angle. Like goal_templates, each must keep the stage
+  # sizing note true. Placeholders: {goal} (goal_phrase), {manager}, {year}, {support} (one
+  # sentence, ending in a period).
+  next_steps:
+    data-engineering:
+      narrow:
+        description: 'Take one focused step on {goal}: one piece of work I can finish this year, agreed with {manager}, so the progress shows in the work itself.'
+        measure: By 31 March {year}, agree with {manager} the piece of work and how we'll judge it. {support} By 30 September {year}, deliver it. By 31 December {year}, walk two teammates through what I did so others can reuse it. Progress is tracked through check-ins with {manager}.
+      milestone:
+        description: Take {goal} a step further with a measurable checkpoint for each half of {year}, so {manager} and I can both see progress.
+        measure: By 30 June {year}, reach a first checkpoint agreed with {manager}, with a before-and-after measure. {support} By 31 December {year}, reach a second checkpoint we agree in July, and walk two teammates through what I learned. Progress is tracked through check-ins with {manager}.
+      different:
+        description: 'Grow {goal} by teaching it: walking teammates through it and pairing with someone newer, so the skill grows by being used with others.'
+        measure: By 30 June {year}, agree with {manager} what I'll teach and who I'll pair with. {support} By 31 December {year}, walk two teammates through the pattern and hold one pairing session a month, with feedback from each. Progress is tracked through check-ins with {manager}.
+    people-hr:
+      narrow:
+        description: 'Take one focused step on {goal}: one piece of work I can finish this year, agreed with {manager}, so the progress shows in the work itself.'
+        measure: By 31 March {year}, agree with {manager} the piece of work and how we'll judge it. {support} By 30 September {year}, deliver it. By 31 December {year}, walk two teammates through what I did so others can reuse it. Progress is tracked through check-ins with {manager}.
+      milestone:
+        description: Take {goal} a step further with a measurable checkpoint for each half of {year}, so {manager} and I can both see progress.
+        measure: By 30 June {year}, reach a first checkpoint agreed with {manager}, with a before-and-after measure. {support} By 31 December {year}, reach a second checkpoint we agree in July, and walk two teammates through what I learned. Progress is tracked through check-ins with {manager}.
+      different:
+        description: 'Grow {goal} by teaching it: walking teammates through it and pairing with someone newer, so the skill grows by being used with others.'
+        measure: By 30 June {year}, agree with {manager} what I'll teach and who I'll pair with. {support} By 31 December {year}, walk two teammates through the approach and hold one pairing session a month, with feedback from each. Progress is tracked through check-ins with {manager}.
+    commercial-sales:
+      narrow:
+        description: 'Take one focused step on {goal}: one account or piece of work I can finish this year, agreed with {manager}, so the progress shows in the work itself.'
+        measure: By 31 March {year}, agree with {manager} the account or piece of work and how we'll judge it. {support} By 30 September {year}, deliver it. By 31 December {year}, walk two teammates through what I did so others can reuse it. Progress is tracked through check-ins with {manager}.
+      milestone:
+        description: Take {goal} a step further with a measurable checkpoint for each half of {year}, so {manager} and I can both see progress.
+        measure: By 30 June {year}, reach a first checkpoint agreed with {manager}, with a before-and-after measure. {support} By 31 December {year}, reach a second checkpoint we agree in July, and walk two teammates through what I learned. Progress is tracked through check-ins with {manager}.
+      different:
+        description: 'Grow {goal} by teaching it: walking teammates through it and pairing with someone newer, so the skill grows by being used with others.'
+        measure: By 30 June {year}, agree with {manager} what I'll teach and who I'll pair with. {support} By 31 December {year}, walk two teammates through the approach and hold one pairing session a month, with feedback from each. Progress is tracked through check-ins with {manager}.
+# goal COPY: Hi {first}. I'll ask about your work first, not about goals: five quick questions, then I'll draft one goal you can use, change or set aside. Nothing is applied unless you choose it. | Last one. How would you, or {manager}, know it's working?
+# reflect intro: Hi {first}. You've had a goal like this in your goals for 1 and 2. Your most recent version starts: "{topic}." This isn't a check-up. I'll ask how it's gone, then we can look at a next step or keep it as it is. Nothing is applied unless you choose it.
+
+
+# ---------------------------------------------------------------------------------------------
+# The live Claude coach (GOAL_COACH_MODE=live): only the words around it. Its own instructions and
+# input/output schemas are in app/coach/live/. Placeholders: none.
+# ---------------------------------------------------------------------------------------------
+live_coach:
+  # Said when the model's reply couldn't be used and the last live question is shown again.
+  reask: The AI coach didn't give a usable reply this time, so here is the same question again.
+  # Said when the model has failed twice in a row: the scripted questions take over, from the first.
+  # Followed by scripted_restart when the scripted questions start again from the first one.
+  handover: The AI coach isn't responding right now, so the rest of this conversation uses the scripted questions.
+  # Said instead when that happens at a draft: the draft stays, usable.
+  handover_draft: The AI coach isn't responding right now, so this draft stays as it is. You can use it, or change your answers with the scripted questions.
+  # Said when "Try another angle" is chosen on that kept draft: no new draft, the draft stays.
+  no_new_draft: A new draft isn't available while the AI coach isn't responding. This draft stays as it is.
+  # Said when "Change my answers" on that kept draft starts the scripted questions.
+  scripted_restart: The scripted questions start from the first one.
+  text_placeholder: Or type your own answer
+  # The provenance line on every live draft (G-15: labelled as AI at the point of use).
+  provenance_ai: "AI suggestion (Claude, demo): check it before you use it"
+
+# ---------------------------------------------------------------------------------------------
+# The coach's structured inputs and outputs: what its API endpoints take and return
+# (POST /api/coach/sessions, POST /api/coach/sessions/{sid}/events, POST /api/observations).
+# Field names are as they appear on the wire (camelCase). src/api/types.ts mirrors these shapes by
+# hand: change both together.
+#
+# requests and events become the Pydantic models the routes validate with (app/api/schemas.py
+# builds them from here), so a limit changed here is enforced on the next start. Unknown fields
+# are refused (422).
+# responses describe what the coach returns; the JSON is built in app/api/schemas.py and
+# test_agent_config.py checks every scripted conversation against these shapes, so a field added
+# here without code (or the other way round) fails the tests.
+#
+# A field is a type name (str, int, bool, list[X], or a shape defined here) or a mapping:
+#   type: str | int | bool | list | literal | event, or a shape name
+#   values: [...]       literal only: the allowed values
+#   items: <field>      list only: each item
+#   max_length: n       str: longest accepted; list: most items
+#   nullable: true      may be null
+#   default: value      requests: may be left out, and then is this value
+#   optional: true      responses: the key may be left out
+# ---------------------------------------------------------------------------------------------
+io:
+  requests:
+    EventRequest:
+      event: { type: event } # one of the events below, chosen by its "type"
+      pace: { type: literal, values: [normal, reduced], default: normal }
+    CreateSessionBody:
+      # Set to a pattern's id to start the "Talk it through" reflection instead of the goal coach.
+      reflectOn: { type: str, nullable: true, default: null, max_length: 64 }
+    ObservationsRequest:
+      description: { type: str, max_length: 5000 }
+      measure: { type: str, default: "", max_length: 5000 }
+      dueDate: { type: str, default: "", max_length: 32 }
+      category: { type: str, nullable: true, default: null, max_length: 128 }
+      initiatives: { type: list, items: { type: str, max_length: 128 }, default: [], max_length: 8 }
+
+  # The coach's commands: what the person can do in a conversation, sent as EventRequest.event.
+  # The state machines handle exactly these, so the names are fixed (startup checks them); their
+  # fields and limits can be edited. A text answer longer than limits.free_text_max is refused by
+  # the coach itself; text.max_length only bounds the request.
+  events:
+    start: {} # begin, from the intro
+    choose: # pick one option of the current question
+      optionId: { type: str, max_length: 64 }
+    chooseMany: # pick several options of a "multi" question
+      optionIds: { type: list, items: { type: str, max_length: 64 }, max_length: 10 }
+    text: # answer in your own words, where the question allows it
+      text: { type: str, max_length: 2000 }
+    regenerate: {} # another angle on the same answers
+    revise: {} # change the focus (goal coach) or the next step (reflection)
+    restart: {} # start the conversation over
+
+  responses:
+    CreateSessionResponse:
+      session: CoachSession
+    EventResponse:
+      session: CoachSession
+      changed: bool # false when the event wasn't valid at this step
+    ObservationsResponse:
+      observations: list[Observation]
+      closing: str
+    CoachSession: # the person's answers stay on the server and are never returned
+      id: str
+      personaId: str
+      step: str
+      variant: int
+      transcript: list[Message]
+      prompt: { type: Prompt, nullable: true }
+      proposal: { type: Proposal, nullable: true }
+      mode: { type: literal, values: [goal, reflect] }
+      reflection: { type: Reflection, nullable: true }
+      coach: { type: literal, values: [live], optional: true } # only on live-coach sessions (GOAL_COACH_MODE=live)
+    Message:
+      id: str
+      role: { type: literal, values: [coach, user] }
+      text: str
+    Prompt:
+      question: str
+      kind: { type: literal, values: [single, multi, cards] }
+      options: list[PromptOption]
+      allowText: bool
+      textPlaceholder: str
+      max: { type: int, optional: true } # "multi": the most the person can pick
+      textMax: { type: int, optional: true } # longest free-text answer accepted
+    PromptOption:
+      id: str
+      label: str
+      description: { type: str, optional: true }
+      tag: { type: str, optional: true }
+    Proposal:
+      description: str
+      measure: str
+      category: str
+      initiatives: list[str]
+      startDate: str
+      dueDate: str
+      status: str
+      sizingNote: { type: str, nullable: true }
+      smart: list[Observation]
+      provenance: list[str]
+      variant: int
+      variantCount: int
+      generatedBy: { type: literal, values: [scripted_stub, claude_live] } # claude_live: the live coach (labelled AI)
+      draftId: { type: str, optional: true } # a random id minted when the proposal is made; echoed back on save (audit log)
+    Observation:
+      letter: { type: literal, values: [S, M, A, R, T] }
+      name: str
+      definition: str
+      status: { type: literal, values: [present, worth-a-look] }
+      note: str
+    Reflection:
+      threadId: str
+      targetRef: { type: str, nullable: true }
+      planYears: list[int]

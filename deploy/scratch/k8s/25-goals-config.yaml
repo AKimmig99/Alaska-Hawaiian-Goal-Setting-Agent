@@ -1,0 +1,11 @@
+# The app's database setting, as a FILE (the hardened image reads GOAL_COACH_DB_URL_FILE). Entra-only Azure SQL: the URL names the server
+# and database and holds NO user and NO password. Every workload logs in with its own identity's token (GOAL_COACH_DB_AUTH=entra,
+# backend/app/db_auth.py), so nothing here is a secret and a ConfigMap is the right home. render.py fills the host and database name
+# from the Terraform outputs. (A URL with a password would be a secret: a mounted Key Vault file, never this ConfigMap.)
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: goals-db
+  namespace: ${NAMESPACE}
+data:
+  db-url: "mssql+pyodbc://@${SQL_SERVER}:1433/${SQL_DATABASE}?driver=ODBC+Driver+18+for+SQL+Server&Encrypt=yes&TrustServerCertificate=no"

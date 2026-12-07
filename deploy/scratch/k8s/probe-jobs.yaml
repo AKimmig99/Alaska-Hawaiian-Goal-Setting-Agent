@@ -1,0 +1,98 @@
+# THE PROOF. One probe Job per workload service account, same check, different expected answer:
+#   goals-web      sign ALLOWED (and the signature verifies against the key's public half), database read+write
+#   goals-refresh  sign DENIED (403 from Azure RBAC),                                       database read+write
+#   goals-nudge    sign DENIED (403 from Azure RBAC),                                       database read only
+# Each Job succeeds only if its answers are the expected ones. Re-run: delete the Jobs, apply again.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: probe-goals-web
+  namespace: ${NAMESPACE}
+spec:
+  backoffLimit: 0
+  activeDeadlineSeconds: 600
+  template:
+    metadata:
+      labels: { app: probe, azure.workload.identity/use: "true" }
+    spec:
+      serviceAccountName: goals-web
+      automountServiceAccountToken: false
+      restartPolicy: Never
+      securityContext: { runAsNonRoot: true, runAsUser: 10001, runAsGroup: 10001, seccompProfile: { type: RuntimeDefault } }
+      containers:
+        - name: probe
+          image: ${PROBE_IMAGE}
+          env:
+            - { name: PROBE_WORKLOAD, value: goals-web }
+            - { name: PROBE_EXPECT_SIGN, value: allowed }
+            - { name: PROBE_EXPECT_WRITE, value: "yes" }
+            - { name: PROBE_KEY_ID, value: "${SF_KEY_ID}" }
+            - { name: PROBE_SQL_SERVER, value: "${SQL_SERVER}" }
+            - { name: PROBE_SQL_DATABASE, value: "${SQL_DATABASE}" }
+          resources: { requests: { cpu: 50m, memory: 128Mi }, limits: { cpu: 500m, memory: 256Mi } }
+          securityContext: { allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: { drop: ["ALL"] } }
+          volumeMounts: [{ name: tmp, mountPath: /tmp }]
+      volumes: [{ name: tmp, emptyDir: {} }]
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: probe-goals-refresh
+  namespace: ${NAMESPACE}
+spec:
+  backoffLimit: 0
+  activeDeadlineSeconds: 600
+  template:
+    metadata:
+      labels: { app: probe, azure.workload.identity/use: "true" }
+    spec:
+      serviceAccountName: goals-refresh
+      automountServiceAccountToken: false
+      restartPolicy: Never
+      securityContext: { runAsNonRoot: true, runAsUser: 10001, runAsGroup: 10001, seccompProfile: { type: RuntimeDefault } }
+      containers:
+        - name: probe
+          image: ${PROBE_IMAGE}
+          env:
+            - { name: PROBE_WORKLOAD, value: goals-refresh }
+            - { name: PROBE_EXPECT_SIGN, value: denied }
+            - { name: PROBE_EXPECT_WRITE, value: "yes" }
+            # PROBE_KEY_ID, not SF_KEYVAULT_KEY_ID: a cron workload must never carry the SF setting (CON18).
+            - { name: PROBE_KEY_ID, value: "${SF_KEY_ID}" }
+            - { name: PROBE_SQL_SERVER, value: "${SQL_SERVER}" }
+            - { name: PROBE_SQL_DATABASE, value: "${SQL_DATABASE}" }
+          resources: { requests: { cpu: 50m, memory: 128Mi }, limits: { cpu: 500m, memory: 256Mi } }
+          securityContext: { allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: { drop: ["ALL"] } }
+          volumeMounts: [{ name: tmp, mountPath: /tmp }]
+      volumes: [{ name: tmp, emptyDir: {} }]
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: probe-goals-nudge
+  namespace: ${NAMESPACE}
+spec:
+  backoffLimit: 0
+  activeDeadlineSeconds: 600
+  template:
+    metadata:
+      labels: { app: probe, azure.workload.identity/use: "true" }
+    spec:
+      serviceAccountName: goals-nudge
+      automountServiceAccountToken: false
+      restartPolicy: Never
+      securityContext: { runAsNonRoot: true, runAsUser: 10001, runAsGroup: 10001, seccompProfile: { type: RuntimeDefault } }
+      containers:
+        - name: probe
+          image: ${PROBE_IMAGE}
+          env:
+            - { name: PROBE_WORKLOAD, value: goals-nudge }
+            - { name: PROBE_EXPECT_SIGN, value: denied }
+            - { name: PROBE_EXPECT_WRITE, value: "no" }
+            - { name: PROBE_KEY_ID, value: "${SF_KEY_ID}" }
+            - { name: PROBE_SQL_SERVER, value: "${SQL_SERVER}" }
+            - { name: PROBE_SQL_DATABASE, value: "${SQL_DATABASE}" }
+          resources: { requests: { cpu: 50m, memory: 128Mi }, limits: { cpu: 500m, memory: 256Mi } }
+          securityContext: { allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: { drop: ["ALL"] } }
+          volumeMounts: [{ name: tmp, mountPath: /tmp }]
+      volumes: [{ name: tmp, emptyDir: {} }]

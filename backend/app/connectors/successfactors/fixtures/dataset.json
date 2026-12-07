@@ -1,0 +1,1951 @@
+{
+ "_provenance": "Invented for the demo, in SuccessFactors OData v2 property names. Not read from SuccessFactors; not employee data. One plan per year (GoalPlanTemplate 4-7 = 2024-2027 Delivering Outcomes); a plan's window runs 1 Sept of the year before to 31 Dec. Initiatives and a submitted date are absent: the 2H 2026 API guide documents no property for either.",
+ "GoalPlanTemplate": [
+  {
+   "id": 4,
+   "name": "2024 Delivering Outcomes",
+   "startDate": "/Date(1693526400000)/",
+   "dueDate": "/Date(1735603200000)/",
+   "defaultTemplate": false,
+   "displayOrder": 4,
+   "parentPlanId": null
+  },
+  {
+   "id": 5,
+   "name": "2025 Delivering Outcomes",
+   "startDate": "/Date(1725148800000)/",
+   "dueDate": "/Date(1767139200000)/",
+   "defaultTemplate": false,
+   "displayOrder": 5,
+   "parentPlanId": null
+  },
+  {
+   "id": 6,
+   "name": "2026 Delivering Outcomes",
+   "startDate": "/Date(1756684800000)/",
+   "dueDate": "/Date(1798675200000)/",
+   "defaultTemplate": false,
+   "displayOrder": 6,
+   "parentPlanId": null
+  },
+  {
+   "id": 7,
+   "name": "2027 Delivering Outcomes",
+   "startDate": "/Date(1788220800000)/",
+   "dueDate": "/Date(1830211200000)/",
+   "defaultTemplate": true,
+   "displayOrder": 7,
+   "parentPlanId": null
+  }
+ ],
+ "Goal": {
+  "4": [
+   {
+    "__metadata": {
+     "uri": "https://<API-Server>/odata/v2/Goal_4(1018L)",
+     "type": "SFOData.Goal_4"
+    },
+    "id": "1018",
+    "userId": "noor",
+    "type": "user",
+    "flag": 0,
+    "name": "Get better at Python and Spark by completing an introductory PySpark course and rewriting two of my SQL batch jobs as Spark jobs, with a senior engineer reviewing each one.",
+    "metric": "Course completed by June 30; two batch jobs rewritten in Spark and reviewed by a senior engineer by September 30; runtimes of the rewritten jobs no worse than the SQL versions they replace.",
+    "category": "Skills Development",
+    "start": "/Date(1704067200000)/",
+    "due": "/Date(1727654400000)/",
+    "state": "Completed",
+    "stateLabel": "Completed",
+    "lastModified": "/Date(1707177600000)/",
+    "modifier": "noor"
+   },
+   {
+    "__metadata": {
+     "uri": "https://<API-Server>/odata/v2/Goal_4(1019L)",
+     "type": "SFOData.Goal_4"
+    },
+    "id": "1019",
+    "userId": "noor",
+    "type": "user",
+    "flag": 0,
+    "name": "Document the ten most-used flight operations tables in the team's data catalog, with owners, refresh times and known caveats, so analysts can find answers without asking the team.",
+    "metric": "All ten tables documented in the catalog by June 30; entries reviewed by two analysts; questions about those tables in the team channel down by half by December 31, compared with January.",
+    "category": "Business / Strategic Priorities",
+    "start": "/Date(1704067200000)/",
+    "due": "/Date(1735603200000)/",
+    "state": "Completed",
+    "stateLabel": "Completed",
+    "lastModified": "/Date(1707177600000)/",
+    "modifier": "noor"
+   },
+   {
+    "__metadata": {
+     "uri": "https://<API-Server>/odata/v2/Goal_4(1082L)",
+     "type": "SFOData.Goal_4"
+    },
+    "id": "1082",
+    "userId": "imani",
+    "type": "user",
+    "flag": 0,
+    "name": "Get better at reading people analytics by learning the quarterly attrition and engagement reports, so I can bring data into my conversations with the business leaders I support.",
+    "metric": "Reports walkthrough completed with the people analytics partner by March 31; one attrition summary prepared for each of my business leaders by September 30; feedback collected from two leaders on whether the summary was useful.",
+    "category": "Skills Development",
+    "start": "/Date(1704067200000)/",
+    "due": "/Date(1727654400000)/",
+    "state": "Completed",
+    "stateLabel": "Completed",
+    "lastModified": "/Date(1707177600000)/",
+    "modifier": "imani"
+   },
+   {
+    "__metadata": {
+     "uri": "https://<API-Server>/odata/v2/Goal_4(1089L)",
+     "type": "SFOData.Goal_4"
+    },
+    "id": "1089",
+    "userId": "tamsin",
+    "type": "user",
+    "flag": 0,
+    "name": "Get better at contract and rate negotiation by shadowing two renewal conversations led by a senior account manager and preparing my own renewal proposal for one mid-size forwarder account.",
+    "metric": "Two renewals shadowed by April 30; one proposal prepared and reviewed with my manager by July 31; feedback from the senior account manager on the proposal.",
+    "category": "Skills Development",
+    "start": "/Date(1704067200000)/",
+    "due": "/Date(1727654400000)/",
+    "state": "Completed",
+    "stateLabel": "Completed",
+    "lastModified": "/Date(1707177600000)/",
+    "modifier": "tamsin"
+   }
+  ],
+  "5": [
+   {
+    "__metadata": {
+     "uri": "https://<API-Server>/odata/v2/Goal_5(1016L)",
+     "type": "SFOData.Goal_5"
+    },
+    "id": "1016",
+    "userId": "noor",
+    "type": "user",
+    "flag": 0,
+    "name": "Become more confident writing Spark jobs in Python by taking on the Spark tickets in our backlog myself instead of handing them to senior engineers, and pairing with a senior engineer once a month on performance tuning.",
+    "metric": "At least four Spark tickets from the backlog delivered by me by December 31; a monthly pairing session on tuning with a senior engineer; one Spark job's runtime cut by at least 25%, reviewed with my manager.",
+    "category": "Skills Development",
+    "start": "/Date(1735689600000)/",
+    "due": "/Date(1767139200000)/",
+    "state": "On Track",
+    "stateLabel": "On Track",
+    "lastModified": "/Date(1739145600000)/",
+    "modifier": "noor"
+   },
+   {
+    "__metadata": {
+     "uri": "https://<API-Server>/odata/v2/Goal_5(1017L)",
+     "type": "SFOData.Goal_5"
+    },
+    "id": "1017",
+    "userId": "noor",
+    "type": "user",
+    "flag": 0,
+    "name": "Reduce cloud compute spend for the Data Platform's batch workloads by 15% by right-sizing clusters and moving non-urgent jobs outside peak hours.",
+    "metric": "Monthly compute cost for batch workloads down 15% from the January baseline by October 31, as shown in the platform cost report; no missed delivery times for downstream reports as a result.",
+    "category": "Business / Strategic Priorities",
+    "start": "/Date(1735689600000)/",
+    "due": "/Date(1761868800000)/",
+    "state": "Deprioritized",
+    "stateLabel": "Deprioritized",
+    "lastModified": "/Date(1739145600000)/",
+    "modifier": "noor"
+   },
+   {
+    "__metadata": {
+     "uri": "https://<API-Server>/odata/v2/Goal_5(1083L)",
+     "type": "SFOData.Goal_5"
+    },
+    "id": "1083",
+    "userId": "imani",
+    "type": "user",
+    "flag": 0,
+    "name": "Build my people analytics skills by preparing a quarterly attrition and engagement summary for each business leader I support, and agreeing one action from it with each of them.",
+    "metric": "Four quarterly summaries delivered to each leader; one agreed action per leader per quarter recorded in my partnering notes; feedback from two leaders at year end on how useful the summaries were.",
+    "category": "Skills Development",
+    "start": "/Date(1735689600000)/",
+    "due": "/Date(1767139200000)/",
+    "state": "On Track",
+    "stateLabel": "On Track",
+    "lastModified": "/Date(1739145600000)/",
+    "modifier": "imani"
+   },
+   {
+    "__metadata": {
+     "uri": "https://<API-Server>/odata/v2/Goal_5(1084L)",
+     "type": "SFOData.Goal_5"
+    },
+    "id": "1084",
+    "userId": "imani",
+    "type": "user",
+    "flag": 0,
+    "name": "Help new managers in my business areas hold clear, timely onboarding conversations in their first 90 days.",
+    "metric": "A short onboarding conversation guide used by every new manager in my areas; a check-in with each new manager at 30 and 90 days; feedback from the managers on what helped, reviewed with my manager each half.",
+    "category": "Values & Leadership Principles",
+    "start": "/Date(1735689600000)/",
+    "due": "/Date(1767139200000)/",
+    "state": "Completed",
+    "stateLabel": "Completed",
+    "lastModified": "/Date(1739145600000)/",
+    "modifier": "imani"
+   },
+   {
+    "__metadata": {
+     "uri": "https://<API-Server>/odata/v2/Goal_5(1090L)",
+     "type": "SFOData.Goal_5"
+    },
+    "id": "1090",
+    "userId": "tamsin",
+    "type": "user",
+    "flag": 0,
+    "name": "Deepen my contract and rate negotiation skills by leading three renewal conversations, agreeing the approach beforehand with my manager and reviewing each afterwards.",
+    "metric": "Three renewals led by December 31; a short before-and-after review for each, kept in the account notes; renewal outcomes against the account plan reported each quarter.",
+    "category": "Skills Development",
+    "start": "/Date(1735689600000)/",
+    "due": "/Date(1767139200000)/",
+    "state": "On Track",
+    "stateLabel": "On Track",
+    "lastModified": "/Date(1739145600000)/",
+    "modifier": "tamsin"
+   },
+   {
+    "__metadata": {
+     "uri": "https://<API-Server>/odata/v2/Goal_5(1091L)",
+     "type": "SFOData.Goal_5"
+    },
+    "id": "1091",
+    "userId": "tamsin",
+    "type": "user",
+    "flag": 0,
+    "name": "Grow cargo revenue with my forwarder accounts by agreeing a joint account plan with each of my top five.",
+    "metric": "Joint plans agreed with all five accounts by March 31; booked volume against each plan reviewed monthly; revenue from the five accounts up against the prior year by December 31, from the sales report.",
+    "category": "Business / Strategic Priorities",
+    "start": "/Date(1735689600000)/",
+    "due": "/Date(1767139200000)/",
+    "state": "Completed",
+    "stateLabel": "Completed",
+    "lastModified": "/Date(1739145600000)/",
+    "modifier": "tamsin"
+   }
+  ],
+  "6": [
+   {
+    "__metadata": {
+     "uri": "https://<API-Server>/odata/v2/Goal_6(1013L)",
+     "type": "SFOData.Goal_6"
+    },
+    "id": "1013",
+    "userId": "noor",
+    "type": "user",
+    "flag": 0,
+    "name": "Migrate the nightly flight operations loads from the legacy scheduler to the new orchestration platform by the end of Q3, keeping the morning operations reports on time throughout the cutover.",
+    "metric": "All nine nightly jobs running on the new platform by September 30; morning reports delivered by 6:00 a.m. Pacific on at least 98% of days during the migration; the legacy scheduler switched off with no open incidents.",
+    "category": "Business / Strategic Priorities",
+    "start": "/Date(1767225600000)/",
+    "due": "/Date(1790726400000)/",
+    "state": "Completed",
+    "stateLabel": "Completed",
+    "lastModified": "/Date(1770681600000)/",
+    "modifier": "noor"
+   },
+   {
+    "__metadata": {
+     "uri": "https://<API-Server>/odata/v2/Goal_6(1014L)",
+     "type": "SFOData.Goal_6"
+    },
+    "id": "1014",
+    "userId": "noor",
+    "type": "user",
+    "flag": 0,
+    "name": "Deepen my data modeling skills by completing a dimensional modeling course and applying it to redesign the staff scheduling tables, then walk the Data Platform team through the new model.",
+    "metric": "Course completed by June 30; the redesigned staff scheduling model reviewed and approved by my manager; a team walkthrough held and the design notes published on the team wiki; query time for the three most-used staff scheduling reports down at least 30%.",
+    "category": "Skills Development",
+    "start": "/Date(1767225600000)/",
+    "due": "/Date(1798675200000)/",
+    "state": "On Track",
+    "stateLabel": "On Track",
+    "lastModified": "/Date(1770681600000)/",
+    "modifier": "noor"
+   },
+   {
+    "__metadata": {
+     "uri": "https://<API-Server>/odata/v2/Goal_6(1015L)",
+     "type": "SFOData.Goal_6"
+    },
+    "id": "1015",
+    "userId": "noor",
+    "type": "user",
+    "flag": 0,
+    "name": "Deepen my Python and Spark skills by completing an advanced Spark performance course and applying it to the slowest of our nightly loads, so I can tune jobs without waiting for a senior engineer.",
+    "metric": "Advanced course completed by June 30; the slowest nightly load tuned and its runtime cut by at least 30% by October 31; what I learned shared at one team tech talk.",
+    "category": "Skills Development",
+    "start": "/Date(1767225600000)/",
+    "due": "/Date(1798675200000)/",
+    "state": "Deprioritized",
+    "stateLabel": "Deprioritized",
+    "lastModified": "/Date(1770681600000)/",
+    "modifier": "noor"
+   },
+   {
+    "__metadata": {
+     "uri": "https://<API-Server>/odata/v2/Goal_6(1026L)",
+     "type": "SFOData.Goal_6"
+    },
+    "id": "1026",
+    "userId": "ken",
+    "type": "user",
+    "flag": 0,
+    "name": "Move the team's batch workloads to the cloud warehouse with no missed delivery times for downstream reports.",
+    "metric": "All batch workloads migrated by September 30; no missed delivery times during the migration.",
+    "category": "Business / Strategic Priorities",
+    "start": "/Date(1767225600000)/",
+    "due": "/Date(1790726400000)/",
+    "state": "Completed",
+    "stateLabel": "Completed",
+    "lastModified": "/Date(1770768000000)/",
+    "modifier": "ken"
+   },
+   {
+    "__metadata": {
+     "uri": "https://<API-Server>/odata/v2/Goal_6(1027L)",
+     "type": "SFOData.Goal_6"
+    },
+    "id": "1027",
+    "userId": "ken",
+    "type": "user",
+    "flag": 0,
+    "name": "Introduce design reviews for every new pipeline, so standards are shared across squads.",
+    "metric": "Design review held for every new pipeline from April; review template published on the team wiki.",
+    "category": "Values & Leadership Principles",
+    "start": "/Date(1767225600000)/",
+    "due": "/Date(1798675200000)/",
+    "state": "Completed",
+    "stateLabel": "Completed",
+    "lastModified": "/Date(1770768000000)/",
+    "modifier": "ken"
+   },
+   {
+    "__metadata": {
+     "uri": "https://<API-Server>/odata/v2/Goal_6(1085L)",
+     "type": "SFOData.Goal_6"
+    },
+    "id": "1085",
+    "userId": "imani",
+    "type": "user",
+    "flag": 0,
+    "name": "Deepen my people analytics skills by completing an applied workforce analytics course and using it to bring attrition and engagement insights to my business leaders each quarter.",
+    "metric": "Course completed by June 30; one insight brief per leader per quarter; at least two decisions in my business areas informed by the briefs, reviewed with my manager.",
+    "category": "Skills Development",
+    "start": "/Date(1767225600000)/",
+    "due": "/Date(1790726400000)/",
+    "state": "On Track",
+    "stateLabel": "On Track",
+    "lastModified": "/Date(1770681600000)/",
+    "modifier": "imani"
+   },
+   {
+    "__metadata": {
+     "uri": "https://<API-Server>/odata/v2/Goal_6(1086L)",
+     "type": "SFOData.Goal_6"
+    },
+    "id": "1086",
+    "userId": "imani",
+    "type": "user",
+    "flag": 0,
+    "name": "Hold a planning conversation about next year's hiring and development with each business leader I support, so people plans line up with their priorities.",
+    "metric": "A planning conversation held with every leader by August 31; a one-page plan agreed with each; plans reviewed again at mid-year with my manager.",
+    "category": "Business / Strategic Priorities",
+    "start": "/Date(1767225600000)/",
+    "due": "/Date(1790726400000)/",
+    "state": "Completed",
+    "stateLabel": "Completed",
+    "lastModified": "/Date(1770681600000)/",
+    "modifier": "imani"
+   },
+   {
+    "__metadata": {
+     "uri": "https://<API-Server>/odata/v2/Goal_6(1092L)",
+     "type": "SFOData.Goal_6"
+    },
+    "id": "1092",
+    "userId": "tamsin",
+    "type": "user",
+    "flag": 0,
+    "name": "Keep getting better at contract and rate negotiation by leading the renewals for my top five forwarder accounts and recording what worked in the account notes.",
+    "metric": "Five renewals led and recorded by October 31; proposal turnaround time tracked and reviewed with my manager each quarter; one lesson shared at a monthly sales meeting.",
+    "category": "Skills Development",
+    "start": "/Date(1767225600000)/",
+    "due": "/Date(1790726400000)/",
+    "state": "On Track",
+    "stateLabel": "On Track",
+    "lastModified": "/Date(1770681600000)/",
+    "modifier": "tamsin"
+   },
+   {
+    "__metadata": {
+     "uri": "https://<API-Server>/odata/v2/Goal_6(1093L)",
+     "type": "SFOData.Goal_6"
+    },
+    "id": "1093",
+    "userId": "tamsin",
+    "type": "user",
+    "flag": 0,
+    "name": "Improve the accuracy of my account plans by updating the customer relationship records after every customer business review.",
+    "metric": "Records updated within two days of every review; a monthly spot check by my manager; stale records on my accounts reduced by half by September 30.",
+    "category": "Business / Strategic Priorities",
+    "start": "/Date(1767225600000)/",
+    "due": "/Date(1790726400000)/",
+    "state": "Completed",
+    "stateLabel": "Completed",
+    "lastModified": "/Date(1770681600000)/",
+    "modifier": "tamsin"
+   },
+   {
+    "__metadata": {
+     "uri": "https://<API-Server>/odata/v2/Goal_6(1096L)",
+     "type": "SFOData.Goal_6"
+    },
+    "id": "1096",
+    "userId": "leandro",
+    "type": "user",
+    "flag": 0,
+    "name": "Introduce a shared workforce planning approach across the HR business partnering team, so every business area gets the same planning conversation.",
+    "metric": "Approach agreed with the team by April 30; used by every partner for the mid-year planning round; a team retrospective held in October with notes published on the team wiki.",
+    "category": "Business / Strategic Priorities",
+    "start": "/Date(1767225600000)/",
+    "due": "/Date(1790726400000)/",
+    "state": "Completed",
+    "stateLabel": "Completed",
+    "lastModified": "/Date(1770681600000)/",
+    "modifier": "leandro"
+   },
+   {
+    "__metadata": {
+     "uri": "https://<API-Server>/odata/v2/Goal_6(1099L)",
+     "type": "SFOData.Goal_6"
+    },
+    "id": "1099",
+    "userId": "rafael",
+    "type": "user",
+    "flag": 0,
+    "name": "Introduce a shared account-planning template across the sales team, so every top account has a plan with the same structure.",
+    "metric": "Template agreed with the team by April 30; every top account has a plan by June 30; a team review of what worked held in October.",
+    "category": "Business / Strategic Priorities",
+    "start": "/Date(1767225600000)/",
+    "due": "/Date(1790726400000)/",
+    "state": "Completed",
+    "stateLabel": "Completed",
+    "lastModified": "/Date(1770681600000)/",
+    "modifier": "rafael"
+   }
+  ],
+  "7": [
+   {
+    "__metadata": {
+     "uri": "https://<API-Server>/odata/v2/Goal_7(1011L)",
+     "type": "SFOData.Goal_7"
+    },
+    "id": "1011",
+    "userId": "noor",
+    "type": "user",
+    "flag": 0,
+    "name": "Keep getting better at Python and Spark by earning a cloud data engineering certification by the end of Q2, so I can design and tune streaming pipelines without waiting on a senior engineer, and share one practical lesson from my study with the Data Platform team each month.",
+    "metric": "Certification exam passed by June 30; at least five short lessons shared at the team's monthly tech talk or on the team wiki; one improvement from the study applied to a production pipeline and reviewed with my manager.",
+    "category": "Skills Development",
+    "start": "/Date(1798761600000)/",
+    "due": "/Date(1814313600000)/",
+    "state": "Not Started",
+    "stateLabel": "Not Started",
+    "lastModified": "/Date(1793059200000)/",
+    "modifier": "noor"
+   },
+   {
+    "__metadata": {
+     "uri": "https://<API-Server>/odata/v2/Goal_7(1012L)",
+     "type": "SFOData.Goal_7"
+    },
+    "id": "1012",
+    "userId": "noor",
+    "type": "user",
+    "flag": 0,
+    "name": "Improve the reliability of the flight operations data feeds by adding automated quality checks and alerts to the five most-used pipelines, so problems are caught before the morning operations reports go out.",
+    "metric": "Checks and alerts live on all five pipelines by September 30; at least 90% of data issues caught by a check before report users notice them, tracked in the incident log; a short runbook for each alert, reviewed with my manager.",
+    "category": "Business / Strategic Priorities",
+    "start": "/Date(1798761600000)/",
+    "due": "/Date(1830211200000)/",
+    "state": "Not Started",
+    "stateLabel": "Not Started",
+    "lastModified": "/Date(1793059200000)/",
+    "modifier": "noor"
+   },
+   {
+    "__metadata": {
+     "uri": "https://<API-Server>/odata/v2/Goal_7(1024L)",
+     "type": "SFOData.Goal_7"
+    },
+    "id": "1024",
+    "userId": "ken",
+    "type": "user",
+    "flag": 0,
+    "name": "Build the team's AI and machine learning data foundations through a shared learning path and one hands-on project in each squad.",
+    "metric": "Learning path agreed by February 28; every engineer enrolled by March 31; one project per squad delivered and demoed by November 30.",
+    "category": "Skills Development",
+    "start": "/Date(1798761600000)/",
+    "due": "/Date(1830211200000)/",
+    "state": "Not Started",
+    "stateLabel": "Not Started",
+    "lastModified": "/Date(1793145600000)/",
+    "modifier": "ken"
+   },
+   {
+    "__metadata": {
+     "uri": "https://<API-Server>/odata/v2/Goal_7(1025L)",
+     "type": "SFOData.Goal_7"
+    },
+    "id": "1025",
+    "userId": "ken",
+    "type": "user",
+    "flag": 0,
+    "name": "Halve data incidents found by downstream users across the Data Platform by making quality checks part of every new pipeline.",
+    "metric": "Incidents found by downstream users down 50% against the Q1 baseline by December 31, from the incident log, reviewed with my director each quarter.",
+    "category": "Business / Strategic Priorities",
+    "start": "/Date(1798761600000)/",
+    "due": "/Date(1830211200000)/",
+    "state": "Not Started",
+    "stateLabel": "Not Started",
+    "lastModified": "/Date(1793145600000)/",
+    "modifier": "ken"
+   },
+   {
+    "__metadata": {
+     "uri": "https://<API-Server>/odata/v2/Goal_7(1055L)",
+     "type": "SFOData.Goal_7"
+    },
+    "id": "1055",
+    "userId": "arjun-batra",
+    "type": "user",
+    "flag": 0,
+    "name": "Build feature-ready streaming tables for the demand forecasting models, so the data science team can train on fresh data without extra preparation.",
+    "metric": "Three feature tables live by June 30; the forecasting team confirms by September 30 that they no longer prepare these features by hand.",
+    "category": "Skills Development",
+    "start": "/Date(1798761600000)/",
+    "due": "/Date(1830211200000)/",
+    "state": "On Track",
+    "stateLabel": "On Track",
+    "lastModified": "/Date(1792540800000)/",
+    "modifier": "arjun-batra"
+   },
+   {
+    "__metadata": {
+     "uri": "https://<API-Server>/odata/v2/Goal_7(1056L)",
+     "type": "SFOData.Goal_7"
+    },
+    "id": "1056",
+    "userId": "arjun-batra",
+    "type": "user",
+    "flag": 0,
+    "name": "Halve late-arriving events in the bookings stream by fixing the top causes found in the incident log.",
+    "metric": "Late-arriving events in the bookings stream down 50% against the Q1 baseline by December 31, from pipeline monitoring.",
+    "category": "Business / Strategic Priorities",
+    "start": "/Date(1798761600000)/",
+    "due": "/Date(1830211200000)/",
+    "state": "Not Started",
+    "stateLabel": "Not Started",
+    "lastModified": "/Date(1792627200000)/",
+    "modifier": "arjun-batra"
+   },
+   {
+    "__metadata": {
+     "uri": "https://<API-Server>/odata/v2/Goal_7(1057L)",
+     "type": "SFOData.Goal_7"
+    },
+    "id": "1057",
+    "userId": "lior-ben-david",
+    "type": "user",
+    "flag": 0,
+    "name": "Complete a machine learning engineering learning path and apply it to one model-serving data feed.",
+    "metric": "Learning path completed by May 31; one model-serving feed redesigned and in production by October 31, reviewed with my manager.",
+    "category": "Skills Development",
+    "start": "/Date(1798761600000)/",
+    "due": "/Date(1830211200000)/",
+    "state": "Not Started",
+    "stateLabel": "Not Started",
+    "lastModified": "/Date(1792540800000)/",
+    "modifier": "lior-ben-david"
+   },
+   {
+    "__metadata": {
+     "uri": "https://<API-Server>/odata/v2/Goal_7(1058L)",
+     "type": "SFOData.Goal_7"
+    },
+    "id": "1058",
+    "userId": "lior-ben-david",
+    "type": "user",
+    "flag": 0,
+    "name": "Lead the team's streaming design reviews, so every new stream gets a second pair of eyes before it ships.",
+    "metric": "Design review held for every new stream from February; two teammates able to run a review on their own by December 31.",
+    "category": "Values & Leadership Principles",
+    "start": "/Date(1798761600000)/",
+    "due": "/Date(1830211200000)/",
+    "state": "On Track",
+    "stateLabel": "On Track",
+    "lastModified": "/Date(1792627200000)/",
+    "modifier": "lior-ben-david"
+   },
+   {
+    "__metadata": {
+     "uri": "https://<API-Server>/odata/v2/Goal_7(1059L)",
+     "type": "SFOData.Goal_7"
+    },
+    "id": "1059",
+    "userId": "lior-ben-david",
+    "type": "user",
+    "flag": 0,
+    "name": "Lower ingestion compute cost by 15% by right-sizing clusters and scheduling non-urgent loads off-peak.",
+    "metric": "Monthly ingestion compute cost down 15% against the January baseline by October 31, from the platform cost report.",
+    "category": "Business / Strategic Priorities",
+    "start": "/Date(1798761600000)/",
+    "due": "/Date(1830211200000)/",
+    "state": "Not Started",
+    "stateLabel": "Not Started",
+    "lastModified": "/Date(1792713600000)/",
+    "modifier": "lior-ben-david"
+   },
+   {
+    "__metadata": {
+     "uri": "https://<API-Server>/odata/v2/Goal_7(1060L)",
+     "type": "SFOData.Goal_7"
+    },
+    "id": "1060",
+    "userId": "kalani-akana",
+    "type": "user",
+    "flag": 0,
+    "name": "Use AI coding assistants safely to speed up writing pipeline tests, following the team's approved-tools guidance.",
+    "metric": "Test coverage on my pipelines up from the Q1 baseline to at least 80% by September 30; one tips session for the team by December 31.",
+    "category": "Skills Development",
+    "start": "/Date(1798761600000)/",
+    "due": "/Date(1830211200000)/",
+    "state": "On Track",
+    "stateLabel": "On Track",
+    "lastModified": "/Date(1792540800000)/",
+    "modifier": "kalani-akana"
+   },
+   {
+    "__metadata": {
+     "uri": "https://<API-Server>/odata/v2/Goal_7(1061L)",
+     "type": "SFOData.Goal_7"
+    },
+    "id": "1061",
+    "userId": "kalani-akana",
+    "type": "user",
+    "flag": 0,
+    "name": "Explain data trade-offs to analysts in plain language, so decisions about our data are made faster.",
+    "metric": "A one-page trade-off summary used for every significant change request from March; feedback from two analysts by December 31.",
+    "category": "Values & Leadership Principles",
+    "start": "/Date(1798761600000)/",
+    "due": "/Date(1830211200000)/",
+    "state": "Not Started",
+    "stateLabel": "Not Started",
+    "lastModified": "/Date(1792627200000)/",
+    "modifier": "kalani-akana"
+   },
+   {
+    "__metadata": {
+     "uri": "https://<API-Server>/odata/v2/Goal_7(1062L)",
+     "type": "SFOData.Goal_7"
+    },
+    "id": "1062",
+    "userId": "wren-holloway",
+    "type": "user",
+    "flag": 0,
+    "name": "Build my Python and SQL foundations for machine learning feature engineering through a structured learning path.",
+    "metric": "Learning path completed by June 30; two feature engineering tasks delivered with review from a senior engineer by November 30.",
+    "category": "Skills Development",
+    "start": "/Date(1798761600000)/",
+    "due": "/Date(1830211200000)/",
+    "state": "Not Started",
+    "stateLabel": "Not Started",
+    "lastModified": "/Date(1792540800000)/",
+    "modifier": "wren-holloway"
+   },
+   {
+    "__metadata": {
+     "uri": "https://<API-Server>/odata/v2/Goal_7(1063L)",
+     "type": "SFOData.Goal_7"
+    },
+    "id": "1063",
+    "userId": "wren-holloway",
+    "type": "user",
+    "flag": 0,
+    "name": "Earn a cloud data engineering certification to grow in the direction I want to take my career.",
+    "metric": "Certification exam passed by October 31, with the study plan agreed with my manager by February 28.",
+    "category": "Skills Development",
+    "start": "/Date(1798761600000)/",
+    "due": "/Date(1830211200000)/",
+    "state": "Not Started",
+    "stateLabel": "Not Started",
+    "lastModified": "/Date(1792627200000)/",
+    "modifier": "wren-holloway"
+   },
+   {
+    "__metadata": {
+     "uri": "https://<API-Server>/odata/v2/Goal_7(1064L)",
+     "type": "SFOData.Goal_7"
+    },
+    "id": "1064",
+    "userId": "anouk-de-vries",
+    "type": "user",
+    "flag": 0,
+    "name": "Prepare retrieval-ready data sets for the customer-service AI assistant prototype, with clear ownership and refresh schedules.",
+    "metric": "Two data sets published with documentation by July 31; the prototype team confirms they meet its needs, reviewed with my manager.",
+    "category": "Business / Strategic Priorities",
+    "start": "/Date(1798761600000)/",
+    "due": "/Date(1830211200000)/",
+    "state": "On Track",
+    "stateLabel": "On Track",
+    "lastModified": "/Date(1792540800000)/",
+    "modifier": "anouk-de-vries"
+   },
+   {
+    "__metadata": {
+     "uri": "https://<API-Server>/odata/v2/Goal_7(1065L)",
+     "type": "SFOData.Goal_7"
+    },
+    "id": "1065",
+    "userId": "anouk-de-vries",
+    "type": "user",
+    "flag": 0,
+    "name": "Hold better requirements conversations with product partners, so work starts with a shared picture of done.",
+    "metric": "A written requirements summary agreed for every new request from March; feedback from two product partners by December 31.",
+    "category": "Values & Leadership Principles",
+    "start": "/Date(1798761600000)/",
+    "due": "/Date(1830211200000)/",
+    "state": "Not Started",
+    "stateLabel": "Not Started",
+    "lastModified": "/Date(1792627200000)/",
+    "modifier": "anouk-de-vries"
+   },
+   {
+    "__metadata": {
+     "uri": "https://<API-Server>/odata/v2/Goal_7(1066L)",
+     "type": "SFOData.Goal_7"
+    },
+    "id": "1066",
+    "userId": "mei-lin-zhou",
+    "type": "user",
+    "flag": 0,
+    "name": "Teach the team to model data for machine learning use cases through a series of hands-on sessions.",
+    "metric": "Four sessions held by September 30; two teammates deliver a model following the pattern by December 31.",
+    "category": "Values & Leadership Principles",
+    "start": "/Date(1798761600000)/",
+    "due": "/Date(1830211200000)/",
+    "state": "On Track",
+    "stateLabel": "On Track",
+    "lastModified": "/Date(1792540800000)/",
+    "modifier": "mei-lin-zhou"
+   },
+   {
+    "__metadata": {
+     "uri": "https://<API-Server>/odata/v2/Goal_7(1067L)",
+     "type": "SFOData.Goal_7"
+    },
+    "id": "1067",
+    "userId": "mei-lin-zhou",
+    "type": "user",
+    "flag": 0,
+    "name": "Move the remaining finance workloads to the cloud warehouse with no missed month-end reports.",
+    "metric": "All remaining finance workloads migrated by October 31; every month-end report delivered on time through the cutover.",
+    "category": "Business / Strategic Priorities",
+    "start": "/Date(1798761600000)/",
+    "due": "/Date(1830211200000)/",
+    "state": "On Track",
+    "stateLabel": "On Track",
+    "lastModified": "/Date(1792627200000)/",
+    "modifier": "mei-lin-zhou"
+   },
+   {
+    "__metadata": {
+     "uri": "https://<API-Server>/odata/v2/Goal_7(1068L)",
+     "type": "SFOData.Goal_7"
+    },
+    "id": "1068",
+    "userId": "desmond-clarke",
+    "type": "user",
+    "flag": 0,
+    "name": "Complete an applied AI course and use it to build one AI-ready semantic layer over the staff scheduling data models.",
+    "metric": "Course completed by May 31; semantic layer published and reviewed with my manager by October 31.",
+    "category": "Skills Development",
+    "start": "/Date(1798761600000)/",
+    "due": "/Date(1830211200000)/",
+    "state": "Not Started",
+    "stateLabel": "Not Started",
+    "lastModified": "/Date(1792540800000)/",
+    "modifier": "desmond-clarke"
+   },
+   {
+    "__metadata": {
+     "uri": "https://<API-Server>/odata/v2/Goal_7(1069L)",
+     "type": "SFOData.Goal_7"
+    },
+    "id": "1069",
+    "userId": "desmond-clarke",
+    "type": "user",
+    "flag": 0,
+    "name": "Add automated tests to every warehouse model I own, so changes are caught before they reach report users.",
+    "metric": "Tests on 100% of my models by September 30; no data issues on my models found first by report users after that.",
+    "category": "Skills Development",
+    "start": "/Date(1798761600000)/",
+    "due": "/Date(1830211200000)/",
+    "state": "Not Started",
+    "stateLabel": "Not Started",
+    "lastModified": "/Date(1792627200000)/",
+    "modifier": "desmond-clarke"
+   },
+   {
+    "__metadata": {
+     "uri": "https://<API-Server>/odata/v2/Goal_7(1070L)",
+     "type": "SFOData.Goal_7"
+    },
+    "id": "1070",
+    "userId": "ilse-varga",
+    "type": "user",
+    "flag": 0,
+    "name": "Use AI-assisted analysis tools to answer ad-hoc questions from operations teams faster, within the approved-tools guidance.",
+    "metric": "Median turnaround on ad-hoc requests down 30% against the Q1 baseline by December 31, from the team's request tracker.",
+    "category": "Skills Development",
+    "start": "/Date(1798761600000)/",
+    "due": "/Date(1830211200000)/",
+    "state": "On Track",
+    "stateLabel": "On Track",
+    "lastModified": "/Date(1792540800000)/",
+    "modifier": "ilse-varga"
+   },
+   {
+    "__metadata": {
+     "uri": "https://<API-Server>/odata/v2/Goal_7(1071L)",
+     "type": "SFOData.Goal_7"
+    },
+    "id": "1071",
+    "userId": "ilse-varga",
+    "type": "user",
+    "flag": 0,
+    "name": "Mentor a newer engineer through their first production release.",
+    "metric": "Weekly check-ins through the release; the engineer ships their first release by September 30 and says the support helped.",
+    "category": "Values & Leadership Principles",
+    "start": "/Date(1798761600000)/",
+    "due": "/Date(1830211200000)/",
+    "state": "Not Started",
+    "stateLabel": "Not Started",
+    "lastModified": "/Date(1792627200000)/",
+    "modifier": "ilse-varga"
+   },
+   {
+    "__metadata": {
+     "uri": "https://<API-Server>/odata/v2/Goal_7(1072L)",
+     "type": "SFOData.Goal_7"
+    },
+    "id": "1072",
+    "userId": "ilse-varga",
+    "type": "user",
+    "flag": 0,
+    "name": "Give code-review feedback that teammates can act on straight away.",
+    "metric": "Feedback from three teammates by June 30 and December 31 that my reviews are clear and specific.",
+    "category": "Values & Leadership Principles",
+    "start": "/Date(1798761600000)/",
+    "due": "/Date(1830211200000)/",
+    "state": "Not Started",
+    "stateLabel": "Not Started",
+    "lastModified": "/Date(1792713600000)/",
+    "modifier": "ilse-varga"
+   },
+   {
+    "__metadata": {
+     "uri": "https://<API-Server>/odata/v2/Goal_7(1073L)",
+     "type": "SFOData.Goal_7"
+    },
+    "id": "1073",
+    "userId": "rohan-pillai",
+    "type": "user",
+    "flag": 0,
+    "name": "Earn a machine learning fundamentals credential to build the foundations for the work I want to do next.",
+    "metric": "Credential earned by August 31, with the learning plan agreed with my manager by February 28.",
+    "category": "Skills Development",
+    "start": "/Date(1798761600000)/",
+    "due": "/Date(1830211200000)/",
+    "state": "Not Started",
+    "stateLabel": "Not Started",
+    "lastModified": "/Date(1792540800000)/",
+    "modifier": "rohan-pillai"
+   },
+   {
+    "__metadata": {
+     "uri": "https://<API-Server>/odata/v2/Goal_7(1074L)",
+     "type": "SFOData.Goal_7"
+    },
+    "id": "1074",
+    "userId": "rohan-pillai",
+    "type": "user",
+    "flag": 0,
+    "name": "Deliver fresher operational data for network operations by moving three key tables to hourly loads.",
+    "metric": "Three tables on hourly loads by July 31; network operations confirms the fresher data is in use by September 30.",
+    "category": "Business / Strategic Priorities",
+    "start": "/Date(1798761600000)/",
+    "due": "/Date(1830211200000)/",
+    "state": "Not Started",
+    "stateLabel": "Not Started",
+    "lastModified": "/Date(1792627200000)/",
+    "modifier": "rohan-pillai"
+   },
+   {
+    "__metadata": {
+     "uri": "https://<API-Server>/odata/v2/Goal_7(1075L)",
+     "type": "SFOData.Goal_7"
+    },
+    "id": "1075",
+    "userId": "beatriz-santos",
+    "type": "user",
+    "flag": 0,
+    "name": "Build a feature store prototype for the staff-scheduling models, so features are defined once and reused.",
+    "metric": "Prototype live with five shared features by August 31; one model team using it by November 30.",
+    "category": "Business / Strategic Priorities",
+    "start": "/Date(1798761600000)/",
+    "due": "/Date(1830211200000)/",
+    "state": "On Track",
+    "stateLabel": "On Track",
+    "lastModified": "/Date(1792540800000)/",
+    "modifier": "beatriz-santos"
+   },
+   {
+    "__metadata": {
+     "uri": "https://<API-Server>/odata/v2/Goal_7(1076L)",
+     "type": "SFOData.Goal_7"
+    },
+    "id": "1076",
+    "userId": "beatriz-santos",
+    "type": "user",
+    "flag": 0,
+    "name": "Cut warehouse query cost by 20% by tuning the most expensive scheduled queries.",
+    "metric": "Warehouse query cost down 20% against the January baseline by October 31, from the platform cost report.",
+    "category": "Business / Strategic Priorities",
+    "start": "/Date(1798761600000)/",
+    "due": "/Date(1830211200000)/",
+    "state": "Not Started",
+    "stateLabel": "Not Started",
+    "lastModified": "/Date(1792627200000)/",
+    "modifier": "beatriz-santos"
+   },
+   {
+    "__metadata": {
+     "uri": "https://<API-Server>/odata/v2/Goal_7(1077L)",
+     "type": "SFOData.Goal_7"
+    },
+    "id": "1077",
+    "userId": "beatriz-santos",
+    "type": "user",
+    "flag": 0,
+    "name": "Hold better requirements conversations with analysts before starting new models.",
+    "metric": "A short scoping conversation recorded for every new model from March; feedback from two analysts by December 31.",
+    "category": "Values & Leadership Principles",
+    "start": "/Date(1798761600000)/",
+    "due": "/Date(1830211200000)/",
+    "state": "Not Started",
+    "stateLabel": "Not Started",
+    "lastModified": "/Date(1792713600000)/",
+    "modifier": "beatriz-santos"
+   },
+   {
+    "__metadata": {
+     "uri": "https://<API-Server>/odata/v2/Goal_7(1078L)",
+     "type": "SFOData.Goal_7"
+    },
+    "id": "1078",
+    "userId": "felix-amundsen",
+    "type": "user",
+    "flag": 0,
+    "name": "Add anomaly-detection quality checks to the critical tables, so unusual loads are flagged before reports go out.",
+    "metric": "Checks live on all critical tables by June 30; at least 80% of data issues flagged by a check before users notice, from the incident log.",
+    "category": "Business / Strategic Priorities",
+    "start": "/Date(1798761600000)/",
+    "due": "/Date(1830211200000)/",
+    "state": "On Track",
+    "stateLabel": "On Track",
+    "lastModified": "/Date(1792540800000)/",
+    "modifier": "felix-amundsen"
+   },
+   {
+    "__metadata": {
+     "uri": "https://<API-Server>/odata/v2/Goal_7(1079L)",
+     "type": "SFOData.Goal_7"
+    },
+    "id": "1079",
+    "userId": "felix-amundsen",
+    "type": "user",
+    "flag": 0,
+    "name": "Reduce data incidents found by downstream users by fixing the top recurring causes.",
+    "metric": "Incidents found by downstream users down 40% against the Q1 baseline by December 31, from the incident log.",
+    "category": "Business / Strategic Priorities",
+    "start": "/Date(1798761600000)/",
+    "due": "/Date(1830211200000)/",
+    "state": "Not Started",
+    "stateLabel": "Not Started",
+    "lastModified": "/Date(1792627200000)/",
+    "modifier": "felix-amundsen"
+   },
+   {
+    "__metadata": {
+     "uri": "https://<API-Server>/odata/v2/Goal_7(1080L)",
+     "type": "SFOData.Goal_7"
+    },
+    "id": "1080",
+    "userId": "zara-qureshi",
+    "type": "user",
+    "flag": 0,
+    "name": "Own the shared data-quality framework standard, so every team adds checks the same way.",
+    "metric": "Standard published by April 30; adopted by every Data Platform squad by October 31, reviewed with my manager.",
+    "category": "Values & Leadership Principles",
+    "start": "/Date(1798761600000)/",
+    "due": "/Date(1830211200000)/",
+    "state": "On Track",
+    "stateLabel": "On Track",
+    "lastModified": "/Date(1792540800000)/",
+    "modifier": "zara-qureshi"
+   },
+   {
+    "__metadata": {
+     "uri": "https://<API-Server>/odata/v2/Goal_7(1081L)",
+     "type": "SFOData.Goal_7"
+    },
+    "id": "1081",
+    "userId": "zara-qureshi",
+    "type": "user",
+    "flag": 0,
+    "name": "Explain incidents clearly to stakeholders, so they know what happened and what changes next.",
+    "metric": "A plain-language incident note sent for every incident I own from March; feedback from two stakeholder teams by December 31.",
+    "category": "Values & Leadership Principles",
+    "start": "/Date(1798761600000)/",
+    "due": "/Date(1830211200000)/",
+    "state": "Not Started",
+    "stateLabel": "Not Started",
+    "lastModified": "/Date(1792627200000)/",
+    "modifier": "zara-qureshi"
+   },
+   {
+    "__metadata": {
+     "uri": "https://<API-Server>/odata/v2/Goal_7(1087L)",
+     "type": "SFOData.Goal_7"
+    },
+    "id": "1087",
+    "userId": "imani",
+    "type": "user",
+    "flag": 0,
+    "name": "Keep growing my people analytics skills by presenting a workforce planning view, with attrition and engagement insights, to each business leader I support, and share the approach with the HR business partnering team.",
+    "metric": "Workforce planning view presented to every leader by March 31 and refreshed each quarter; the approach walked through with two teammates by June 30; feedback from two leaders on the usefulness of the view.",
+    "category": "Skills Development",
+    "start": "/Date(1798761600000)/",
+    "due": "/Date(1814313600000)/",
+    "state": "Not Started",
+    "stateLabel": "Not Started",
+    "lastModified": "/Date(1793059200000)/",
+    "modifier": "imani"
+   },
+   {
+    "__metadata": {
+     "uri": "https://<API-Server>/odata/v2/Goal_7(1088L)",
+     "type": "SFOData.Goal_7"
+    },
+    "id": "1088",
+    "userId": "imani",
+    "type": "user",
+    "flag": 0,
+    "name": "Help managers in my areas act on their team's survey results by agreeing two next steps with each team within six weeks of the results.",
+    "metric": "Every manager in my areas has agreed two next steps within six weeks of results; a mid-year check-in on each next step; a short pulse among managers on whether follow-up felt manageable, reviewed with my manager.",
+    "category": "Business / Strategic Priorities",
+    "start": "/Date(1798761600000)/",
+    "due": "/Date(1814313600000)/",
+    "state": "Not Started",
+    "stateLabel": "Not Started",
+    "lastModified": "/Date(1793059200000)/",
+    "modifier": "imani"
+   },
+   {
+    "__metadata": {
+     "uri": "https://<API-Server>/odata/v2/Goal_7(1094L)",
+     "type": "SFOData.Goal_7"
+    },
+    "id": "1094",
+    "userId": "tamsin",
+    "type": "user",
+    "flag": 0,
+    "name": "Keep getting better at contract and rate negotiation by leading the renewals for my top five forwarder accounts and walking the sales team through the approach that worked.",
+    "metric": "Five renewals led by October 31; the approach shared at two team meetings by June 30; renewal outcomes against the account plan reviewed with my manager each quarter.",
+    "category": "Skills Development",
+    "start": "/Date(1798761600000)/",
+    "due": "/Date(1814313600000)/",
+    "state": "Not Started",
+    "stateLabel": "Not Started",
+    "lastModified": "/Date(1793059200000)/",
+    "modifier": "tamsin"
+   },
+   {
+    "__metadata": {
+     "uri": "https://<API-Server>/odata/v2/Goal_7(1095L)",
+     "type": "SFOData.Goal_7"
+    },
+    "id": "1095",
+    "userId": "tamsin",
+    "type": "user",
+    "flag": 0,
+    "name": "Win two new corporate shipper accounts by running a focused outreach plan to the shippers on my target list and following up on every enquiry within two working days.",
+    "metric": "Target list of 20 shippers agreed with my manager by February 28; quarterly outreach tracked in the customer relationship system; two new accounts booking volume by December 31.",
+    "category": "Business / Strategic Priorities",
+    "start": "/Date(1798761600000)/",
+    "due": "/Date(1814313600000)/",
+    "state": "Not Started",
+    "stateLabel": "Not Started",
+    "lastModified": "/Date(1793059200000)/",
+    "modifier": "tamsin"
+   },
+   {
+    "__metadata": {
+     "uri": "https://<API-Server>/odata/v2/Goal_7(1097L)",
+     "type": "SFOData.Goal_7"
+    },
+    "id": "1097",
+    "userId": "leandro",
+    "type": "user",
+    "flag": 0,
+    "name": "Build the team's people analytics skills through a shared learning path and one hands-on analysis per partner.",
+    "metric": "Learning path agreed by February 28; every partner enrolled by March 31; one analysis per partner presented to the team by November 30.",
+    "category": "Skills Development",
+    "start": "/Date(1798761600000)/",
+    "due": "/Date(1814313600000)/",
+    "state": "Not Started",
+    "stateLabel": "Not Started",
+    "lastModified": "/Date(1793059200000)/",
+    "modifier": "leandro"
+   },
+   {
+    "__metadata": {
+     "uri": "https://<API-Server>/odata/v2/Goal_7(1098L)",
+     "type": "SFOData.Goal_7"
+    },
+    "id": "1098",
+    "userId": "leandro",
+    "type": "user",
+    "flag": 0,
+    "name": "Make engagement survey follow-up consistent across the team by agreeing a standard follow-up routine with every partner.",
+    "metric": "Routine agreed by March 31; every business area has two agreed actions within six weeks of results; a team review of what worked held in November.",
+    "category": "Business / Strategic Priorities",
+    "start": "/Date(1798761600000)/",
+    "due": "/Date(1814313600000)/",
+    "state": "Not Started",
+    "stateLabel": "Not Started",
+    "lastModified": "/Date(1793059200000)/",
+    "modifier": "leandro"
+   },
+   {
+    "__metadata": {
+     "uri": "https://<API-Server>/odata/v2/Goal_7(1100L)",
+     "type": "SFOData.Goal_7"
+    },
+    "id": "1100",
+    "userId": "rafael",
+    "type": "user",
+    "flag": 0,
+    "name": "Build the team's market and demand insight skills through a shared learning path and one hands-on market review per account manager.",
+    "metric": "Learning path agreed by February 28; every account manager enrolled by March 31; one market review per account manager presented to the team by November 30.",
+    "category": "Skills Development",
+    "start": "/Date(1798761600000)/",
+    "due": "/Date(1814313600000)/",
+    "state": "Not Started",
+    "stateLabel": "Not Started",
+    "lastModified": "/Date(1793059200000)/",
+    "modifier": "rafael"
+   },
+   {
+    "__metadata": {
+     "uri": "https://<API-Server>/odata/v2/Goal_7(1101L)",
+     "type": "SFOData.Goal_7"
+    },
+    "id": "1101",
+    "userId": "rafael",
+    "type": "user",
+    "flag": 0,
+    "name": "Shorten proposal turnaround for cargo customers by agreeing a shared turnaround routine with the team.",
+    "metric": "Routine agreed by March 31; median proposal turnaround down 20% against the Q1 baseline by December 31, from the sales report, reviewed with my director each quarter.",
+    "category": "Business / Strategic Priorities",
+    "start": "/Date(1798761600000)/",
+    "due": "/Date(1814313600000)/",
+    "state": "Not Started",
+    "stateLabel": "Not Started",
+    "lastModified": "/Date(1793059200000)/",
+    "modifier": "rafael"
+   },
+   {
+    "__metadata": {
+     "uri": "https://<API-Server>/odata/v2/Goal_7(1102L)",
+     "type": "SFOData.Goal_7"
+    },
+    "id": "1102",
+    "userId": "corin-aldous",
+    "type": "user",
+    "flag": 0,
+    "name": "Mentor a newer HR business partner through their first partnering cycle, with regular check-ins on how their conversations with business leaders are going.",
+    "metric": "A monthly mentoring session held from February; two partnering conversations observed with the mentee's agreement; feedback from the mentee at mid-year and year end.",
+    "category": "Values & Leadership Principles",
+    "start": "/Date(1798761600000)/",
+    "due": "/Date(1814313600000)/",
+    "state": "Not Started",
+    "stateLabel": "Not Started",
+    "lastModified": "/Date(1793059200000)/",
+    "modifier": "corin-aldous"
+   },
+   {
+    "__metadata": {
+     "uri": "https://<API-Server>/odata/v2/Goal_7(1103L)",
+     "type": "SFOData.Goal_7"
+    },
+    "id": "1103",
+    "userId": "corin-aldous",
+    "type": "user",
+    "flag": 0,
+    "name": "Lead the team's annual talent review preparation, so every business area has the same view of its critical roles and successors.",
+    "metric": "A shared preparation guide published by March 31; every business area's review prepared by June 30; feedback from business leaders after the reviews.",
+    "category": "Business / Strategic Priorities",
+    "start": "/Date(1798761600000)/",
+    "due": "/Date(1814313600000)/",
+    "state": "Not Started",
+    "stateLabel": "Not Started",
+    "lastModified": "/Date(1793059200000)/",
+    "modifier": "corin-aldous"
+   },
+   {
+    "__metadata": {
+     "uri": "https://<API-Server>/odata/v2/Goal_7(1104L)",
+     "type": "SFOData.Goal_7"
+    },
+    "id": "1104",
+    "userId": "yusra-bakr",
+    "type": "user",
+    "flag": 0,
+    "name": "Build my confidence with the employee relations process by completing the internal guidance learning path and pairing with a senior partner on two real questions from managers.",
+    "metric": "Learning path completed by June 30; two questions worked alongside a senior partner, with a review after each; guidance notes updated with what I learned.",
+    "category": "Skills Development",
+    "start": "/Date(1798761600000)/",
+    "due": "/Date(1814313600000)/",
+    "state": "Not Started",
+    "stateLabel": "Not Started",
+    "lastModified": "/Date(1793059200000)/",
+    "modifier": "yusra-bakr"
+   },
+   {
+    "__metadata": {
+     "uri": "https://<API-Server>/odata/v2/Goal_7(1105L)",
+     "type": "SFOData.Goal_7"
+    },
+    "id": "1105",
+    "userId": "yusra-bakr",
+    "type": "user",
+    "flag": 0,
+    "name": "Give managers in my areas clearer guidance on policy questions by building a short, plain-language question and answer page.",
+    "metric": "Page published by April 30 and reviewed with the policy owner; questions to my team on covered topics down by a third by December 31.",
+    "category": "Business / Strategic Priorities",
+    "start": "/Date(1798761600000)/",
+    "due": "/Date(1814313600000)/",
+    "state": "Not Started",
+    "stateLabel": "Not Started",
+    "lastModified": "/Date(1793059200000)/",
+    "modifier": "yusra-bakr"
+   },
+   {
+    "__metadata": {
+     "uri": "https://<API-Server>/odata/v2/Goal_7(1106L)",
+     "type": "SFOData.Goal_7"
+    },
+    "id": "1106",
+    "userId": "dmitri-sokolov",
+    "type": "user",
+    "flag": 0,
+    "name": "Explain organisation design options to business leaders in plain language, so decisions about team structure are made faster and with fewer surprises.",
+    "metric": "A one-page options summary used for every organisation design request; feedback from two leaders on two requests; summary format shared with the team.",
+    "category": "Values & Leadership Principles",
+    "start": "/Date(1798761600000)/",
+    "due": "/Date(1814313600000)/",
+    "state": "Not Started",
+    "stateLabel": "Not Started",
+    "lastModified": "/Date(1793059200000)/",
+    "modifier": "dmitri-sokolov"
+   },
+   {
+    "__metadata": {
+     "uri": "https://<API-Server>/odata/v2/Goal_7(1107L)",
+     "type": "SFOData.Goal_7"
+    },
+    "id": "1107",
+    "userId": "dmitri-sokolov",
+    "type": "user",
+    "flag": 0,
+    "name": "Support two business areas through a reorganisation with a clear communication plan for managers and teams.",
+    "metric": "Communication plan agreed with each leader before the announcement; a manager briefing held for every affected team; a pulse after 60 days on whether the change was explained clearly.",
+    "category": "Business / Strategic Priorities",
+    "start": "/Date(1798761600000)/",
+    "due": "/Date(1814313600000)/",
+    "state": "Not Started",
+    "stateLabel": "Not Started",
+    "lastModified": "/Date(1793059200000)/",
+    "modifier": "dmitri-sokolov"
+   },
+   {
+    "__metadata": {
+     "uri": "https://<API-Server>/odata/v2/Goal_7(1108L)",
+     "type": "SFOData.Goal_7"
+    },
+    "id": "1108",
+    "userId": "noelle-fontaine",
+    "type": "user",
+    "flag": 0,
+    "name": "Use AI-assisted analysis tools to prepare the quarterly engagement and attrition insight packs faster, and check the results with a second analyst.",
+    "metric": "Pack preparation time down by a third against the Q1 baseline; each pack checked by a second analyst before release; a short note on what the tools did and did not do well.",
+    "category": "Skills Development",
+    "start": "/Date(1798761600000)/",
+    "due": "/Date(1814313600000)/",
+    "state": "Not Started",
+    "stateLabel": "Not Started",
+    "lastModified": "/Date(1793059200000)/",
+    "modifier": "noelle-fontaine"
+   },
+   {
+    "__metadata": {
+     "uri": "https://<API-Server>/odata/v2/Goal_7(1109L)",
+     "type": "SFOData.Goal_7"
+    },
+    "id": "1109",
+    "userId": "noelle-fontaine",
+    "type": "user",
+    "flag": 0,
+    "name": "Build a simple workforce dashboard for HR business partners, so they can answer common questions without asking analytics.",
+    "metric": "Dashboard live by June 30; used by every partner each month; questions to analytics on covered topics down by half by December 31.",
+    "category": "Business / Strategic Priorities",
+    "start": "/Date(1798761600000)/",
+    "due": "/Date(1814313600000)/",
+    "state": "Not Started",
+    "stateLabel": "Not Started",
+    "lastModified": "/Date(1793059200000)/",
+    "modifier": "noelle-fontaine"
+   },
+   {
+    "__metadata": {
+     "uri": "https://<API-Server>/odata/v2/Goal_7(1110L)",
+     "type": "SFOData.Goal_7"
+    },
+    "id": "1110",
+    "userId": "bram-hoekstra",
+    "type": "user",
+    "flag": 0,
+    "name": "Improve how new managers are onboarded by redesigning the first-90-days programme with feedback from recent managers.",
+    "metric": "Feedback gathered from ten recent managers by March 31; the programme redesigned and piloted with one cohort by September 30; a short survey of the pilot cohort.",
+    "category": "Business / Strategic Priorities",
+    "start": "/Date(1798761600000)/",
+    "due": "/Date(1814313600000)/",
+    "state": "Not Started",
+    "stateLabel": "Not Started",
+    "lastModified": "/Date(1793059200000)/",
+    "modifier": "bram-hoekstra"
+   },
+   {
+    "__metadata": {
+     "uri": "https://<API-Server>/odata/v2/Goal_7(1111L)",
+     "type": "SFOData.Goal_7"
+    },
+    "id": "1111",
+    "userId": "bram-hoekstra",
+    "type": "user",
+    "flag": 0,
+    "name": "Give useful feedback to programme owners by running a short retrospective after each talent programme cycle.",
+    "metric": "A retrospective held after each of the three cycles; two improvements agreed per cycle with the owner; the notes shared with the team.",
+    "category": "Values & Leadership Principles",
+    "start": "/Date(1798761600000)/",
+    "due": "/Date(1814313600000)/",
+    "state": "Not Started",
+    "stateLabel": "Not Started",
+    "lastModified": "/Date(1793059200000)/",
+    "modifier": "bram-hoekstra"
+   },
+   {
+    "__metadata": {
+     "uri": "https://<API-Server>/odata/v2/Goal_7(1112L)",
+     "type": "SFOData.Goal_7"
+    },
+    "id": "1112",
+    "userId": "ravi-menon",
+    "type": "user",
+    "flag": 0,
+    "name": "Lead the sales team's quarterly customer business reviews, so every top account gets a review with the same structure and follow-up.",
+    "metric": "Review format agreed by February 28; a review held with every top account each quarter; follow-up actions tracked in the customer relationship system.",
+    "category": "Values & Leadership Principles",
+    "start": "/Date(1798761600000)/",
+    "due": "/Date(1814313600000)/",
+    "state": "Not Started",
+    "stateLabel": "Not Started",
+    "lastModified": "/Date(1793059200000)/",
+    "modifier": "ravi-menon"
+   },
+   {
+    "__metadata": {
+     "uri": "https://<API-Server>/odata/v2/Goal_7(1113L)",
+     "type": "SFOData.Goal_7"
+    },
+    "id": "1113",
+    "userId": "ravi-menon",
+    "type": "user",
+    "flag": 0,
+    "name": "Mentor a newer account manager through their first renewal cycle.",
+    "metric": "A fortnightly session from February; two renewal conversations observed with the mentee's agreement; feedback from the mentee at mid-year and year end.",
+    "category": "Values & Leadership Principles",
+    "start": "/Date(1798761600000)/",
+    "due": "/Date(1814313600000)/",
+    "state": "Not Started",
+    "stateLabel": "Not Started",
+    "lastModified": "/Date(1793059200000)/",
+    "modifier": "ravi-menon"
+   },
+   {
+    "__metadata": {
+     "uri": "https://<API-Server>/odata/v2/Goal_7(1114L)",
+     "type": "SFOData.Goal_7"
+    },
+    "id": "1114",
+    "userId": "astrid-nygaard",
+    "type": "user",
+    "flag": 0,
+    "name": "Build my demand forecasting skills by completing a market and demand analysis course and using it to plan capacity requests for my accounts.",
+    "metric": "Course completed by June 30; capacity requests for my top accounts backed by a short demand note; requests reviewed with my manager each quarter.",
+    "category": "Skills Development",
+    "start": "/Date(1798761600000)/",
+    "due": "/Date(1814313600000)/",
+    "state": "Not Started",
+    "stateLabel": "Not Started",
+    "lastModified": "/Date(1793059200000)/",
+    "modifier": "astrid-nygaard"
+   },
+   {
+    "__metadata": {
+     "uri": "https://<API-Server>/odata/v2/Goal_7(1115L)",
+     "type": "SFOData.Goal_7"
+    },
+    "id": "1115",
+    "userId": "astrid-nygaard",
+    "type": "user",
+    "flag": 0,
+    "name": "Grow volume with two forwarder accounts by agreeing a joint account plan with each.",
+    "metric": "Joint plans agreed by March 31; booked volume against each plan reviewed monthly; volume up on both accounts against the prior year by December 31, from the sales report.",
+    "category": "Business / Strategic Priorities",
+    "start": "/Date(1798761600000)/",
+    "due": "/Date(1814313600000)/",
+    "state": "Not Started",
+    "stateLabel": "Not Started",
+    "lastModified": "/Date(1793059200000)/",
+    "modifier": "astrid-nygaard"
+   },
+   {
+    "__metadata": {
+     "uri": "https://<API-Server>/odata/v2/Goal_7(1116L)",
+     "type": "SFOData.Goal_7"
+    },
+    "id": "1116",
+    "userId": "kofi-mensah",
+    "type": "user",
+    "flag": 0,
+    "name": "Get better at explaining rate changes to corporate customers in plain language, so renewals go ahead with fewer surprises.",
+    "metric": "A one-page rate summary for every renewal; feedback from two customers on how clear it was; summary format shared with the team.",
+    "category": "Values & Leadership Principles",
+    "start": "/Date(1798761600000)/",
+    "due": "/Date(1814313600000)/",
+    "state": "Not Started",
+    "stateLabel": "Not Started",
+    "lastModified": "/Date(1793059200000)/",
+    "modifier": "kofi-mensah"
+   },
+   {
+    "__metadata": {
+     "uri": "https://<API-Server>/odata/v2/Goal_7(1117L)",
+     "type": "SFOData.Goal_7"
+    },
+    "id": "1117",
+    "userId": "kofi-mensah",
+    "type": "user",
+    "flag": 0,
+    "name": "Win three new corporate shippers by running a focused outreach plan and following up on every enquiry within two working days.",
+    "metric": "Target list agreed with my manager by February 28; follow-up time tracked in the customer relationship system; three new accounts booking volume by December 31.",
+    "category": "Business / Strategic Priorities",
+    "start": "/Date(1798761600000)/",
+    "due": "/Date(1814313600000)/",
+    "state": "Not Started",
+    "stateLabel": "Not Started",
+    "lastModified": "/Date(1793059200000)/",
+    "modifier": "kofi-mensah"
+   },
+   {
+    "__metadata": {
+     "uri": "https://<API-Server>/odata/v2/Goal_7(1118L)",
+     "type": "SFOData.Goal_7"
+    },
+    "id": "1118",
+    "userId": "lena-vasquez",
+    "type": "user",
+    "flag": 0,
+    "name": "Use AI-assisted tools to prepare account plans and customer business review packs faster, and check the figures against the sales report.",
+    "metric": "Preparation time down by a third against the Q1 baseline; figures in every pack checked against the sales report before use; a short note on what the tools did well and poorly.",
+    "category": "Skills Development",
+    "start": "/Date(1798761600000)/",
+    "due": "/Date(1814313600000)/",
+    "state": "Not Started",
+    "stateLabel": "Not Started",
+    "lastModified": "/Date(1793059200000)/",
+    "modifier": "lena-vasquez"
+   },
+   {
+    "__metadata": {
+     "uri": "https://<API-Server>/odata/v2/Goal_7(1119L)",
+     "type": "SFOData.Goal_7"
+    },
+    "id": "1119",
+    "userId": "lena-vasquez",
+    "type": "user",
+    "flag": 0,
+    "name": "Improve the accuracy of my customer relationship records by updating them within two days of every customer contact.",
+    "metric": "Records updated within two days; a monthly spot check by my manager; stale records on my accounts down by half by September 30.",
+    "category": "Business / Strategic Priorities",
+    "start": "/Date(1798761600000)/",
+    "due": "/Date(1814313600000)/",
+    "state": "Not Started",
+    "stateLabel": "Not Started",
+    "lastModified": "/Date(1793059200000)/",
+    "modifier": "lena-vasquez"
+   },
+   {
+    "__metadata": {
+     "uri": "https://<API-Server>/odata/v2/Goal_7(1120L)",
+     "type": "SFOData.Goal_7"
+    },
+    "id": "1120",
+    "userId": "oskar-lindqvist",
+    "type": "user",
+    "flag": 0,
+    "name": "Cut the time it takes to turn around a cargo rate quote by agreeing a shared pricing checklist with the account managers.",
+    "metric": "Checklist agreed by March 31; median quote turnaround down 25% against the Q1 baseline by December 31, from the pricing log, reviewed with my manager each quarter.",
+    "category": "Business / Strategic Priorities",
+    "start": "/Date(1798761600000)/",
+    "due": "/Date(1814313600000)/",
+    "state": "Not Started",
+    "stateLabel": "Not Started",
+    "lastModified": "/Date(1793059200000)/",
+    "modifier": "oskar-lindqvist"
+   },
+   {
+    "__metadata": {
+     "uri": "https://<API-Server>/odata/v2/Goal_7(1121L)",
+     "type": "SFOData.Goal_7"
+    },
+    "id": "1121",
+    "userId": "oskar-lindqvist",
+    "type": "user",
+    "flag": 0,
+    "name": "Deepen my pricing analysis skills by completing an applied pricing analytics course and using it on two lane reviews.",
+    "metric": "Course completed by June 30; two lane reviews presented to the account managers by September 30; feedback from two account managers on whether they were useful.",
+    "category": "Skills Development",
+    "start": "/Date(1798761600000)/",
+    "due": "/Date(1814313600000)/",
+    "state": "Not Started",
+    "stateLabel": "Not Started",
+    "lastModified": "/Date(1793059200000)/",
+    "modifier": "oskar-lindqvist"
+   }
+  ]
+ },
+ "User": [
+  {
+   "userId": "teodora-hale",
+   "firstName": "Teodora",
+   "lastName": "Hale",
+   "displayName": "Teodora Hale",
+   "title": "Director, Data & Analytics",
+   "department": null,
+   "division": "Technology",
+   "status": "t",
+   "jobCode": "J1003",
+   "managerId": null
+  },
+  {
+   "userId": "helena-strand",
+   "firstName": "Helena",
+   "lastName": "Strand",
+   "displayName": "Helena Strand",
+   "title": "Director, People Partnerships",
+   "department": null,
+   "division": "People",
+   "status": "t",
+   "jobCode": "J1010",
+   "managerId": null
+  },
+  {
+   "userId": "greta-lindholm",
+   "firstName": "Greta",
+   "lastName": "Lindholm",
+   "displayName": "Greta Lindholm",
+   "title": "Director, Commercial Sales",
+   "department": null,
+   "division": "Commercial",
+   "status": "t",
+   "jobCode": "J1017",
+   "managerId": null
+  },
+  {
+   "userId": "ken",
+   "firstName": "Ken",
+   "lastName": "Adeyemi",
+   "displayName": "Ken Adeyemi",
+   "title": "Manager, Data Engineering",
+   "department": "Data Platform",
+   "division": "Technology",
+   "status": "t",
+   "jobCode": "J1024",
+   "careerStep": "L2",
+   "managerId": "teodora-hale"
+  },
+  {
+   "userId": "leandro",
+   "firstName": "Leandro",
+   "lastName": "Voss",
+   "displayName": "Leandro Voss",
+   "title": "Manager, HR Business Partnering",
+   "department": "HR business partnering",
+   "division": "People",
+   "status": "t",
+   "jobCode": "J1031",
+   "careerStep": "L2",
+   "managerId": "helena-strand"
+  },
+  {
+   "userId": "rafael",
+   "firstName": "Rafael",
+   "lastName": "Quinn",
+   "displayName": "Rafael Quinn",
+   "title": "Manager, Sales",
+   "department": "Sales team",
+   "division": "Commercial",
+   "status": "t",
+   "jobCode": "J1038",
+   "careerStep": "L2",
+   "managerId": "greta-lindholm"
+  },
+  {
+   "userId": "noor",
+   "firstName": "Noor",
+   "lastName": "Haddad",
+   "displayName": "Noor Haddad",
+   "title": "Data Engineer",
+   "department": "Ingestion & streaming",
+   "division": "Technology",
+   "status": "t",
+   "jobCode": "J1045",
+   "careerStep": "P2",
+   "managerId": "ken"
+  },
+  {
+   "userId": "arjun-batra",
+   "firstName": "Arjun",
+   "lastName": "Batra",
+   "displayName": "Arjun Batra",
+   "title": "Data Engineer",
+   "department": "Ingestion & streaming",
+   "division": "Technology",
+   "status": "t",
+   "jobCode": "J1045",
+   "managerId": "ken"
+  },
+  {
+   "userId": "lior-ben-david",
+   "firstName": "Lior",
+   "lastName": "Ben-David",
+   "displayName": "Lior Ben-David",
+   "title": "Senior Data Engineer",
+   "department": "Ingestion & streaming",
+   "division": "Technology",
+   "status": "t",
+   "jobCode": "J1052",
+   "managerId": "ken"
+  },
+  {
+   "userId": "kalani-akana",
+   "firstName": "Kalani",
+   "lastName": "Akana",
+   "displayName": "Kalani Akana",
+   "title": "Data Engineer",
+   "department": "Ingestion & streaming",
+   "division": "Technology",
+   "status": "t",
+   "jobCode": "J1045",
+   "managerId": "ken"
+  },
+  {
+   "userId": "wren-holloway",
+   "firstName": "Wren",
+   "lastName": "Holloway",
+   "displayName": "Wren Holloway",
+   "title": "Associate Data Engineer",
+   "department": "Ingestion & streaming",
+   "division": "Technology",
+   "status": "t",
+   "jobCode": "J1059",
+   "managerId": "ken"
+  },
+  {
+   "userId": "anouk-de-vries",
+   "firstName": "Anouk",
+   "lastName": "de Vries",
+   "displayName": "Anouk de Vries",
+   "title": "Data Engineer",
+   "department": "Ingestion & streaming",
+   "division": "Technology",
+   "status": "t",
+   "jobCode": "J1045",
+   "managerId": "ken"
+  },
+  {
+   "userId": "mei-lin-zhou",
+   "firstName": "Mei-Lin",
+   "lastName": "Zhou",
+   "displayName": "Mei-Lin Zhou",
+   "title": "Senior Data Engineer",
+   "department": "Warehouse & modelling",
+   "division": "Technology",
+   "status": "t",
+   "jobCode": "J1052",
+   "managerId": "ken"
+  },
+  {
+   "userId": "desmond-clarke",
+   "firstName": "Desmond",
+   "lastName": "Clarke",
+   "displayName": "Desmond Clarke",
+   "title": "Data Engineer",
+   "department": "Warehouse & modelling",
+   "division": "Technology",
+   "status": "t",
+   "jobCode": "J1045",
+   "managerId": "ken"
+  },
+  {
+   "userId": "ilse-varga",
+   "firstName": "Ilse",
+   "lastName": "Varga",
+   "displayName": "Ilse Varga",
+   "title": "Analytics Engineer",
+   "department": "Warehouse & modelling",
+   "division": "Technology",
+   "status": "t",
+   "jobCode": "J1066",
+   "managerId": "ken"
+  },
+  {
+   "userId": "rohan-pillai",
+   "firstName": "Rohan",
+   "lastName": "Pillai",
+   "displayName": "Rohan Pillai",
+   "title": "Data Engineer",
+   "department": "Warehouse & modelling",
+   "division": "Technology",
+   "status": "t",
+   "jobCode": "J1045",
+   "managerId": "ken"
+  },
+  {
+   "userId": "beatriz-santos",
+   "firstName": "Beatriz",
+   "lastName": "Santos",
+   "displayName": "Beatriz Santos",
+   "title": "Data Engineer",
+   "department": "Warehouse & modelling",
+   "division": "Technology",
+   "status": "t",
+   "jobCode": "J1045",
+   "managerId": "ken"
+  },
+  {
+   "userId": "felix-amundsen",
+   "firstName": "Felix",
+   "lastName": "Amundsen",
+   "displayName": "Felix Amundsen",
+   "title": "Data Quality Engineer",
+   "department": "Data quality",
+   "division": "Technology",
+   "status": "t",
+   "jobCode": "J1073",
+   "managerId": "ken"
+  },
+  {
+   "userId": "zara-qureshi",
+   "firstName": "Zara",
+   "lastName": "Qureshi",
+   "displayName": "Zara Qureshi",
+   "title": "Data Engineer",
+   "department": "Data quality",
+   "division": "Technology",
+   "status": "t",
+   "jobCode": "J1045",
+   "managerId": "ken"
+  },
+  {
+   "userId": "imani",
+   "firstName": "Imani",
+   "lastName": "Whitfield",
+   "displayName": "Imani Whitfield",
+   "title": "HR Business Partner",
+   "department": "HR business partnering",
+   "division": "People",
+   "status": "t",
+   "jobCode": "J1080",
+   "careerStep": "P2",
+   "managerId": "leandro"
+  },
+  {
+   "userId": "corin-aldous",
+   "firstName": "Corin",
+   "lastName": "Aldous",
+   "displayName": "Corin Aldous",
+   "title": "Senior HR Business Partner",
+   "department": "HR business partnering",
+   "division": "People",
+   "status": "t",
+   "jobCode": "J1087",
+   "managerId": "leandro"
+  },
+  {
+   "userId": "yusra-bakr",
+   "firstName": "Yusra",
+   "lastName": "Bakr",
+   "displayName": "Yusra Bakr",
+   "title": "HR Business Partner",
+   "department": "HR business partnering",
+   "division": "People",
+   "status": "t",
+   "jobCode": "J1080",
+   "managerId": "leandro"
+  },
+  {
+   "userId": "dmitri-sokolov",
+   "firstName": "Dmitri",
+   "lastName": "Sokolov",
+   "displayName": "Dmitri Sokolov",
+   "title": "HR Business Partner",
+   "department": "HR business partnering",
+   "division": "People",
+   "status": "t",
+   "jobCode": "J1080",
+   "managerId": "leandro"
+  },
+  {
+   "userId": "noelle-fontaine",
+   "firstName": "Noelle",
+   "lastName": "Fontaine",
+   "displayName": "Noelle Fontaine",
+   "title": "People Analytics Partner",
+   "department": "HR business partnering",
+   "division": "People",
+   "status": "t",
+   "jobCode": "J1094",
+   "managerId": "leandro"
+  },
+  {
+   "userId": "bram-hoekstra",
+   "firstName": "Bram",
+   "lastName": "Hoekstra",
+   "displayName": "Bram Hoekstra",
+   "title": "Talent Programs Partner",
+   "department": "HR business partnering",
+   "division": "People",
+   "status": "t",
+   "jobCode": "J1101",
+   "managerId": "leandro"
+  },
+  {
+   "userId": "tamsin",
+   "firstName": "Tamsin",
+   "lastName": "Delacroix",
+   "displayName": "Tamsin Delacroix",
+   "title": "Cargo Account Manager",
+   "department": "Sales team",
+   "division": "Commercial",
+   "status": "t",
+   "jobCode": "J1108",
+   "careerStep": "P2",
+   "managerId": "rafael"
+  },
+  {
+   "userId": "ravi-menon",
+   "firstName": "Ravi",
+   "lastName": "Menon",
+   "displayName": "Ravi Menon",
+   "title": "Senior Cargo Account Manager",
+   "department": "Sales team",
+   "division": "Commercial",
+   "status": "t",
+   "jobCode": "J1115",
+   "managerId": "rafael"
+  },
+  {
+   "userId": "astrid-nygaard",
+   "firstName": "Astrid",
+   "lastName": "Nygaard",
+   "displayName": "Astrid Nygaard",
+   "title": "Cargo Account Manager",
+   "department": "Sales team",
+   "division": "Commercial",
+   "status": "t",
+   "jobCode": "J1108",
+   "managerId": "rafael"
+  },
+  {
+   "userId": "kofi-mensah",
+   "firstName": "Kofi",
+   "lastName": "Mensah",
+   "displayName": "Kofi Mensah",
+   "title": "Corporate Sales Account Manager",
+   "department": "Sales team",
+   "division": "Commercial",
+   "status": "t",
+   "jobCode": "J1122",
+   "managerId": "rafael"
+  },
+  {
+   "userId": "lena-vasquez",
+   "firstName": "Lena",
+   "lastName": "Vasquez",
+   "displayName": "Lena Vasquez",
+   "title": "Cargo Account Manager",
+   "department": "Sales team",
+   "division": "Commercial",
+   "status": "t",
+   "jobCode": "J1108",
+   "managerId": "rafael"
+  },
+  {
+   "userId": "oskar-lindqvist",
+   "firstName": "Oskar",
+   "lastName": "Lindqvist",
+   "displayName": "Oskar Lindqvist",
+   "title": "Cargo Pricing Analyst",
+   "department": "Sales team",
+   "division": "Commercial",
+   "status": "t",
+   "jobCode": "J1129",
+   "managerId": "rafael"
+  }
+ ]
+}

@@ -1,0 +1,257 @@
+{
+  "_provenance": "Illustrative skill-theme tags on mock goals, keyed by goal ref (G<planId>-<goalId>, the SuccessFactors goal key). SuccessFactors records no theme; how goals would be tagged for real is an open question.",
+  "themes": {
+    "G7-1024": [
+      "ai-data",
+      "leadership"
+    ],
+    "G7-1025": [
+      "operational"
+    ],
+    "G7-1011": [
+      "role-craft",
+      "personal-growth"
+    ],
+    "G7-1012": [
+      "operational",
+      "role-craft"
+    ],
+    "G7-1055": [
+      "ai-data",
+      "role-craft"
+    ],
+    "G7-1056": [
+      "operational"
+    ],
+    "G7-1064": [
+      "ai-data"
+    ],
+    "G7-1065": [
+      "interpersonal"
+    ],
+    "G7-1075": [
+      "ai-data",
+      "role-craft"
+    ],
+    "G7-1076": [
+      "operational"
+    ],
+    "G7-1077": [
+      "interpersonal"
+    ],
+    "G7-1068": [
+      "ai-data"
+    ],
+    "G7-1069": [
+      "role-craft"
+    ],
+    "G7-1078": [
+      "ai-data",
+      "role-craft"
+    ],
+    "G7-1079": [
+      "operational"
+    ],
+    "G7-1070": [
+      "ai-data"
+    ],
+    "G7-1071": [
+      "leadership"
+    ],
+    "G7-1072": [
+      "interpersonal",
+      "role-craft"
+    ],
+    "G7-1060": [
+      "ai-data",
+      "role-craft"
+    ],
+    "G7-1061": [
+      "interpersonal"
+    ],
+    "G7-1057": [
+      "ai-data"
+    ],
+    "G7-1058": [
+      "leadership"
+    ],
+    "G7-1059": [
+      "operational"
+    ],
+    "G7-1066": [
+      "ai-data",
+      "leadership"
+    ],
+    "G7-1067": [
+      "operational",
+      "role-craft"
+    ],
+    "G7-1073": [
+      "ai-data",
+      "personal-growth"
+    ],
+    "G7-1074": [
+      "operational"
+    ],
+    "G7-1062": [
+      "ai-data",
+      "role-craft"
+    ],
+    "G7-1063": [
+      "personal-growth"
+    ],
+    "G7-1080": [
+      "leadership",
+      "role-craft"
+    ],
+    "G7-1081": [
+      "interpersonal"
+    ],
+    "G4-1082": [
+      "ai-data",
+      "role-craft"
+    ],
+    "G5-1083": [
+      "ai-data",
+      "role-craft"
+    ],
+    "G5-1084": [
+      "interpersonal",
+      "leadership"
+    ],
+    "G6-1085": [
+      "ai-data",
+      "role-craft"
+    ],
+    "G6-1086": [
+      "operational",
+      "role-craft"
+    ],
+    "G7-1087": [
+      "ai-data",
+      "role-craft"
+    ],
+    "G7-1088": [
+      "operational",
+      "interpersonal"
+    ],
+    "G4-1089": [
+      "role-craft"
+    ],
+    "G5-1090": [
+      "role-craft"
+    ],
+    "G5-1091": [
+      "operational"
+    ],
+    "G6-1092": [
+      "role-craft"
+    ],
+    "G6-1093": [
+      "operational",
+      "role-craft"
+    ],
+    "G7-1094": [
+      "role-craft",
+      "personal-growth"
+    ],
+    "G7-1095": [
+      "operational"
+    ],
+    "G6-1096": [
+      "operational",
+      "leadership"
+    ],
+    "G7-1097": [
+      "ai-data",
+      "leadership"
+    ],
+    "G7-1098": [
+      "operational"
+    ],
+    "G6-1099": [
+      "operational",
+      "leadership"
+    ],
+    "G7-1100": [
+      "ai-data",
+      "leadership"
+    ],
+    "G7-1101": [
+      "operational"
+    ],
+    "G7-1102": [
+      "leadership",
+      "interpersonal"
+    ],
+    "G7-1103": [
+      "operational",
+      "leadership"
+    ],
+    "G7-1104": [
+      "role-craft"
+    ],
+    "G7-1105": [
+      "interpersonal",
+      "operational"
+    ],
+    "G7-1106": [
+      "interpersonal"
+    ],
+    "G7-1107": [
+      "operational",
+      "interpersonal"
+    ],
+    "G7-1108": [
+      "ai-data",
+      "role-craft"
+    ],
+    "G7-1109": [
+      "ai-data",
+      "operational"
+    ],
+    "G7-1110": [
+      "operational",
+      "leadership"
+    ],
+    "G7-1111": [
+      "interpersonal"
+    ],
+    "G7-1112": [
+      "leadership",
+      "operational"
+    ],
+    "G7-1113": [
+      "leadership",
+      "interpersonal"
+    ],
+    "G7-1114": [
+      "ai-data",
+      "role-craft"
+    ],
+    "G7-1115": [
+      "operational"
+    ],
+    "G7-1116": [
+      "interpersonal"
+    ],
+    "G7-1117": [
+      "operational"
+    ],
+    "G7-1118": [
+      "ai-data",
+      "role-craft"
+    ],
+    "G7-1119": [
+      "operational",
+      "role-craft"
+    ],
+    "G7-1120": [
+      "operational"
+    ],
+    "G7-1121": [
+      "ai-data",
+      "role-craft"
+    ]
+  }
+}

@@ -1,0 +1,50 @@
+# goals-migrate: the schema, as its own step (LLD-05: never on web startup, which would race across replicas). Run it BEFORE the
+# workloads: apply this file, wait for the Job to complete, then apply 30, 40 and 50 (deploy/scratch/ENTRA-SQL-RUNBOOK.md). Safe to
+# run again: Alembic upgrades to head and a second run changes nothing; a lock in the database keeps two runs from racing.
+# Its identity is the only one with DDL rights (terraform/sql.tf). It has no SuccessFactors setting and no role on the signing key.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: goals-migrate
+  namespace: ${NAMESPACE}
+spec:
+  backoffLimit: 2 # a serverless database that was paused can refuse the first login while it resumes
+  activeDeadlineSeconds: 900
+  ttlSecondsAfterFinished: 86400
+  template:
+    metadata:
+      labels:
+        app: goals-migrate
+        azure.workload.identity/use: "true"
+    spec:
+      serviceAccountName: goals-migrate
+      automountServiceAccountToken: false
+      restartPolicy: Never
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        seccompProfile: { type: RuntimeDefault }
+      containers:
+        - name: migrate
+          image: ${APP_IMAGE}
+          command: ["python", "-m", "app.migrate"]
+          env:
+            - { name: GOAL_COACH_ENV, value: nonprod }
+            - { name: GOAL_COACH_DB_AUTH, value: entra } # a token from this pod's workload identity: no password
+            - { name: GOAL_COACH_DB_URL_FILE, value: /etc/goals/db-url }
+            - { name: TELEMETRY_ENVIRONMENT, value: scratch }
+          resources:
+            requests: { cpu: 100m, memory: 256Mi }
+            limits: { cpu: "1", memory: 512Mi }
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: { drop: ["ALL"] }
+          volumeMounts:
+            - { name: tmp, mountPath: /tmp }
+            - { name: db, mountPath: /etc/goals, readOnly: true }
+      volumes:
+        - { name: tmp, emptyDir: {} }
+        - { name: db, configMap: { name: goals-db } }

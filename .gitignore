@@ -1,0 +1,60 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+data/*.db
+data/*.db-shm
+data/*.db-wal
+dist
+dist-ssr
+
+# Goal Coach backend: local SQLite drafts and Python caches
+var/
+__pycache__/
+# Connector keys and certificates: never committed (.env is ignored below; see .env.example)
+/secrets/
+.pytest_cache/
+review-logs/
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+*.env
+.env
+
+# sf:poc settings and any key beside them: never committed (copy sf-poc.example.toml)
+/sf-poc.toml
+*.pem
+
+# sf:poc evidence reports (shape only, but from a tenant that may be a production copy): local, encrypted disk, delete after filing
+evidence/
+
+# Coverage reports (npm run test:api:cov, npm run test:cov)
+coverage/
+.coverage
+.coverage.*
+htmlcov/
+.cache/
+test-results/
+playwright-report/
+
+# Scratch infra (deploy/scratch/): Terraform working files and state, local tfvars, rendered manifests
+deploy/scratch/terraform/.terraform/
+deploy/scratch/terraform/*.tfstate
+deploy/scratch/terraform/*.tfstate.*
+deploy/scratch/terraform/terraform.tfvars
+deploy/scratch/k8s/out/

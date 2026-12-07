@@ -1,0 +1,98 @@
+# goals-web: the person-triggered workload (LLD-04). The ONLY workload that runs as goals-web, the only identity
+# allowed to ask Key Vault to sign a SuccessFactors assertion, and the only one given SF_KEYVAULT_KEY_ID.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: goals-web
+  namespace: ${NAMESPACE}
+  labels: { app: goals-web }
+spec:
+  # Two replicas: sessions, snapshots and rate limits live in the shared Azure SQL database (the app has no per-pod state), so any replica
+  # serves any request. The schema comes from goals-migrate (35-goals-migrate.yaml); a replica that starts before it has run exits
+  # and Kubernetes restarts it, and the initContainer below holds it back until the schema is current.
+  replicas: 2
+  selector:
+    matchLabels: { app: goals-web }
+  template:
+    metadata:
+      labels:
+        app: goals-web
+        azure.workload.identity/use: "true" # the webhook projects goals-web's federated token into this pod
+    spec:
+      serviceAccountName: goals-web
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        seccompProfile: { type: RuntimeDefault }
+      initContainers:
+        - name: wait-for-schema
+          image: ${APP_IMAGE}
+          command: ["sh", "-c", "until python -m app.migrate check; do sleep 5; done"] # read-only: this identity can read alembic_version, not change it
+          env:
+            - { name: GOAL_COACH_ENV, value: nonprod }
+            - { name: GOAL_COACH_DB_AUTH, value: entra }
+            - { name: GOAL_COACH_DB_URL_FILE, value: /etc/goals/db-url }
+          resources:
+            requests: { cpu: 50m, memory: 128Mi }
+            limits: { cpu: 500m, memory: 256Mi }
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: { drop: ["ALL"] }
+          volumeMounts:
+            - { name: tmp, mountPath: /tmp }
+            - { name: db, mountPath: /etc/goals, readOnly: true }
+      containers:
+        - name: web
+          image: ${APP_IMAGE}
+          # The image's default command: uvicorn app.web:api on :8000.
+          ports:
+            - { name: http, containerPort: 8000 }
+          env:
+            - { name: GOAL_COACH_MODE, value: scripted } # no model calls (product rule)
+            # nonprod: the same rules as Alaska's environments (no default database, HSTS, /api/docs off, a bare
+            # secret in the environment refused), not demo's relaxed ones. The database is a file (25-goals-config.yaml).
+            - { name: GOAL_COACH_ENV, value: nonprod }
+            - { name: GOAL_COACH_DB_URL_FILE, value: /etc/goals/db-url }
+            - { name: GOAL_COACH_DB_AUTH, value: entra } # Entra-only Azure SQL: this pod's workload identity logs in, no password
+            - { name: TELEMETRY_ENVIRONMENT, value: scratch }
+            - { name: SF_MODE, value: mock } # connectors stay mock: no Alaska credentials, no real data
+            # CARRIES OVER: the key id is set here and on NO CronJob. In mock mode the app ignores it; the
+            # probe Job (probe-jobs.yaml) is what proves this identity can sign with it.
+            - { name: SF_KEYVAULT_KEY_ID, value: "${SF_KEY_ID}" }
+          readinessProbe:
+            httpGet: { path: /readyz, port: http } # outside /api; opens the database and runs SELECT 1
+            periodSeconds: 10
+          livenessProbe:
+            httpGet: { path: /healthz, port: http } # outside /api; no I/O
+            initialDelaySeconds: 20
+            periodSeconds: 20
+          resources:
+            requests: { cpu: 100m, memory: 256Mi }
+            limits: { cpu: "1", memory: 512Mi }
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: { drop: ["ALL"] }
+          volumeMounts:
+            - { name: var, mountPath: /app/var }
+            - { name: tmp, mountPath: /tmp }
+            - { name: db, mountPath: /etc/goals, readOnly: true }
+      volumes:
+        - { name: var, emptyDir: {} }
+        - { name: tmp, emptyDir: {} }
+        - { name: db, configMap: { name: goals-db } }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: goals-web
+  namespace: ${NAMESPACE}
+spec:
+  type: ClusterIP # never LoadBalancer here: reach it with kubectl port-forward
+  selector: { app: goals-web }
+  ports:
+    - { name: http, port: 80, targetPort: http }

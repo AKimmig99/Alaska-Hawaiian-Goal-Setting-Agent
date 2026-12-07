@@ -1,0 +1,7 @@
+checked 80 observations in 50 traces (50 coach.turn, 30 gen_ai.chat) from http://localhost:3000
+FAIL: trace ba0000000000000000000000000d0001 observation ba0000000000d002 (gen_ai.chat): attributes break the allow-list (unknown_key)
+FAIL: trace ba0000000000000000000000000d0001 observation ba0000000000d002 (gen_ai.chat): model missing
+FAIL: trace ba0000000000000000000000000d0001 observation ba0000000000d002 (gen_ai.chat): input or output tokens missing
+FAIL: trace ba0000000000000000000000000d0001 observation ba0000000000d001 (coach.turn): non-empty input
+FAIL: trace ba0000000000000000000000000d0001 observation ba0000000000d001 (coach.turn): app.prompt_version missing
+FAILED: 5 problem(s)

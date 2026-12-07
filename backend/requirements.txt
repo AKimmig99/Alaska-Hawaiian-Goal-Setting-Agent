@@ -1,0 +1,63 @@
+# Runtime. Pinned to the versions this POC is built and tested with.
+fastapi==0.162.0
+uvicorn==0.54.0
+pydantic==2.14.1
+sqlalchemy==2.1.6
+# Connectors (app/connectors). One HTTP stack for mock and live: MockTransport fakes in mock mode,
+# the real transport only when a connector is configured live.
+httpx==0.28.1
+# SuccessFactors: signs the per-user SAML 2.0 bearer assertion exchanged at /oauth/token (ADR-005).
+signxml==5.3.0
+# signxml's XML and crypto layers, pinned because they now run in the token path.
+lxml==6.1.3
+cryptography==50.0.2
+certifi==2026.10.18
+# SuccessFactors Track 3 fallback (SF_TOKEN_FLOW=saml-keyvault): Key Vault signs the assertion digest remotely, so the
+# private key never leaves the vault (successfactors/signing.py). Imported only by the web process (CON18).
+azure-keyvault-keys==4.12.0
+azure-identity==1.27.0
+# Their dependencies, pinned with them.
+azure-core==1.41.0
+msal==1.39.0
+msal-extensions==1.3.1
+isodate==0.7.2
+PyJWT==2.15.1
+typing_extensions==4.16.0
+# Microsoft Graph: the Excel Workbook API is delegated-only, so the app-only job downloads the
+# .xlsx and parses it locally.
+openpyxl==3.1.5
+# Reads app/coach/agent_config.yaml, the coach's editable words, templates and API shapes (safe_load only).
+PyYAML==6.0.3
+# Claude on Microsoft Foundry (app/llm.py): the official SDK's AnthropicFoundry client. Used by the
+# live coach (GOAL_COACH_MODE=live, off by default) and by `npm run llm:ping` / `llm:eval`.
+anthropic==2.3.0
+# anthropic's HTTP layer; pinned because the tests mock it directly (httpx2.MockTransport).
+httpx2==2.16.0
+# Telemetry (app/telemetry/, off by default): the OpenTelemetry API and SDK only, on a private tracer
+# provider behind the G-12 allow-list. Never opentelemetry-instrumentation-* or opentelemetry-distro.
+opentelemetry-api==1.45.1
+opentelemetry-sdk==1.45.1
+# The SDK's own dependency, pinned with it.
+opentelemetry-semantic-conventions==0.66b1
+# OTLP export to Langfuse (TELEMETRY_EXPORTER=otlp): the HTTP/protobuf exporter only. Never the
+# grpc exporter (Langfuse doesn't take gRPC) and never opentelemetry-exporter-otlp (it pulls grpc in).
+opentelemetry-exporter-otlp-proto-http==1.45.1
+# Its dependencies, pinned with it.
+opentelemetry-exporter-http-transport==0.66b1
+opentelemetry-exporter-otlp-common==0.66b1
+opentelemetry-exporter-otlp-proto-common==1.45.1
+opentelemetry-proto==1.45.1
+googleapis-common-protos==1.76.0
+protobuf==6.33.6
+requests==2.34.2
+urllib3==2.8.0
+charset-normalizer==3.5.1
+idna==3.19
+# Migrations (app/migrate.py, app/migrations/): Alembic, run as a Job.
+alembic==1.20.1
+Mako==1.4.3
+MarkupSafe==3.0.4
+# Azure SQL (Alaska selected it, D37 closed): SQLAlchemy's mssql dialect over pyodbc and Microsoft's ODBC Driver 18 (msodbcsql18,
+# from Microsoft's apt repo: see the Dockerfile), the one driver that can log in with an Entra access token (app/db_auth.py). The
+# manylinux wheels for CPython 3.14 (amd64 and arm64) exist from 5.3.0.
+pyodbc==5.5.0

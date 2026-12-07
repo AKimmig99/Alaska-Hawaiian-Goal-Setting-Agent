@@ -1,0 +1,63 @@
+{
+ "_about": "SHA-256 per section of the scripted coach's behaviour snapshot (tests/golden_snapshot.py), taken from the baseline before the agent_config.yaml move: commit 73fec44, exported with git archive. test_golden_parity.py rebuilds the snapshot and compares. Regenerate only for an intended behaviour change, and say so in the commit.",
+ "baseline_commit": "73fec44",
+ "sections": {
+  "conversations": 4400,
+  "golden": 8800,
+  "http": 6,
+  "openapi": 4,
+  "pace": 1,
+  "reflections": 1539,
+  "sizing": 6,
+  "smart": 2
+ },
+ "sha256": {
+  "__all__": "80f6cce0c91a277f549657097ff5210c99c655c3359542476919770f2e2bf363",
+  "conversations": "a19346502d95948e5202d7ebdfbcdc4ba889f13fca029d1522c3b8d410dc5e0c",
+  "golden": "461e72a36a40d2d997eee062c52ca81303ad68ed8990cf811d16cb00f9e81850",
+  "http": "02447e7d1ed7f3e5cbd6a94fe5604478d37722146e9dc9f2572823f21a1063f7",
+  "openapi": "492c70ac862acb6fb63695e3f29a2744fde35acafed35d6699ce200a41c19cb0",
+  "pace": "1e472b39b105d349bcd069c4a711b44a2fffb8e274714bb07ecfff69a9a7f67b",
+  "reflections": "9964c73eee729dcde3a1979ee34041b01c8f3a2014e4f3d5132ef446567bd3b4",
+  "sizing": "32722edafbe831c0af3b6ed6c0c3a5f61ce41800d788bde6ef73fbb43e451666",
+  "smart": "b0cf63852bfe961cbf20b7d12b44ce9bbe200eaef89eedf2d3546e6c4160ba69"
+ },
+ "rebaselines": [
+  {
+   "commit": "audit-draft-link (PR #5)",
+   "sections": [
+    "__all__",
+    "http",
+    "openapi"
+   ],
+   "why": "Additive only: the server now mints a random draftId when the coach proposes a draft and returns it as Proposal.draftId (the browser echoes it on save, so the audit log can link a saved goal to its proposal, EU AI Act Art 14); GoalBody and RevisionBody gain an optional draftId. In the snapshot the minted ids are asserted to be 32 hex characters and masked as '<draft-id>'. Compared with the previous tip (5c132e5) the only differences are those added draftId values in `http` and the two added draftId request properties in `openapi`; golden, conversations, reflections, smart, sizing and pace are byte-identical."
+  },
+  {
+   "sections": [
+    "__all__",
+    "conversations",
+    "golden",
+    "http",
+    "reflections",
+    "sizing"
+   ],
+   "why": "Back-office-only demo (PR backoffice-demo): the frontline personas camille and dara and the inflight role family are removed, and two illustrative back-office families are added (people-hr: imani, leandro; commercial-sales: tamsin, rafael). Regenerated with 'python3 tests/regen_golden.py --write' from the old baseline 6db0431. Per person, noor's and ken's items are byte-identical to before in golden, conversations, reflections and http; camille's and dara's are removed; the four new people's are added. sizing keeps its stage, name, label, quote and data-engineering columns, drops the inflight column and adds people-hr and commercial-sales. openapi, pace and smart are byte-identical. tests/golden_compare.py shows this from two dumps (regen_golden.py --dump)."
+  },
+  {
+   "sections": [
+    "__all__",
+    "conversations",
+    "golden",
+    "reflections"
+   ],
+   "why": "PR #9 review fixes (Jeff): commercial-sales revenue-volume measure no longer carries a fixed percentage; people-hr 'Employee relations casework' reworded (option id er-process, follow-up daily-load) with case, grievance and investigation added to its banned terms; 'Cargo Sales team' replaced by a generic sales team. Only the two new families' items changed against 0f99d8b: golden and conversations for imani, leandro, tamsin and rafael, reflections for imani and leandro; noor and ken are identical, as are http, sizing, openapi, pace and smart."
+  },
+  {
+   "sections": [
+    "__all__",
+    "openapi"
+   ],
+   "why": "Role context (Part 2, stacks on Part 1): additive only. openapi gains the path /api/role-context (GET, the role card: SuccessFactors title and the matched job description's title and date); no schema, component or existing path changed. Compared with Part 1's tip (3921b8c) every other section (conversations, golden, http, pace, reflections, sizing, smart) is byte-identical, and the scripted text did not change."
+  }
+ ]
+}
